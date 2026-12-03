@@ -29,9 +29,13 @@ La console usa il cookie di sessione del login. Due valori ne fissano la durata,
 
 Le richieste `/api` senza sessione valida ricevono `401` o `403`, non un redirect alla pagina di login.
 
+### Sessioni del browser
+
+Ogni accesso apre una sessione del browser, registrata nella tabella `UserSessions`. La pagina `/sessions` della SPA di login elenca le sessioni attive dell'utente, con l'etichetta del dispositivo (browser e sistema operativo, mai l'user-agent intero né l'indirizzo IP), e permette di revocarne una o tutte le altre. Chiudono le sessioni: il logout, la revoca manuale, il cambio password (chiude le altre sessioni e lascia aperta quella corrente), il reset password, il blocco e la cancellazione dell'utente. Una sessione revocata o scaduta rifiuta il cookie alla richiesta successiva. Revocare una sessione non tocca i token OpenIddict; il cambio e il reset della password li revocano. Ogni notte alle 03:00 (ora del server) un job elimina le sessioni scadute o revocate (issue #339).
+
 ## Origini della SPA
 
-La sezione `Spa:AllowedOrigins` elenca le origini della console. Solo queste origini ricevono il CORS con credenziali, e solo verso di loro il login Razor può tornare con `returnUrl`. In `appsettings.json` la lista è vuota; in `appsettings.Development.json` contiene `http://localhost:4200` e `https://localhost:4200`, per `npm run start:https` (la console è su HTTPS). In produzione va impostata con un'origine esatta, per esempio `https://<host-console>`.
+La sezione `Spa:AllowedOrigins` elenca le origini della console. Solo queste origini ricevono il CORS con credenziali, e solo verso di loro il login può tornare con `returnUrl`. In `appsettings.json` la lista è vuota; in `appsettings.Development.json` contiene `http://localhost:4200` e `https://localhost:4200`, per `npm run start:https` (la console è su HTTPS). In produzione va impostata con un'origine esatta, per esempio `https://<host-console>`.
 
 ## Permessi
 
@@ -43,10 +47,12 @@ Un endpoint protetto dal nome di un permesso funziona anche per permessi creati 
 
 Il secondo fattore (TOTP) è obbligatorio per tutti gli utenti, anche per l'amministratore di bootstrap e per gli utenti creati dalle API (ADR 0009).
 
-- **Primo accesso senza MFA:** dopo una password corretta non si ottiene una sessione. La pagina `/Account/MfaSetup` mostra la chiave da inserire nell'app di autenticazione e chiede il codice. Il passaggio è protetto da un cookie di setup a vita breve, che vale solo per la configurazione dell'MFA.
+- **Primo accesso senza MFA:** dopo una password corretta non si ottiene una sessione. La pagina `/setup` della SPA di login mostra la chiave da inserire nell'app di autenticazione e chiede il codice. Il passaggio è protetto da un cookie di setup a vita breve, che vale solo per la configurazione dell'MFA.
 - **Attivazione completata:** con un codice valido l'accesso è completato e vengono generati i codici di recupero, da conservare per il caso in cui il dispositivo non sia disponibile.
 - **Login successivi:** dopo la password il login chiede il codice TOTP o un codice di recupero.
 - **Reimpostazione da amministratore:** un amministratore può reimpostare il secondo fattore di un utente dalle API admin; al login successivo l'utente torna alla configurazione.
+- **Chiave a riposo:** la chiave dell'autenticatore è cifrata nel database con ASP.NET Data Protection. Le chiavi create prima di questa versione si cifrano una volta sola con il comando `--encrypt-totp-keys` (vedi «Prima configurazione» in `avvio.md`).
+- **Riuso del codice:** un codice già accettato non vale una seconda volta per 90 secondi. Un codice usato per attivare l'MFA non entra al primo accesso nella stessa finestra: serve il codice successivo, che cambia ogni 30 secondi. Identity accetta i codici da due step prima a due step dopo, quindi gli altri codici di quella finestra restano accettabili una volta ciascuno (ADR 0009).
 
 Gli account esistenti senza MFA vedono la configurazione al prossimo login con password corretta.
 
@@ -54,7 +60,9 @@ Gli account esistenti senza MFA vedono la configurazione al prossimo login con p
 
 Il backend non invia testi ai client: invia chiavi, per esempio `ERROR_USER_NOT_FOUND` o `ERROR_IDENTITY_PASSWORD_TOO_SHORT`. I testi stanno nella tabella dei testi tradotti, con le lingue `it` ed `en`. All'avvio il seed allinea il catalogo al database: l'operazione è idempotente, quindi dopo una modifica al catalogo basta riavviare l'applicazione.
 
-Le pagine traducono i messaggi con la lingua del profilo dell'utente. I visitatori anonimi vedono l'italiano.
+Le pagine traducono i messaggi con la lingua del profilo dell'utente. I visitatori anonimi scelgono IT o EN con il selettore sopra le pagine anonime della SPA di login (accesso, registrazione, reset, configurazione MFA, errore); la scelta resta nel browser (localStorage, chiave `personalidp.language`), senza cookie. La SPA di login non applica ancora la lingua del profilo salvata sul server.
+
+Anche le email seguono la lingua del profilo del destinatario: il client cerca l'utente per indirizzo e usa la sua lingua. Un indirizzo che non corrisponde a un utente riceve l'italiano, la lingua di default.
 
 Endpoint pubblico:
 
