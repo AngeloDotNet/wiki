@@ -4,6 +4,16 @@ Registro delle modifiche alla wiki unificata (`docs/claude-config/`, `docs/sagre
 
 ## 2026-12-07
 
+### Rilascio 0.9.2
+
+**Corretto:** vulnerabilità di sicurezza delle dipendenze transitive, segnalate da `npm audit` (#106): `cross-spawn`, `ws`, `http-proxy-middleware`, `serve-handler` e `minimatch` aggiornati senza cambi di versione maggiore; override `minimatch` alzato a 11.0.10.
+
+**Perché:** patch SemVer. Sono correzioni di sicurezza che non cambiano il comportamento del sito. Le vulnerabilità residue della catena Docusaurus restano tracciate in #105.
+
+**Dove:** `VERSION`, `package.json`, `package-lock.json` e `CHANGELOG.md`.
+
+**Verifica:** `npm run typecheck` e `npm run build` senza errori; `npm audit` passa da 17 a 11 vulnerabilità.
+
 ### Rilascio 0.9.1
 
 **Modificato:** action del workflow di build aggiornate al runtime Node 24: `actions/checkout` v7, `actions/setup-node` v7, `docker/setup-buildx-action` v4, `docker/login-action` v4, `docker/build-push-action` v7.
