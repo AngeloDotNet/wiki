@@ -4,6 +4,16 @@ Registro delle modifiche alla wiki unificata (`docs/claude-config/`, `docs/sagre
 
 ## 2026-12-07
 
+### Rilascio 0.9.1
+
+**Modificato:** action del workflow di build aggiornate al runtime Node 24: `actions/checkout` v7, `actions/setup-node` v7, `docker/setup-buildx-action` v4, `docker/login-action` v4, `docker/build-push-action` v7.
+
+**Perché:** patch SemVer. Non ci sono funzionalità nuove: le pagine sincronizzate (`personal-idp`, `blazor-ui`, `claude-config`) sono documentazione, e la modifica al workflow non cambia il sito. La versione è scelta a mano perché `docs` e `ci` non generano un bump automatico.
+
+**Dove:** `VERSION`, `package.json`, `package-lock.json` e `CHANGELOG.md`.
+
+**Verifica:** `npm run typecheck` e `npm run build` senza errori.
+
 ### CI: action del workflow di build aggiornate a Node 24 (`.github/workflows/build-push.yml`)
 
 **Perché:** GitHub segnalava che le action del workflow di build girano su Node 20, deprecato, e forzate su Node 24. Le versioni vecchie vanno aggiornate prima che la piattaforma le rimuova.
