@@ -28,12 +28,12 @@ jobs:
       # Serve solo al commit della versione su main; nelle pull request da fork il token resta in sola lettura.
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           # Cronologia completa: serve a calcolare le date di ultimo aggiornamento delle pagine.
           fetch-depth: 0
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
@@ -62,11 +62,11 @@ jobs:
       - name: Inject last-update dates
         run: node scripts/inject-last-update.mjs
 
-      - uses: docker/setup-buildx-action@v3
+      - uses: docker/setup-buildx-action@v4
 
       - name: Log in to Docker Hub
         if: env.PUSH == 'true'
-        uses: docker/login-action@v3
+        uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
@@ -82,7 +82,7 @@ jobs:
           fi
 
       - name: Build (and push on main or on a release tag)
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           push: ${{ env.PUSH == 'true' }}
