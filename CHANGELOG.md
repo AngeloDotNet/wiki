@@ -2,6 +2,16 @@
 
 Registro delle modifiche alla wiki unificata (`docs/claude-config/`, `docs/sagreeventi/`, `docs/license-management/`, `docs/personal-idp/` e `docs/blazor-ui/`). Giorni più recenti in alto; dentro lo stesso giorno, gli interventi più recenti in alto.
 
+## 2026-12-07
+
+### CI: action del workflow di build aggiornate a Node 24 (`.github/workflows/build-push.yml`)
+
+**Perché:** GitHub segnalava che le action del workflow di build girano su Node 20, deprecato, e forzate su Node 24. Le versioni vecchie vanno aggiornate prima che la piattaforma le rimuova.
+
+**Cosa:** `.github/workflows/build-push.yml`: `actions/checkout` v4 → v7, `actions/setup-node` v4 → v7, `docker/setup-buildx-action` v3 → v4, `docker/login-action` v3 → v4, `docker/build-push-action` v6 → v7. Gli input usati dal workflow restano invariati.
+
+**Verifica:** le versioni e il runtime `node24` sono state lette dai `action.yml` ufficiali e dalle pagine delle release. YAML del workflow valido e nessun riferimento alle versioni vecchie nel repository. Il workflow gira solo su GitHub: l'esito della run è da controllare dopo il merge.
+
 ## 2026-12-03
 
 ### Plugin `kit`: regola di auto-miglioramento delle skill (`claude-config/plugin.md`)
