@@ -32,7 +32,7 @@ Le decisioni sono registrate come ADR nel repository applicativo, in `docs/adr/`
 - **0002**: `OperationResult` come tipo di ritorno dei casi d'uso.
 - **0003**: FluentValidation per le richieste.
 - **0004**: OpenAPI attivo solo in ambiente di sviluppo.
-- **0005**: endpoint in Minimal API e controller per il protocollo OIDC.
+- **0005**: endpoint in Minimal API, anche per il protocollo OIDC (server OIDC convertito dal controller il 2026-12-05).
 - **0006**: pagine Razor nell'host (superata per login e account da 0010, per la configurazione MFA da 0011 e per le pagine di errore da 0011: nell'host non resta nessuna pagina Razor, il Razor serve solo per il template delle email).
 - **0007**: test di integrazione su un database PostgreSQL dedicato.
 - **0008**: CSP con `style-src 'unsafe-inline'` e server di test degli header della SPA.
@@ -43,3 +43,5 @@ Le decisioni sono registrate come ADR nel repository applicativo, in `docs/adr/`
 Le segnalazioni di vulnerabilità seguono il file `SECURITY.md` del repository applicativo. Le procedure di risposta agli incidenti sono nel runbook di sicurezza dello stesso repository.
 
 Le sessioni del browser sono registrate nel database e possono essere revocate dall'utente. Il blocco, il reset e il cambio della password revocano anche i token OpenIddict, e chiudono le sessioni del browser. Il dettaglio è in Configurazione, sezione «Sessione della console».
+
+Ogni risposta dell'host ha header di sicurezza: una CSP rigida (`default-src 'none'`, `frame-ancestors 'none'`), `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer` e `Permissions-Policy` (camera, microphone, geolocation e payment disattivati). Fa eccezione la pagina `/connect/authorize` in `response_mode=form_post`: ha una CSP che ammette solo lo script di invio del form, con il suo hash. Le risposte con l'identità dell'utente hanno `Cache-Control: no-store`. La SPA di login ha una CSP sua, servita con la pagina.

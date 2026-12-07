@@ -7,7 +7,7 @@ sidebar_position: 3
 
 ## Posta (SMTP)
 
-`Coravel:Mail:Host` è obbligatorio: senza, l'applicazione non si avvia e l'errore nomina la chiave mancante. Porta, utente e password SMTP si impostano con le chiavi `Coravel:Mail:*`. La porta di sviluppo è in `appsettings.Development.json`, e un secret `Coravel:Mail:Port` ha la precedenza su di essa.
+`Coravel:Mail:Host` è obbligatorio fuori da sviluppo: senza, l'applicazione non si avvia e l'errore nomina la chiave mancante. Porta, utente e password SMTP si impostano con le chiavi `Coravel:Mail:*`. La porta di sviluppo è in `appsettings.Development.json`, e un secret `Coravel:Mail:Port` ha la precedenza su di essa.
 
 ## Opzioni validate all'avvio
 
@@ -32,6 +32,28 @@ Le richieste `/api` senza sessione valida ricevono `401` o `403`, non un redirec
 ### Sessioni del browser
 
 Ogni accesso apre una sessione del browser, registrata nella tabella `UserSessions`. La pagina `/sessions` della SPA di login elenca le sessioni attive dell'utente, con l'etichetta del dispositivo (browser e sistema operativo, mai l'user-agent intero né l'indirizzo IP), e permette di revocarne una o tutte le altre. Chiudono le sessioni: il logout, la revoca manuale, il cambio password (chiude le altre sessioni e lascia aperta quella corrente), il reset password, il blocco e la cancellazione dell'utente. Una sessione revocata o scaduta rifiuta il cookie alla richiesta successiva. Revocare una sessione non tocca i token OpenIddict; il cambio e il reset della password li revocano. Ogni notte alle 03:00 (ora del server) un job elimina le sessioni scadute o revocate (issue #339).
+
+## Docker
+
+Le variabili di produzione stanno in `.env`, copiato da `.env.example` nella radice del repository e mai committato. Nel compose i segreti sono solo segnaposto `${VAR}`.
+
+- **Database e Redis:** `CONNECTION_STRING_DEFAULT` (PostgreSQL, con `SslMode=VerifyFull`) e `REDIS_CONNECTION_STRING` (Redis esistente sul server, con password e `abortConnect=False`).
+- **Indirizzi pubblici:** `PUBLIC_API_BASE_URL`, `ADMIN_ORIGIN` e `LOGIN_ORIGIN`. Le ultime due sono le origini ammesse per il CORS con credenziali (`Spa:AllowedOrigins`).
+- **Proxy e host:** `TRUSTED_PROXY_IP` è l'IP puntuale del reverse proxy dell'host; `ALLOWED_HOSTS` elenca gli host ammessi dall'API: fuori da sviluppo è obbligatorio, e vuoto o `*` impediscono l'avvio con un messaggio che nomina la variabile. Un certificato o la password mancanti fanno fallire l'avvio indicando la variabile del `.env` da impostare.
+- **Certificati:** `CERTS_DIR` punta alla cartella sull'host con i file `SIGNING_CERT_FILE` e `ENCRYPTION_CERT_FILE`, letti in sola lettura con `CERTIFICATES_PASSWORD`. `CERTIFICATE_ALERT_EMAIL` riceve ogni giorno alle 08:00 un avviso se i certificati scadono entro 14 giorni, sono scaduti o non si leggono; vuoto disattiva l'avviso; un indirizzo non valido non viene inviato e produce un avviso nei log ogni giorno. L'avvio non si blocca per la scadenza.
+- **Log:** l'API scrive su file nel volume `api-logs`, con la retention di 90 giorni del sink Serilog.
+- **Avatar:** `Storage__AvatarPath` punta a `/app/avatars`, nel volume dedicato `api-avatars`: i file restano fuori dall'immagine e dalla webroot.
+- **Immagini su Docker Hub:** il workflow `.github/workflows/build-push.yml` pubblica `personalidp-api`, `personalidp-adminui` e `personalidp-loginui` a ogni push su `main` e a ogni tag `X.Y.Z`, con i tag `latest`, lo SHA del commit e la versione. Usa i segreti del repository `DOCKERHUB_USERNAME` e `DOCKERHUB_TOKEN`.
+- **Seed:** `SEED_ADMIN_EMAIL` e `SEED_ADMIN_PASSWORD` creano l'amministratore iniziale. I client di prova `test-spa` e `test-service` esistono solo in sviluppo (`appsettings.Development.json`, #401): in produzione il seed non li crea, e il secret di `test-service` sta in user-secrets.
+- **Migrazioni:** `DATABASE_MIGRATE_ON_STARTUP` è `true` solo per il primo avvio su un database vuoto.
+
+I limiti `*_MEM_LIMIT` e `*_CPUS` sono valori proposti, da confermare per il server.
+
+## Consenso dei client
+
+Tutti i client chiedono il consenso esplicito, `test-spa` compreso. Quando un client chiede l'accesso e l'utente non ha ancora consentito, `/connect/authorize` lo manda alla pagina `/consent` della SPA di login, con la richiesta da riprendere. La pagina mostra il client e gli scope richiesti. «Consenti» memorizza il consenso per utente, client e scope; «Nega» rimanda il client con `error=access_denied` e non memorizza nulla. Un consenso già dato non viene chiesto di nuovo, a meno che la richiesta non chieda scope in più: il consenso parziale non vale per gli scope nuovi, e il token contiene solo gli scope richiesti in quella richiesta.
+
+Il consenso è un'autorizzazione di OpenIddict, quindi non ha tabelle proprie. La decisione accetta solo scope standard o registrati, e solo client e redirect URI registrati. All'avvio il seed porta a `Explicit` il consenso anche dei client già presenti: `test-spa` nel database di sviluppo diventa `Explicit` al prossimo avvio. Il seed cambia solo quel campo; redirect, scope, permessi e secret dei client esistenti restano quelli del database. Non c'è ancora una pagina per revocare un consenso già dato.
 
 ## Origini della SPA
 
