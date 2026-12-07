@@ -76,3 +76,7 @@ Con l'interattività per singola pagina il layout è statico: si assegna il rend
 ```
 
 Il tema vale anche sulle pagine statiche. Questa configurazione è stata provata solo con `InteractiveServer`.
+
+## 4. Validazione (facoltativa)
+
+Il pacchetto `AngeloDotNet.Blazor.Ui.FluentValidation` collega FluentValidation ai form e mostra i nomi dei campi presi dall'attributo `Display`. Si registra con `AddAngeloUiFluentValidation()`: vedi [Validazione](componenti/validazione.md).
