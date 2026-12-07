@@ -13,12 +13,12 @@ Le applicazioni si collegano come client OpenID Connect: fanno login con il codi
 
 - **Login OpenID Connect** con code flow, PKCE, refresh token e discovery (`/.well-known/openid-configuration`).
 - **Autenticazione a due fattori** (TOTP) con codici di recupero e claim `amr` nei token.
-- **Profilo utente** (nome, cognome, lingua) con i claim nei token e in userinfo.
+- **Profilo utente** (nome, cognome, lingua, tema) con i claim nei token e in userinfo, e immagine del profilo (avatar JPEG, PNG o WebP fino a 2 MB).
 - **Scadenza della password** configurabile, con cambio obbligatorio al login.
 - **Messaggi localizzati** in italiano e inglese, serviti da un endpoint dedicato.
 - **Permessi gestiti nel database**: i ruoli concedono permessi granulari, che si possono creare, descrivere e cancellare; i permessi di sistema restano fissi.
 - **API admin** per client, scope, utenti, ruoli e permessi, con revoca immediata dell'accesso.
-- **Console di amministrazione** (SPA Angular in `admin-ui/`): mostra le sezioni in base ai permessi dell'utente e usa la sessione a cookie del login.
+- **Console di amministrazione** (SPA Angular in `src/PersonalIdp.AdminUI/`): mostra le sezioni in base ai permessi dell'utente e usa la sessione a cookie del login.
 - **Posta di conferma e recupero** inviata tramite SMTP in background.
 
 :::info Stato di sviluppo

@@ -7,7 +7,7 @@ sidebar_position: 4
 
 La libreria ha un tema chiaro e uno scuro. La preferenza può essere `Light`, `Dark` o `System`: con `System` il tema segue il dispositivo, anche mentre la pagina è aperta.
 
-**Limite noto:** in modalità Server, se il tema del dispositivo cambia mentre il collegamento con il server è chiuso, nella console del browser può comparire un errore che la libreria non può intercettare. È stato riprodotto con Firefox durante il ricaricamento della pagina; il caso di un'interruzione di rete non è ancora stato verificato.
+**Limite accettato:** in modalità Server, se il tema del dispositivo cambia mentre il collegamento con il server è chiuso, nella console del browser può comparire un errore che la libreria non può intercettare. È stato riprodotto con Firefox durante il ricaricamento della pagina; la pagina successiva applica il tema corretto. Il caso di un'interruzione di rete con riconnessione non è ancora stato verificato.
 
 **Limite noto:** la pagina inviata dal server usa sempre il tema predefinito, perché il server non conosce il tema del dispositivo né la scelta salvata. Quando il tema da mostrare è diverso, per esempio con un dispositivo scuro, quello predefinito si vede finché la pagina diventa interattiva.
 

@@ -10,7 +10,7 @@ sidebar_position: 5
 `dotnet test` dalla radice della soluzione esegue i test unitari, un progetto per livello, e i test di architettura e di integrazione.
 
 - **Test unitari** per Domain, Application, Infrastructure e Api, con xUnit v3 sul Microsoft Testing Platform.
-- **Test di contratto OpenAPI**: il documento servito in ambiente di sviluppo deve coincidere con `admin-ui/openapi/openapi.json`. Lo schema si rigenera con `PERSONALIDP_UPDATE_OPENAPI=true dotnet test tests/PersonalIdp.IntegrationTests --filter OpenApi`.
+- **Test di contratto OpenAPI**: il documento servito in ambiente di sviluppo deve restare compatibile con `src/PersonalIdp.AdminUI/openapi/openapi.json`. Una modifica compatibile passa; una incompatibile (endpoint, parametro o proprietà rimossi, tipo cambiato, campo obbligatorio aggiunto) fa fallire il test, a meno che la versione dello schema (`info.version`) non sia salita. Lo schema si rigenera con `PERSONALIDP_UPDATE_OPENAPI=true dotnet test tests/PersonalIdp.IntegrationTests --filter OpenApi`.
 - **Test di architettura** con NetArchTest.Rules: verificano che i livelli dipendano solo da quelli consentiti.
 - **Test di integrazione** con `WebApplicationFactory` su un database PostgreSQL di prova.
 
@@ -37,7 +37,7 @@ Il requisito di progetto è una copertura dell'80% sulla logica di business del 
 
 ### Console di amministrazione
 
-Dalla cartella `admin-ui/`:
+Dalla cartella `src/PersonalIdp.AdminUI/`:
 
 ```powershell
 npm test
@@ -49,12 +49,12 @@ I test usano Vitest. `npm run build` lancia prima la generazione del client API,
 
 ### Test end-to-end della console
 
-Con Playwright e `@axe-core/playwright` (accessibilità, WCAG 2 A e AA), in `admin-ui/e2e`. I test creano un account di prova con MFA attivo, entrano con la password e il codice TOTP, e lo cancellano a fine esecuzione.
+Con Playwright e `@axe-core/playwright` (accessibilità, WCAG 2 A e AA), in `src/PersonalIdp.AdminUI/e2e`. I test creano un account di prova con MFA attivo, entrano con la password e il codice TOTP, e lo cancellano a fine esecuzione.
 
 Servono l'API avviata su `https://localhost:7139`, le migrazioni applicate e un amministratore con il doppio fattore attivo (ADR 0009). Le credenziali e il segreto TOTP dell'amministratore passano da variabili d'ambiente, mai dal repository. Il segreto compare una sola volta, durante la configurazione dell'autenticatore: va salvato in quel momento, perché dopo non si può più leggere.
 
 ```powershell
-cd admin-ui
+cd src/PersonalIdp.AdminUI
 npx playwright install chromium
 $env:E2E_ADMIN_EMAIL = "<email dell'amministratore>"
 $env:E2E_ADMIN_PASSWORD = "<password dell'amministratore>"
@@ -74,14 +74,4 @@ npx playwright test
 
 ## Test end-to-end
 
-Gli script PowerShell in `tools/e2e` richiedono l'applicazione avviata e leggono le credenziali dai user-secrets. Gli script non contengono segreti.
-
-| Script | Cosa verifica |
-|---|---|
-| `oidc-flow.ps1` | Login, code con PKCE, userinfo, refresh, riuso del code |
-| `admin-api.ps1` | API admin per client, scope, utenti e ruoli, risposte 401 e 403, blocco con revoca immediata |
-| `mfa.ps1` | Attivazione TOTP, login con il secondo fattore, codici di recupero, claim `amr`, reset da admin |
-| `profilo.ps1` | Profilo, claim nei token e in userinfo, cambio password; con `-Expiry` anche la scadenza |
-| `cleanup-user.ps1` | Elimina un utente di prova tramite le API admin |
-
-Gli script sono scritti per Windows PowerShell 5.1.
+I test end-to-end sono solo quelli Playwright della console (`src/PersonalIdp.AdminUI/e2e`, sezione precedente). Gli script PowerShell di `tools/e2e` sono stati eliminati (#57). Gli helper Playwright fanno il login con la pagina Razor `/Account/Login`: via richiesta HTTP per l'account di prova, nel browser per il flusso con il codice TOTP. Il flusso OIDC con PKCE è coperto dai test di integrazione (`OidcSignInFlowTests`).

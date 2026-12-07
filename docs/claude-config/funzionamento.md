@@ -27,7 +27,7 @@ sidebar_label: Come funziona
 - Le scelte "chiesto, non presunto" del `CLAUDE.md` (architettura, libreria degli errori, database, sicurezza, cache, email, job in background, logging, lingua di `README.md` e `CHANGELOG.md`, ecc.), con le risposte registrate nel `CLAUDE.md` per non richiederle.
 
 **Fa da solo:**
-- Apre il piano come issue padre con le sub-issue prima di ogni lavoro sostanzioso; per una modifica piccola e ovvia (un file, pochi punti, nessuna decisione aperta) dice in chat cosa cambia e procede senza piano (se ne hai già uno, lo verifica contro le regole: conflitti e mancanze si chiedono una per volta) ed esegue **un punto alla volta**, con il tuo ok a ogni passo;
+- Apre il piano come issue padre con le sub-issue prima di ogni lavoro sostanzioso; per una modifica piccola e ovvia (un file, pochi punti, nessuna decisione aperta) dice in chat cosa cambia e procede senza piano (se ne hai già uno, lo verifica contro le regole: conflitti e mancanze si chiedono una per volta) ed esegue **un punto alla volta**, con il tuo ok a ogni passo; le issue le assegna al tuo account, e se hai detto sì collega il piano al Project del repository («<nome repository> - Backlog»);
 
 - Verifica build, test e (se toccati) `docker compose config` prima di dichiarare concluso un compito, e riporta gli errori così come sono;
 
