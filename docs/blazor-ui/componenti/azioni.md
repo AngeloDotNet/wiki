@@ -5,7 +5,7 @@ sidebar_position: 1
 
 # Azioni
 
-> Componente in fase di prototipo.
+> Componente in fase di sviluppo.
 
 ## `UiButton`
 

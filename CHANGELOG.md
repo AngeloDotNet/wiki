@@ -2,6 +2,180 @@
 
 Registro delle modifiche alla wiki unificata (`docs/claude-config/`, `docs/sagreeventi/`, `docs/license-management/`, `docs/personal-idp/` e `docs/blazor-ui/`). Giorni più recenti in alto; dentro lo stesso giorno, gli interventi più recenti in alto.
 
+## 2026-12-03
+
+### Plugin `kit`: regola di auto-miglioramento delle skill (`claude-config/plugin.md`)
+
+**Perché:** le skill del plugin hanno ora una sezione «Auto-miglioramento» e la pagina deve dirlo.
+
+**Cosa:** `claude-config/plugin.md`, sezione «Comandi»: una nota in più, con le «Due note pratiche» diventate tre. Descrive la domanda singola, l'aggiornamento solo dopo un sì esplicito e il caso delle quattro skill che vietano `Edit` e `Write`.
+
+**Verifica:** non eseguita (nessuna build della wiki in questo passo).
+
+## 2026-11-30
+
+### Blazor UI: limite del campo con maschera su Server (`componenti/form.md`)
+
+**Perché:** documentare il caso in cui i tasti digitati prima dell'interattività di Interactive Server vanno persi nel campo con maschera (issue #36 del repository), perché la correzione non è risultata affidabile.
+
+**Cosa:** `componenti/form.md`, sezione `UiMaskedInput`: il limite è descritto, con l'indicazione che un campo di testo semplice non ne è colpito e che il caso non è stato riprodotto in WebAssembly.
+
+**Verifica:** affermazioni confrontate con le misure delle sonde nel browser (WebKit e Chromium, Server); `npm run typecheck` e `npm run build` da rieseguire prima della consegna.
+
+**Note:** il caso su WebAssembly non è stato verificato in modo mirato.
+
+### Blazor UI: limite del tema su Server accettato (`tema.md`)
+
+**Perché:** chiudere il problema dell'errore in console quando il tema del dispositivo cambia con il collegamento chiuso (issue #26 del repository). La soluzione tecnica non è stata scelta: il caso è raro e non blocca l'uso.
+
+**Cosa:** `tema.md`: il limite è marcato come accettato; si dichiara che la pagina successiva applica il tema corretto e che l'interruzione di rete con riconnessione non è ancora verificata.
+
+**Verifica:** affermazione confrontata con la riproduzione descritta nella issue (Firefox, Server, ricaricamento). Nessuna modifica al codice; `npm run typecheck` e `npm run build` da rieseguire prima della consegna.
+
+**Note:** resta aperto il punto della riconnessione di rete, da verificare se il caso diventa rilevante.
+
+### Blazor UI: maschera su Server (`componenti/form.md`)
+
+**Perché:** togliere il limite noto della maschera su Interactive Server, dove la digitazione veloce invertiva le cifre (issue #33 del repository).
+
+**Cosa:** `componenti/form.md`, sezione `UiMaskedInput`: il campo non rifiuta più i caratteri mentre si digita; all'uscita dal campo i caratteri non ammessi si tolgono e il testo si riformatta. Il limite su Server è rimosso.
+
+**Verifica:** test nel browser della galleria (55 test) superati su Chromium, Firefox e WebKit; `npm run typecheck` e `npm run build` senza errori.
+
+**Note:** il comportamento della digitazione cambia: un carattere non ammesso resta visibile fino all'uscita dal campo.
+
+### Blazor UI: componenti dati (`componenti/dati.md`)
+
+**Perché:** documentare la tabella, il paginatore, l'elenco e l'albero, con l'esportazione CSV (F4, issue #16).
+
+**Cosa:** nuova pagina `componenti/dati.md`: `UiPaginator`; `UiTable<TItem>` e `UiTableColumn<TItem>` (dati locali e dal server, filtro dopo 300 ms, ordinamento, selezione, esportazione CSV con la protezione dalla formula injection); `UiDataView<TItem>`; `UiTree<TItem>`; limiti.
+
+**Verifica:** affermazioni confrontate con i test unitari della libreria (359 superati) e con i test nel browser della galleria (sezione «Dati», Chromium e Firefox 39 su 39, WebKit i sei nuovi superati); `npm run typecheck` e `npm run build` da rieseguire prima della consegna.
+
+**Note:** su WebKit restano i quattro test di F2 già noti.
+### Blazor UI: validazione FluentValidation (`componenti/validazione.md`)
+
+**Perché:** documentare il pacchetto facoltativo che collega FluentValidation ai form, con i nomi dei campi presi dall'attributo `Display` (passo 7 di F2, issue #14).
+
+**Cosa:** nuova pagina `componenti/validazione.md`: registrazione con `AddAngeloUiFluentValidation()` (impostazione globale al processo), modello con nomi da risorse per lingua, collegamento con `EnableUiFluentValidation()` (validazione su invio e sul singolo campo), limiti (regole sincrone, campi annidati, percorsi con indice). `installazione.md`: sezione 4 sul pacchetto facoltativo.
+
+**Verifica:** affermazioni confrontate con i test del pacchetto (11 superati) e con i test nel browser della galleria su Chromium, Server e WebAssembly; `npm run typecheck` e `npm run build` da rieseguire prima della consegna.
+
+**Note:** Firefox e WebKit non ancora eseguiti; trimming in WebAssembly non provato.
+### Blazor UI: maschera, cursore e colore (`componenti/form.md`)
+
+**Perché:** documentare gli ultimi tre campi del form, con la maschera per codici e numeri (passo 6 di F2, issue #14).
+
+**Cosa:** `componenti/form.md`: nuove sezioni `UiMaskedInput` (modello con `#` per una cifra e `A` per una lettera; il valore non contiene i caratteri fissi e si aggiorna all'uscita dal campo), `UiSlider` (cursore nativo con `Min`, `Max` e `Step`, valore mostrato accanto) e `UiColorPicker` (valore `#rrggbb` in minuscolo; il formato è controllato solo per i valori inviati dal browser).
+
+**Verifica:** 303 test unitari superati; test nel browser della galleria su Chromium, Server e WebAssembly superati in due esecuzioni consecutive; `npm run typecheck` e `npm run build` senza errori.
+
+**Note:** limite noto su Server: con digitazione senza pause le cifre della maschera possono invertirsi (issue #33 del repository); il test nel browser digita con una pausa di 100 ms. Il valore del selettore di colore impostato dall'applicazione non viene validato. Firefox e WebKit non ancora eseguiti per questo passo.
+
+### Blazor UI: date e ore (`componenti/form.md`)
+
+**Perché:** documentare i campi di data e ora del form (passo 5 di F2, issue #14).
+
+**Cosa:** `componenti/form.md`: nuove sezioni `UiDatePicker`, `UiDateRangePicker` (con il record `UiDateRange`), `UiMultiDatePicker` (date multiple come chip rimovibili, ordinate e senza duplicati) e `UiTimePicker`. `componenti/visualizzazione.md`: parametro `CloseLabel` di `UiChip`, per il nome accessibile del pulsante di rimozione.
+
+**Verifica:** affermazioni confrontate con i test unitari e con i test nel browser della galleria (Chromium, Server e WebAssembly); `npm run typecheck` e `npm run build` eseguiti prima della consegna.
+
+### Blazor UI: selezioni e caricamento file (`componenti/form.md`)
+
+**Perché:** documentare i campi a menu e la selezione dei file del form.
+
+**Cosa:** `componenti/form.md`: nuove sezioni `UiSelect<TValue>`, `UiMultiSelect<TValue>`, `UiAutocomplete<TValue>` (ricerca dell'applicazione, `RequireSelection`, `InitialOption`) e `UiFileUpload` (limiti di numero e dimensione, file non letti dalla libreria).
+
+**Verifica:** affermazioni confrontate con i test unitari e con i test nel browser della galleria; `npm run typecheck` e `npm run build` da rieseguire prima della consegna.
+
+### Blazor UI: scelte (`componenti/form.md`)
+
+**Perché:** documentare casella, interruttore e gruppo di opzioni del form.
+
+**Cosa:** `componenti/form.md`: nuove sezioni `UiCheckbox`, `UiToggleSwitch` e `UiRadioGroup<TValue>`, con parametri, comportamento della sola lettura e opzioni con etichette ripetute.
+
+**Verifica:** affermazioni confrontate con i test unitari e con i test nel browser della galleria; `npm run typecheck` e `npm run build` da rieseguire prima della consegna.
+
+### Blazor UI: tooltip, badge, chip e avatar (`componenti/feedback.md`)
+
+**Perché:** documentare `UiTooltip` e `UiBadge`, con il collegamento della descrizione al pulsante (issue #32).
+
+**Cosa:** `componenti/feedback.md`: nuove sezioni per `UiTooltip` (contenuto focusabile, Esc, descrizione collegata al `UiButton` figlio, issue #32) e `UiBadge` (massimo, zero, `ShowZero`). Nuova pagina `componenti/visualizzazione.md` per `UiChip` e `UiAvatar`, con gli indirizzi di immagine ammessi.
+
+**Verifica:** affermazioni confrontate con i test unitari e con i test nel browser della galleria; `npm run typecheck` e `npm run build` da rieseguire prima della consegna.
+
+### Blazor UI: chiusura di F3 (`intro`, `componenti/azioni`, `componenti/feedback`)
+
+**Perché:** a fine fase le pagine dicevano ancora prototipo e fase di avvio, e il tooltip non spiegava il requisito del contenuto focusabile.
+
+**Cosa:** `intro.md`: stato aggiornato a fase di sviluppo, con la copertura nel browser. `componenti/azioni.md`: stato aggiornato. `componenti/feedback.md`: nota sul contenuto focusabile del tooltip.
+
+**Verifica:** pagine confrontate con la suite nel browser (39 test su Chromium, Firefox e WebKit); `npm run typecheck` e `npm run build` senza errori.
+
+### Blazor UI: conferma (`componenti/feedback.md`)
+
+**Perché:** documentare `IUiConfirmService` e `UiConfirmHost`, con risposta asincrona, annullamento e focus.
+
+**Cosa:** `componenti/feedback.md`: nuova sezione con parametri, risultato `true`/`false`, coda delle richieste e uso del gestore di clic senza attesa.
+
+**Verifica:** affermazioni confrontate con i test unitari e con i test nel browser della galleria; `npm run typecheck` e `npm run build` senza errori.
+
+### Blazor UI: notifiche (`componenti/feedback.md`)
+
+**Perché:** documentare il servizio di notifiche e il suo componente di visualizzazione, con chiusura e scadenza.
+
+**Cosa:** `componenti/feedback.md`: nuova sezione con `IUiNotificationService`, `UiNotificationHost`, durata facoltativa e testo del pulsante di chiusura sostituibile.
+
+**Verifica:** affermazioni confrontate con i test unitari e con i test nel browser della galleria; `npm run typecheck` e `npm run build` senza errori.
+
+### Blazor UI: barre di avanzamento (`componenti/feedback.md`)
+
+**Perché:** documentare `UiProgressBar` e `UiProgressCircular`, con l'avanzamento indeterminato e il movimento ridotto.
+
+**Cosa:** `componenti/feedback.md`: nuove sezioni per i due componenti, con parametri, ruolo `progressbar` e comportamento indeterminato.
+
+**Verifica:** affermazioni confrontate con i test unitari e con i test nel browser della galleria; `npm run typecheck` e `npm run build` senza errori.
+
+### Blazor UI: segnaposto di caricamento (`componenti/feedback.md`)
+
+**Perché:** documentare `UiSkeleton` e il comportamento con movimento ridotto.
+
+**Cosa:** `componenti/feedback.md`: nuova sezione `UiSkeleton` con forme, righe e annuncio ai lettori di schermo.
+
+**Verifica:** affermazioni confrontate con i test unitari e con i test nel browser della galleria; `npm run typecheck` e `npm run build` senza errori.
+
+### Blazor UI: campi di testo, numerici e password
+
+**Perché:** documentare i campi del passo 2 e la regola su quando compaiono gli errori, che la pagina diceva ancora da verificare.
+
+**Cosa:** `componenti/form.md`: nota iniziale aggiornata; regola degli errori (dopo l'uscita dal campo se modificato, su tutti i campi dopo un tentativo di invio) e uso di `EditContext.Validate()` con un gestore d'invio proprio; nuove sezioni per `UiTextarea`, `UiInputNumber<TValue>` e `UiPassword` con i parametri e le chiavi di testo sostituibili.
+
+**Verifica:** affermazioni confrontate con i test unitari e con i test nel browser della galleria (`ComponentsTests`, Server e WebAssembly).
+
+### Blazor UI: messaggi in linea (`componenti/feedback.md`)
+
+**Perché:** documentare il primo componente di feedback della libreria, con la gravità detta a parole.
+
+**Cosa:** nuova pagina `componenti/feedback.md` con `UiMessage`, parametri, ruoli accessibili per gravità e chiavi di testo sostituibili.
+
+**Verifica:** affermazioni confrontate con i test unitari e con i test nel browser della galleria; `npm run typecheck` e `npm run build` senza errori.
+
+### PersonalIdp: URL di avvio racchiusi in codice
+
+**Perché:** il build del sito falliva: in `avvio.md` due indirizzi locali (`https://localhost:7139` e `https://localhost:4200`) erano scritti come URL nudi dentro parentesi e virgolette, e l'analisi MDX non riusciva a chiuderli.
+
+**Cosa:** `avvio.md`: i due indirizzi nelle righe dei task «API» e «Console» racchiusi in backtick, come gli altri nella pagina. Nessun cambio di contenuto.
+
+**Verifica:** `npm run typecheck` e `npm run build` senza errori.
+
+## 2026-11-29
+
+### PersonalIdp: console spostata in src/PersonalIdp.AdminUI
+
+**Perché:** la cartella della console è stata allineata ai progetti `src/PersonalIdp.*`.
+
+**Cosa:** `architettura.md`, `avvio.md`, `intro.md`, `test.md` (`docs/personal-idp/`): percorsi `admin-ui/` sostituiti con `src/PersonalIdp.AdminUI/`.
+
 ## 2026-11-28
 
 ### Claude config: registro della sincronizzazione e nomi dei controlli
