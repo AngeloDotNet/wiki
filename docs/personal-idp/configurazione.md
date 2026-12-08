@@ -79,6 +79,30 @@ Il secondo fattore (TOTP) è obbligatorio per tutti gli utenti, anche per l'ammi
 
 Gli account esistenti senza MFA vedono la configurazione al prossimo login con password corretta.
 
+## Eventi di sicurezza nei log
+
+L'API scrive gli eventi di sicurezza nei log strutturati su stdout, con la categoria `PersonalIdp.Security` (#291). Non ci sono notifiche automatiche né contatori nel codice: il controllo è a mano, una volta a settimana, sui log.
+
+| Evento | Quando | Livello | Contenuto |
+|---|---|---|---|
+| `AuthLoginFailed` | password errata, account bloccato o errore al login con la password | Warning | id utente (`unknown` per un'email sconosciuta), IP del client, esito |
+| `AuthLockout` | l'account passa a bloccato dopo troppi tentativi | Warning | id utente |
+| `AccessDenied` | una risposta `403` (azione non consentita o ri-autenticazione richiesta) | Warning | id utente (`anonymous` senza sessione), percorso, IP |
+| `RoleChanged` | un amministratore imposta i ruoli di un utente | Information | id dell'utente, ruoli risultanti, id dell'amministratore, IP |
+| `RateLimited` | richiesta oltre il limite per IP | Warning | percorso, IP |
+
+Nei messaggi non compaiono mai password, codici, token né email. Il blocco registrato da `AuthLockout` non ha l'IP: lo scrive il servizio di account, che non conosce la richiesta.
+
+Soglie approvate per il controllo settimanale (da verificare sui log, non sono allarmi automatici):
+
+- più di 10 `AuthLoginFailed` per uno stesso utente in 10 minuti;
+- più di 50 risposte `403` o `RateLimited` da uno stesso IP in 5 minuti;
+- più di 3 `AuthLockout` per uno stesso utente in un'ora.
+
+Le query si fanno sul testo del messaggio, per esempio con `docker logs` e `grep` (con Docker, vedi la sezione Docker), o con il filtro dello strumento di log che si usa.
+
+Limiti noti: `AuthLoginFailed` copre solo la password; un codice del secondo fattore sbagliato non ha ancora un evento dedicato. `AccessDenied` registra anche i `403` della ri-autenticazione, che sono già seguiti dall'evento `ReauthFailed` per le password sbagliate. Il riuso di un refresh token già ruotato non ha un evento dedicato: OpenIddict 7.9 lo rifiuta, ma non espone un evento per registrarlo.
+
 ## Localizzazione dei messaggi
 
 Il backend non invia testi ai client: invia chiavi, per esempio `ERROR_USER_NOT_FOUND` o `ERROR_IDENTITY_PASSWORD_TOO_SHORT`. I testi stanno nella tabella dei testi tradotti, con le lingue `it` ed `en`. All'avvio il seed allinea il catalogo al database: l'operazione è idempotente, quindi dopo una modifica al catalogo basta riavviare l'applicazione.
