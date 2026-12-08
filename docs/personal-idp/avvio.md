@@ -121,7 +121,7 @@ unset CERTIFICATES_PASSWORD
 exit
 ```
 
-Nel `.env` del server: `CERTS_DIR=/etc/personalidp/certs`, `SIGNING_CERT_FILE=signing.pfx`, `ENCRYPTION_CERT_FILE=encryption.pfx` e `CERTIFICATES_PASSWORD`; poi `chmod 0600 .env`. I certificati durano 90 giorni, e `CERTIFICATE_ALERT_EMAIL` riceve un avviso 14 giorni prima della scadenza: alla rotazione si generano file con nuovo nome, si aggiorna `SIGNING_CERT_FILE` e si riavvia l'API. I token di accesso in corso smettono di valere e gli utenti rifanno il login. Il passaggio completo, con le note su backup e verifica, è nel `README.md` del repository.
+Nel `.env` del server: `CERTS_DIR=/etc/personalidp/certs`, `SIGNING_CERT_FILE=signing.pfx`, `ENCRYPTION_CERT_FILE=encryption.pfx` e `CERTIFICATES_PASSWORD`; poi `chmod 0600 .env`. I certificati durano 90 giorni, e `CERTIFICATE_ALERT_EMAIL` riceve un avviso 14 giorni prima della scadenza: alla rotazione si generano file con nuovo nome, si aggiorna `SIGNING_CERT_FILE` e la chiave vecchia resta per la sola validazione in `Certificates__PreviousSigningPaths__0` per un'ora, la durata degli access token: così i token già emessi restano validi fino alla rotazione completa. Il server firma sempre con la chiave nuova. Poi la riga si toglie e l'API si riavvia: i token firmati con la chiave vecchia smettono di valere. Il passaggio completo, con le note su backup e verifica, è nel `README.md` del repository.
 
 ## Primi percorsi
 

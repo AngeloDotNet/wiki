@@ -30,7 +30,8 @@ In un progetto nuovo Claude elimina il materiale che appartiene al template e no
 | Modulo | Dove | Quando si carica |
 |---|---|---|
 | `core.md` | `rules/` | all'avvio (sempre) |
-| `git-flusso.md` | `rules/` | profili standard e strutturato: branch, commit, pull request, rilascio e skill (le regole minime di Git sono in `core.md` §5c, sempre attive); nel profilo mini sta in `rules-optional/` |
+| `git-flusso.md` | `rules/` | profili standard e strutturato: branch, commit e flusso git (le regole minime di Git sono in `core.md` §5c, sempre attive); nel profilo mini sta in `rules-optional/` |
+| `git-pr-rilascio.md` | `rules-optional/` | pull request, rilascio e skill, estratti da `git-flusso.md` in ogni profilo. Non si carica da solo: Claude lo legge prima di aprire una PR, creare un tag o un rilascio, e lo leggono le skill `/kit:pr-develop`, `/kit:pr-main` e `/kit:rilascio` |
 | `workflow.md`, `qualita.md`, `documentazione.md` | `rules/` | profili standard e strutturato (nel mini stanno in `rules-optional/`): workflow esteso, checklist di consegna e test, README e CHANGELOG |
 | `operativita.md` | `rules/` | solo sui file `.github/**`: controlli obbligatori della CI, cache, release |
 | `contratto.md` | `rules/` | quando si legge o modifica un file backend o frontend (contratto API, OpenAPI) |
@@ -65,4 +66,4 @@ Ogni `.md` in `.claude/rules/` viene caricato: non vanno aggiunti file che non s
 
 ## Plugin `kit`
 
-I controlli personali, negli script (blocchi di comandi, segreti e pattern vietati; avvisi di qualità e di pratica; promemoria su piano, chiusura, regole aggiornate e sito di documentazione) stanno nel plugin `plugins/kit/`, distribuito dal marketplace `.claude-plugin/marketplace.json`. Cosa fanno e come si installano: [plugin.md](plugin.md). Dalla versione 1.9.0 il plugin aggiunge anche i comandi `/kit:...` (oggi undici), uno per cartella in `plugins/kit/skills/`: vedi [Comandi](plugin.md#comandi).
+I controlli personali, negli script (blocchi di comandi, segreti e pattern vietati; avvisi di qualità e di pratica; promemoria su piano, chiusura, regole aggiornate e sito di documentazione) stanno nel plugin `plugins/kit/`, distribuito dal marketplace `.claude-plugin/marketplace.json`. Gli script condividono gli helper di `plugins/kit/scripts/lib/`: `io.mjs` (JSON senza BOM, scrittura atomica con nuovo tentativo su Windows, git con argomenti separati) e `secrets.mjs` (i pattern dei segreti usati da `guard-write` e da `guard-commands`). Cosa fanno e come si installano: [plugin.md](plugin.md). Dalla versione 1.9.0 il plugin aggiunge anche i comandi `/kit:...` (oggi undici), uno per cartella in `plugins/kit/skills/`: vedi [Comandi](plugin.md#comandi).
