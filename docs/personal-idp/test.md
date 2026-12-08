@@ -80,7 +80,7 @@ Il workflow `.github/workflows/dast.yml` del repository applicativo fa una scans
 - Lo scanner è il container `zap-baseline.py`, con immagine fissata al digest. Il report JSON e HTML è caricato come artefatto `zap-baseline-report`.
 - Il job fallisce solo su vulnerabilità di gravità alta. Gli avvisi minori restano nel report.
 - I falsi positivi stanno in `.zap/rules.tsv`, ognuno con il motivo sulla riga sopra. All'avvio il file è vuoto.
-- Stato: il workflow non è stato ancora eseguito in CI. Il primo avvio è sulla PR da `develop` a `main`; il rischio noto è il certificato di sviluppo, che il container potrebbe non accettare.
+- Stato: il workflow è stato eseguito in CI (run 48118222777) e il report non ha vulnerabilità di gravità alta: 1 avviso minore (HSTS non impostato) e 1 informativo. Il certificato di sviluppo non ha impedito la scansione. Limite: la baseline analizza solo tre URL (`/`, `/robots.txt`, `/sitemap.xml`); gli endpoint dell'API non sono coperti, e non c'è una issue che lo tracci.
 
 ## Test end-to-end
 
