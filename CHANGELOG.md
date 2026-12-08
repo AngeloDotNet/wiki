@@ -4,6 +4,40 @@ Registro delle modifiche alla wiki unificata (`docs/claude-config/`, `docs/sagre
 
 ## 2026-12-07
 
+### Claude config: versione 3.7.0 (`claude-config/plugin.md`, `contenuto.md`)
+
+**Perché:** il repository `claude-config` è passato alla 3.7.0 (2026-12-05) e le pagine non descrivevano ancora la divisione di `git-flusso.md`, gli helper condivisi del plugin, il blocco di `gh api` in scrittura e i nuovi segreti riconosciuti.
+
+**Cosa:** `contenuto.md`: la riga di `git-flusso.md` non parla più di PR, rilascio e skill; nuova riga per `git-pr-rilascio.md` (`rules-optional/`, letto prima di PR, tag e rilascio); nella sezione del plugin, gli helper `lib/io.mjs` e `lib/secrets.mjs`. `plugin.md`: `guard-commands` con il blocco di `gh api` in scrittura su impostazioni, accessi, merge, repository e ref; `guard-secrets` con i token GitHub, Slack, Stripe e npm e la chiave di archiviazione; paragrafo «Con la versione 3.7.0» nella sezione «Versioni».
+
+**Dove:** `docs/claude-config/contenuto.md`, `docs/claude-config/plugin.md`.
+
+**Verifica:** testo confrontato con `.claude/rules/`, `.claude/rules-optional/git-pr-rilascio.md`, `plugins/kit/scripts/guard-commands.mjs` e `plugins/kit/scripts/lib/secrets.mjs` del repository `claude-config`.
+
+### PersonalIdp: rotazione della chiave, test di architettura, Redis e pulizia dei token (`personal-idp/`)
+
+**Perché:** il repository `PersonalIdp` ha aggiunto dopo l'ultimo allineamento la rotazione con chiave precedente (#412), i test di architettura con ArchUnitNET (#418), la condivisione in Redis di DataProtection, rate limit e cache della localizzazione (#358 e seguenti), il job notturno di pulizia dei token OpenIddict (#294). La pagina della rotazione diceva che i token in corso smettono di valere subito.
+
+**Cosa:** `avvio.md`: la rotazione passa da `Certificates__PreviousSigningPaths__0` (un'ora di sovrapposizione). `test.md` e `architettura.md`: NetArchTest sostituito da ArchUnitNET; una dipendenza vietata fa fallire i test (non «non compila»). `configurazione.md`: Redis obbligatorio fuori da sviluppo con i tre usi (DataProtection, rate limit fail closed, cache FusionCache); job delle 03:30 per i token OpenIddict.
+
+**Dove:** `docs/personal-idp/avvio.md`, `test.md`, `architettura.md`, `configurazione.md`.
+
+**Verifica:** ogni affermazione confrontata con `src/PersonalIdp.Api/Program.cs`, `Jobs/OpenIddictTokensCleanup.cs`, `Services/RedisFixedWindowRateLimiter.cs`, `Infrastructure/Localization/LocalizationRegistration.cs` e `docs/runbook-sicurezza.md` del repository. Nessun cambio al repository applicativo.
+
+**Note:** la voce «Versione» della pagina PersonalIdp non è stata aggiunta: la pagina non riporta versioni. Avatar, tema nel profilo e pubblicazione su Docker Hub erano già documentati.
+
+### SagreEventi: versione nella pagina Informazioni (`sagreeventi/informazioni.md`)
+
+**Perché:** la pagina diceva che la versione di sviluppo era `1.1.0`, ma `src/SagreEventi.Web/package.json` è alla `1.2.0` dal rilascio del 2026-11-26.
+
+**Cosa:** `informazioni.md`, sezione «Versione e data della build»: `1.1.0` → `1.2.0`.
+
+**Dove:** `docs/sagreeventi/informazioni.md`.
+
+**Verifica:** `src/SagreEventi.Web/package.json` del repository `sagreeventi` (`"version": "1.2.0"`). Le altre pagine di SagreEventi già descrivevano la 1.2.0 (form a tre passi, mappa, periodi dei temi, aggiornamenti della PWA), verificate nel codice.
+
+**Note:** `license-management` e `blazor-ui` controllati senza modifiche: il `CHANGELOG.md` del repository `license-manager` non ha voci dopo l'11 novembre e il pacchetto di test resta `NetArchTest.Rules` 1.3.2 e il changelog di `fe-blazor-components` è coperto dalle voci della wiki.
+
 ### Rilascio 0.9.2
 
 **Corretto:** vulnerabilità di sicurezza delle dipendenze transitive, segnalate da `npm audit` (#106): `cross-spawn`, `ws`, `http-proxy-middleware`, `serve-handler` e `minimatch` aggiornati senza cambi di versione maggiore; override `minimatch` alzato a 11.0.10.
