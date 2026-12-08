@@ -72,6 +72,16 @@ npx playwright test
 
 `npm run build` serve ai test degli header, che leggono la build. Lo spec `console-pages.spec.ts` copre ora il tema scuro, ma non è ancora stato eseguito su queste pagine.
 
+## Scansione dinamica (DAST)
+
+Il workflow `.github/workflows/dast.yml` del repository applicativo fa una scansione passiva con OWASP ZAP baseline (#290). Parte su ogni pull request verso `main` e a mano, e non gira sul PC di sviluppo: il runner di GitHub Actions ha Docker.
+
+- Il job avvia l'API in `Development` con un PostgreSQL di servizio e un database di prova. Il certificato HTTPS è quello di sviluppo; l'amministratore di prova ha una password generata a ogni esecuzione, senza segreti nel repository.
+- Lo scanner è il container `zap-baseline.py`, con immagine fissata al digest. Il report JSON e HTML è caricato come artefatto `zap-baseline-report`.
+- Il job fallisce solo su vulnerabilità di gravità alta. Gli avvisi minori restano nel report.
+- I falsi positivi stanno in `.zap/rules.tsv`, ognuno con il motivo sulla riga sopra. All'avvio il file è vuoto.
+- Stato: il workflow non è stato ancora eseguito in CI. Il primo avvio è sulla PR da `develop` a `main`; il rischio noto è il certificato di sviluppo, che il container potrebbe non accettare.
+
 ## Test end-to-end
 
 I test end-to-end sono solo quelli Playwright della console (`src/PersonalIdp.AdminUI/e2e`, sezione precedente). Gli script PowerShell di `tools/e2e` sono stati eliminati (#57). Gli helper Playwright fanno il login con la pagina Razor `/Account/Login`: via richiesta HTTP per l'account di prova, nel browser per il flusso con il codice TOTP. Il flusso OIDC con PKCE è coperto dai test di integrazione (`OidcSignInFlowTests`).
