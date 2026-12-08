@@ -12,7 +12,7 @@ Le applicazioni si collegano come client OpenID Connect: fanno login con il codi
 ## Cosa fa
 
 - **Login OpenID Connect** con code flow, PKCE, refresh token e discovery (`/.well-known/openid-configuration`).
-- **Autenticazione a due fattori** (TOTP) con codici di recupero e claim `amr` nei token.
+- **Autenticazione a due fattori** (TOTP) con codici di recupero, ricordo del dispositivo per sette giorni e claim `amr` nei token.
 - **Profilo utente** (nome, cognome, lingua, tema) con i claim nei token e in userinfo, e immagine del profilo (avatar JPEG, PNG o WebP fino a 2 MB).
 - **Scadenza della password** configurabile, con cambio obbligatorio al login.
 - **Messaggi localizzati** in italiano e inglese, serviti da un endpoint dedicato.
