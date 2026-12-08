@@ -5,7 +5,7 @@ sidebar_position: 4
 
 # Architettura
 
-PersonalIdp segue la Clean Architecture: le dipendenze vanno dall'esterno verso il dominio, e il dominio non dipende da nulla. Le regole di dipendenza sono verificate da test di architettura, quindi una dipendenza vietata non compila.
+PersonalIdp segue la Clean Architecture: le dipendenze vanno dall'esterno verso il dominio, e il dominio non dipende da nulla. Le regole di dipendenza sono verificate da test di architettura, quindi una dipendenza vietata fa fallire la suite di test.
 
 ## Livelli della soluzione
 

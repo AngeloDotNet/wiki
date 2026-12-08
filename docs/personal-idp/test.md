@@ -11,7 +11,7 @@ sidebar_position: 5
 
 - **Test unitari** per Domain, Application, Infrastructure e Api, con xUnit v3 sul Microsoft Testing Platform.
 - **Test di contratto OpenAPI**: il documento servito in ambiente di sviluppo deve restare compatibile con `src/PersonalIdp.AdminUI/openapi/openapi.json`. Una modifica compatibile passa; una incompatibile (endpoint, parametro o proprietà rimossi, tipo cambiato, campo obbligatorio aggiunto) fa fallire il test, a meno che la versione dello schema (`info.version`) non sia salita. Lo schema si rigenera con `PERSONALIDP_UPDATE_OPENAPI=true dotnet test tests/PersonalIdp.IntegrationTests --filter OpenApi`.
-- **Test di architettura** con NetArchTest.Rules: verificano che i livelli dipendano solo da quelli consentiti.
+- **Test di architettura** con ArchUnitNET (`TngTech.ArchUnitNET`): verificano che i livelli dipendano solo da quelli consentiti. Una dipendenza vietata fa fallire il test.
 - **Test di integrazione** con `WebApplicationFactory` su un database PostgreSQL di prova.
 
 ### Database dei test di integrazione
