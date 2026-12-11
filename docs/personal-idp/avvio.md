@@ -83,7 +83,7 @@ Copy-Item .env.example .env   # poi compilare .env: resta fuori dal repository
 docker compose -f docker-compose.yml -f docker-compose.prod.yml --env-file .env up -d --build
 ```
 
-PostgreSQL e Redis sono esterni: su produzione esiste già un'istanza di ciascuno sul server. I certificati di firma e cifratura sono file sull'host, montati in sola lettura. Il reverse proxy nginx dell'host instrada per percorso: l'API riceve `/api`, `/connect`, `/Account`, `/.well-known` e `/openapi`, la SPA di login riceve `/sign-in`, `/consent`, `/sessions`, `/setup` e `/error`, la console riceve il resto. I container sono raggiungibili solo da `127.0.0.1`.
+PostgreSQL e Redis sono esterni: su produzione esiste già un'istanza di ciascuno sul server (per Redis vedi [Configurazione di Redis](configurazione.md#configurazione-di-redis)). I certificati di firma e cifratura sono file sull'host, montati in sola lettura. Il reverse proxy nginx dell'host instrada per percorso: l'API riceve `/api`, `/connect`, `/Account`, `/.well-known` e `/openapi`, la SPA di login riceve `/sign-in`, `/consent`, `/sessions`, `/setup` e `/error`, la console riceve il resto. I container sono raggiungibili solo da `127.0.0.1`.
 
 Al primo avvio su un database vuoto impostare `DATABASE_MIGRATE_ON_STARTUP=true`, poi riportarlo a `false`. Le variabili sono descritte in [Configurazione](configurazione.md#docker).
 
@@ -127,7 +127,7 @@ Nel `.env` del server: `CERTS_DIR=/etc/personalidp/certs`, `SIGNING_CERT_FILE=si
 
 | Percorso | A cosa serve |
 |---|---|
-| `/sign-in` (SPA di login) | Login con l'account amministratore dei secrets; al primo accesso l'MFA va configurato nella pagina `/setup` della SPA di login |
+| `/sign-in` (SPA di login) | Login con l'account amministratore dei secrets; al primo accesso l'MFA va configurato nella pagina `/setup` della SPA di login, con app di autenticazione o passkey |
 | `/.well-known/openid-configuration` | Discovery OpenID Connect |
 | `/Account/Manage/Profile` | Profilo: nome, cognome, lingua, immagine |
 | `/Account/Manage/ChangePassword` | Cambio password |

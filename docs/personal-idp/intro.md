@@ -12,13 +12,15 @@ Le applicazioni si collegano come client OpenID Connect: fanno login con il codi
 ## Cosa fa
 
 - **Login OpenID Connect** con code flow, PKCE, refresh token e discovery (`/.well-known/openid-configuration`).
-- **Autenticazione a due fattori** (TOTP) con codici di recupero, ricordo del dispositivo per sette giorni e claim `amr` nei token.
+- **Ri-autenticazione chiesta dal client** (`prompt=login`, `max_age`, `prompt=consent`, `auth_time`) e logout OIDC con pagina di conferma contro il CSRF.
+- **Autenticazione a due fattori** con codice TOTP o passkey (WebAuthn), codici di recupero, ricordo del dispositivo per sette giorni e claim `amr` nei token.
+- **Registrazione pubblica** disattivabile (`App:RegistrationEnabled`) e pagina delle **applicazioni autorizzate** per revocare i consensi dati.
 - **Profilo utente** (nome, cognome, lingua, tema) con i claim nei token e in userinfo, e immagine del profilo (avatar JPEG, PNG o WebP fino a 2 MB).
 - **Scadenza della password** configurabile, con cambio obbligatorio al login.
 - **Messaggi localizzati** in italiano e inglese, serviti da un endpoint dedicato.
 - **Permessi gestiti nel database**: i ruoli concedono permessi granulari, che si possono creare, descrivere e cancellare; i permessi di sistema restano fissi.
 - **API admin** per client, scope, utenti, ruoli e permessi, con revoca immediata dell'accesso.
-- **Console di amministrazione** (SPA Angular in `src/PersonalIdp.AdminUI/`): mostra le sezioni in base ai permessi dell'utente e usa la sessione a cookie del login.
+- **Console di amministrazione** (SPA Angular in `src/PersonalIdp.AdminUI/`): mostra le sezioni in base ai permessi dell'utente e usa la sessione a cookie del login. Da lì si può anche azzerare l'MFA di un utente e gestirne le sessioni.
 - **Posta di conferma e recupero** inviata tramite SMTP in background.
 
 :::info Stato di sviluppo
