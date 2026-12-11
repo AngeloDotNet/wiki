@@ -31,7 +31,7 @@ Le richieste `/api` senza sessione valida ricevono `401` o `403`, non un redirec
 
 ### Sessioni del browser
 
-Ogni accesso apre una sessione del browser, registrata nella tabella `UserSessions`. La pagina `/sessions` della SPA di login elenca le sessioni attive dell'utente, con l'etichetta del dispositivo (browser e sistema operativo, mai l'user-agent intero né l'indirizzo IP), e permette di revocarne una o tutte le altre. Chiudono le sessioni: il logout, la revoca manuale, il cambio password (chiude le altre sessioni e lascia aperta quella corrente), il reset password, il blocco e la cancellazione dell'utente. Una sessione revocata o scaduta rifiuta il cookie alla richiesta successiva. Revocare una sessione non tocca i token OpenIddict; il cambio e il reset della password li revocano. Ogni notte alle 03:00 (ora del server) un job elimina le sessioni scadute o revocate (issue #339). Alle 03:30 un altro job (`OpenIddictTokensCleanup`) revoca i token OpenIddict scaduti ancora validi ed elimina token e autorizzazioni non più validi; non ritenta in caso di errore, e gira in una sola istanza senza lock.
+Ogni accesso apre una sessione del browser, registrata nella tabella `UserSessions`. La pagina `/sessions` della SPA di login elenca le sessioni attive dell'utente, con l'etichetta del dispositivo (browser e sistema operativo, mai l'user-agent intero né l'indirizzo IP), e permette di revocarne una o tutte le altre. Chiudono le sessioni: il logout (della SPA e quello OIDC diretto, #505), la revoca manuale, il cambio password (chiude le altre sessioni e lascia aperta quella corrente), il reset password, il blocco e la cancellazione dell'utente. Una sessione revocata o scaduta rifiuta il cookie alla richiesta successiva. Revocare una sessione non tocca i token OpenIddict; il cambio e il reset della password li revocano. Ogni notte alle 03:00 (ora del server) un job elimina le sessioni scadute o revocate (issue #339). Alle 03:30 un altro job (`OpenIddictTokensCleanup`) revoca i token OpenIddict scaduti ancora validi ed elimina token e autorizzazioni non più validi; non ritenta in caso di errore, e gira in una sola istanza senza lock.
 
 ## Docker
 
@@ -44,16 +44,51 @@ Le variabili di produzione stanno in `.env`, copiato da `.env.example` nella rad
 - **Log:** l'API scrive su file nel volume `api-logs`, con la retention di 90 giorni del sink Serilog.
 - **Avatar:** `Storage__AvatarPath` punta a `/app/avatars`, nel volume dedicato `api-avatars`: i file restano fuori dall'immagine e dalla webroot.
 - **Immagini su Docker Hub:** il workflow `.github/workflows/build-push.yml` pubblica `personalidp-api`, `personalidp-adminui` e `personalidp-loginui` a ogni push su `main` e a ogni tag `X.Y.Z`, con i tag `latest`, lo SHA del commit e la versione. Usa i segreti del repository `DOCKERHUB_USERNAME` e `DOCKERHUB_TOKEN`.
+- **Passkey:** `PASSKEY_RELYING_PARTY_ID` è obbligatorio, vedi «Passkey».
 - **Seed:** `SEED_ADMIN_EMAIL` e `SEED_ADMIN_PASSWORD` creano l'amministratore iniziale. I client di prova `test-spa` e `test-service` esistono solo in sviluppo (`appsettings.Development.json`, #401): in produzione il seed non li crea, e il secret di `test-service` sta in user-secrets.
 - **Migrazioni:** `DATABASE_MIGRATE_ON_STARTUP` è `true` solo per il primo avvio su un database vuoto.
 
 I limiti `*_MEM_LIMIT` e `*_CPUS` sono valori proposti, da confermare per il server.
 
+### Configurazione di Redis
+
+Redis non è solo una cache: conserva il portachiavi di Data Protection (`PersonalIdp-DataProtection-Keys`). Se va perso, sessioni e link di reimpostazione e conferma smettono di valere e **i segreti TOTP nel database non si decifrano più**.
+
+| Impostazione | Valore | Perché |
+|---|---|---|
+| password | `--requirepass` | il portachiavi è salvato in chiaro: chi legge Redis e il database può decifrare i segreti TOTP |
+| `appendonly` | `yes` | con i soli snapshot RDB un crash può perdere le ultime scritture |
+| `maxmemory-policy` | `noeviction` | con una policy `allkeys-*` Redis può eliminare il portachiavi |
+| `/data` | volume o cartella del server | i dati restano quando il container viene ricreato |
+
+La chiave del portachiavi non ha un TTL e non va impostato: la scadenza è dentro ogni chiave (90 giorni), e quelle scadute servono ancora a decifrare i dati precedenti.
+
+In produzione Redis è l'istanza del server; nel `docker-compose.yml` del repository c'è un servizio commentato per gli ambienti senza Redis, con questo comando:
+
+```yaml
+command: ["sh", "-c", "exec redis-server --requirepass \"$$REDIS_PASSWORD\" --appendonly yes --maxmemory-policy noeviction"]
+```
+
+**Attivare l'AOF su un'istanza che ha già dei dati:** prima `CONFIG SET appendonly yes` da `redis-cli`, poi attendere `aof_last_bgrewrite_status:ok` in `INFO persistence`, copiare la cartella dei dati e solo dopo aggiungere `--appendonly yes` al comando del container e ricrearlo. Riavviare direttamente con l'opzione fa partire Redis da un AOF vuoto.
+
+**Backup:** la cartella dei dati di Redis va salvata insieme al database, protetta e tenuta separata. Procedura di copia e ripristino nel runbook del repository applicativo.
+
 ## Consenso dei client
 
 Tutti i client chiedono il consenso esplicito, `test-spa` compreso. Quando un client chiede l'accesso e l'utente non ha ancora consentito, `/connect/authorize` lo manda alla pagina `/consent` della SPA di login, con la richiesta da riprendere. La pagina mostra il client e gli scope richiesti. «Consenti» memorizza il consenso per utente, client e scope; «Nega» rimanda il client con `error=access_denied` e non memorizza nulla. Un consenso già dato non viene chiesto di nuovo, a meno che la richiesta non chieda scope in più: il consenso parziale non vale per gli scope nuovi, e il token contiene solo gli scope richiesti in quella richiesta.
 
-Il consenso è un'autorizzazione di OpenIddict, quindi non ha tabelle proprie. La decisione accetta solo scope standard o registrati, e solo client e redirect URI registrati. All'avvio il seed porta a `Explicit` il consenso anche dei client già presenti: `test-spa` nel database di sviluppo diventa `Explicit` al prossimo avvio. Il seed cambia solo quel campo; redirect, scope, permessi e secret dei client esistenti restano quelli del database. Non c'è ancora una pagina per revocare un consenso già dato.
+Il consenso è un'autorizzazione di OpenIddict, quindi non ha tabelle proprie. La decisione accetta solo scope standard o registrati, e solo client e redirect URI registrati. All'avvio il seed porta a `Explicit` il consenso anche dei client già presenti: `test-spa` nel database di sviluppo diventa `Explicit` al prossimo avvio. Il seed cambia solo quel campo; redirect, scope, permessi e secret dei client esistenti restano quelli del database. Un consenso già dato si revoca dalla pagina `/authorized-apps` della SPA di login (#492): elenca le applicazioni autorizzate dell'utente (`GET /api/account/authorized-apps`) e «Revoca» (`DELETE /api/account/authorized-apps/{id}`) cancella quel consenso, così alla prossima richiesta il client chiede di nuovo il consenso; il consenso di un altro utente risponde 404. Le pagine `/sessions` e `/authorized-apps` non hanno ancora un link nel menu.
+
+## Ri-autenticazione chiesta dal client e logout (ADR 0013)
+
+`/connect/authorize` rispetta i parametri con cui un client protegge un'azione:
+
+- **`prompt=login` e `max_age`:** forzano un nuovo accesso con secondo fattore. `max_age` si considera superato se l'accesso è più vecchio del valore, se il valore non è un numero o è negativo, o se l'ora dell'accesso non è nota. La richiesta resta in un cookie `__Host-` protetto con Data Protection, valido 10 minuti e cancellato quando il codice viene emesso, così il ritorno dalla pagina di accesso non crea un ciclo. Mentre la richiesta è in corso il ricordo del dispositivo non salta il TOTP.
+- **`auth_time`:** l'id_token e i token rinnovati riportano l'ora del vero accesso (resta uguale con il refresh).
+- **`prompt=none`:** il client riceve `login_required` o `consent_required` invece di una pagina.
+- **`prompt=consent`:** riporta sempre alla pagina `/consent`, anche con un consenso già dato; dopo «Consenti» il ritorno non ripropone il consenso.
+
+**Logout (`/connect/logout`, GET e POST):** la sessione si chiude direttamente solo se la richiesta porta un `id_token_hint` valido (verificato da OpenIddict) dello stesso utente della sessione; in quel caso si revoca anche la riga in `UserSessions` (#505). Altrimenti non si chiude nulla e il browser va alla pagina `/logout` della SPA di login (Esci / Resta connesso): confermando, la SPA chiude la sessione con la chiamata protetta da antiforgery e riprende la richiesta. Così un sito terzo non può disconnettere l'utente con un link o un form (CSRF). Senza sessione la risposta OIDC parte subito. Il `post_logout_redirect_uri` deve essere registrato per il client.
 
 ## Origini della SPA
 
@@ -67,17 +102,36 @@ Un endpoint protetto dal nome di un permesso funziona anche per permessi creati 
 
 ## Autenticazione a due fattori
 
-Il secondo fattore (TOTP) è obbligatorio per tutti gli utenti, anche per l'amministratore di bootstrap e per gli utenti creati dalle API (ADR 0009).
+Il secondo fattore è obbligatorio per tutti gli utenti, anche per l'amministratore di bootstrap e per gli utenti creati dalle API (ADR 0009). Può essere il codice TOTP di un'app di autenticazione o una passkey (ADR 0014): ne basta uno.
 
-- **Primo accesso senza MFA:** dopo una password corretta non si ottiene una sessione. La pagina `/setup` della SPA di login mostra la chiave da inserire nell'app di autenticazione e chiede il codice. Il passaggio è protetto da un cookie di setup a vita breve, che vale solo per la configurazione dell'MFA.
-- **Attivazione completata:** con un codice valido l'accesso è completato e vengono generati i codici di recupero, da conservare per il caso in cui il dispositivo non sia disponibile.
-- **Login successivi:** dopo la password il login chiede il codice TOTP o un codice di recupero.
+- **Primo accesso senza MFA:** dopo una password corretta non si ottiene una sessione. Nella pagina `/setup` della SPA di login si sceglie tra app di autenticazione e passkey: con l'app la pagina mostra la chiave da inserire e chiede il codice. Il passaggio è protetto da un cookie di setup a vita breve, che vale solo per la configurazione dell'MFA.
+- **Attivazione completata:** con un codice o una passkey validi l'accesso è completato e vengono generati i codici di recupero, da conservare per il caso in cui il dispositivo non sia disponibile.
+- **Login successivi:** dopo la password il login propone i metodi dell'account: codice TOTP, passkey o codice di recupero.
 - **Ricordo del dispositivo (#371):** con la casella «Ricorda questo dispositivo per 7 giorni» il browser non chiede più il secondo fattore per sette giorni dalla creazione del ricordo. È l'unica eccezione alla regola «obbligatorio per tutti»; il ricordo non si crea con un codice di recupero. Ogni utente ha al massimo tre dispositivi ricordati (il quarto sostituisce il più vecchio), revocabili singolarmente o tutti insieme nella pagina `/trusted-devices`. Il ricordo non vale per le azioni sensibili, che restano soggette alla ri-autenticazione, e il cambio o il reset della password lo revocano.
 - **Reimpostazione da amministratore:** un amministratore può reimpostare il secondo fattore di un utente dalle API admin; al login successivo l'utente torna alla configurazione.
 - **Chiave a riposo:** la chiave dell'autenticatore è cifrata nel database con ASP.NET Data Protection. Le chiavi create prima di questa versione si cifrano una volta sola con il comando `--encrypt-totp-keys` (vedi «Prima configurazione» in `avvio.md`).
 - **Riuso del codice:** un codice già accettato non vale una seconda volta per 90 secondi. Un codice usato per attivare l'MFA non entra al primo accesso nella stessa finestra: serve il codice successivo, che cambia ogni 30 secondi. Identity accetta i codici da due step prima a due step dopo, quindi gli altri codici di quella finestra restano accettabili una volta ciascuno (ADR 0009).
 
 Gli account esistenti senza MFA vedono la configurazione al prossimo login con password corretta.
+
+### Passkey
+
+La passkey (impronta, volto o PIN del dispositivo) è un secondo fattore: la password resta il primo passo. È richiesta la verifica dell'utente sul dispositivo.
+
+- **Gestione:** nella pagina `/mfa` della SPA di login si aggiungono e si rimuovono le passkey, al massimo 10 per utente. Aggiunta e rimozione richiedono la conferma recente della sessione. La console di amministrazione non le gestisce.
+- **Ultimo fattore:** non si può rimuovere. La rimozione di una passkey chiude le altre sessioni e i dispositivi ricordati.
+- **Conferma delle azioni sensibili:** si può usare la passkey al posto del codice TOTP, sempre insieme alla password, anche nella console.
+- **Ricordo del dispositivo:** il login con passkey non lo crea e non lo usa.
+- **Dominio:** `Passkeys:RelyingPartyId` (`PASSKEY_RELYING_PARTY_ID` in Docker) è il dominio comune a console e login, senza schema né porta; in sviluppo è `localhost`. È obbligatorio: fuori da sviluppo, se manca, l'API non parte. Cambiarlo invalida tutte le passkey. Le origini ammesse sono quelle di `Spa:AllowedOrigins`.
+- **Stato temporaneo e HTTPS:** lo stato di registrazione e accesso sta in Redis per al massimo 5 minuti (in memoria solo in sviluppo). Serve HTTPS con un certificato che il browser considera valido.
+- **Migrazioni:** `AddPasskeys` e `AddAuthenticatorEnabled`.
+- **Eventi nei log:** `PasskeyRegistered`, `PasskeyRemoved`, `PasskeyLoginSucceeded` e `PasskeyAssertionFailed`, senza chiavi né challenge.
+
+Le API: `/api/auth/mfa-setup/passkey` (primo accesso), `/api/auth/passkey` (accesso), `/api/account/passkeys` (gestione) e `/api/session/reauthenticate` (conferma); le opzioni di ogni operazione si chiedono al percorso `.../options` corrispondente.
+
+### Passkey persa o rubata
+
+L'utente accede con un altro fattore (un'altra passkey, il codice dell'app o un codice di recupero) e la rimuove da `/mfa`. Se non ha altri modi di accedere, un amministratore azzera il secondo fattore dalla console. Poi si controllano nei log gli eventi delle passkey di quell'utente. La procedura completa è nel runbook del repository applicativo.
 
 ## Eventi di sicurezza nei log
 
@@ -116,3 +170,16 @@ Endpoint pubblico:
 - `GET /api/localization/dictionary?lang=it`: restituisce tutte le chiavi della lingua, con `ETag`. Con `If-None-Match` uguale risponde `304`. Una lingua non supportata risponde `400` con `ERROR_LOCALE_NOT_SUPPORTED`.
 
 La migrazione `AddLocalization` va applicata prima di usare la localizzazione.
+
+## Registrazione pubblica
+
+`App:RegistrationEnabled` (predefinito `true`) attiva o disattiva la registrazione pubblica (#495). Con `false` `POST /api/auth/register` risponde 404 e la SPA di login nasconde il link «Registrati», leggendo lo stato da `GET /api/auth/options`.
+
+## Reset dell'MFA e sessioni di un utente (console admin)
+
+Dalla pagina Utenti della console un amministratore può (#493):
+
+- **Azzerare il secondo fattore** (`POST /api/admin/users/{id}/reset-mfa`, permesso `users.manage`): disattiva il TOTP, rimuove le passkey, rigenera la chiave, cancella i codici di recupero, revoca i dispositivi ricordati, le sessioni e i token OpenIddict dell'utente, che riconfigura l'MFA al prossimo accesso (l'MFA resta obbligatorio). Un amministratore non può azzerare il proprio fattore (409).
+- **Vedere e revocare le sessioni** dell'utente (`GET`/`DELETE /api/admin/users/{id}/sessions`, permesso `users.read` per l'elenco e `users.manage` per revocare una sessione o tutte).
+
+Le azioni che modificano richiedono il token antiforgery e una ri-autenticazione recente dell'amministratore (password e codice TOTP o passkey, entro 5 minuti): la console mostra un dialogo e ripete la richiesta. Un access token già emesso resta valido fino alla scadenza (1 ora). Gli eventi `MfaResetByAdmin` e `SessionRevokedByAdmin` finiscono nei log di sicurezza. La procedura di emergenza è nel runbook del repository applicativo.
