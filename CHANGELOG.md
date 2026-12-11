@@ -2,6 +2,18 @@
 
 Registro delle modifiche alla wiki unificata (`docs/claude-config/`, `docs/sagreeventi/`, `docs/license-management/`, `docs/personal-idp/` e `docs/blazor-ui/`). Giorni più recenti in alto; dentro lo stesso giorno, gli interventi più recenti in alto.
 
+## 2026-12-11
+
+### PersonalIdp: log ed eventi di sicurezza (`personal-idp/`)
+
+**Perché:** PersonalIdp ha cambiato destinazione e formato dei log e aggiunto due eventi di sicurezza (issue #499 del repository applicativo).
+
+**Cosa:** log in JSON su stdout e su file, con la differenza di conservazione; livello di `OpenIddict`; eventi `AuthSecondFactorFailed` e `RefreshTokenReuse`; limiti noti aggiornati.
+
+**Dove:** `docs/personal-idp/configurazione.md`.
+
+**Verifica:** testo allineato a `docs/readme/` del repository applicativo; `npm run typecheck` e `npm run build`.
+
 ## 2026-12-10
 
 ### PersonalIdp: configurazione di Redis (`personal-idp/`)
