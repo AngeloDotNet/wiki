@@ -53,6 +53,8 @@ Con Playwright e `@axe-core/playwright` (accessibilità, WCAG 2 A e AA), in `src
 
 Servono l'API avviata su `https://localhost:7139`, le migrazioni applicate e un amministratore con il doppio fattore attivo (ADR 0009). Le credenziali e il segreto TOTP dell'amministratore passano da variabili d'ambiente, mai dal repository. Il segreto compare una sola volta, durante la configurazione dell'autenticatore: va salvato in quel momento, perché dopo non si può più leggere.
 
+L'amministratore accede una volta sola in `global-setup.ts` e i test riusano quella sessione. Un codice TOTP già usato è rifiutato: tra due esecuzioni ravvicinate attendere 30 secondi. L'API limita le richieste di accesso a 10 al minuto per IP: per l'intera suite avviarla in sviluppo con un limite più alto, per esempio `App__AuthRequestsPerMinute=100`.
+
 ```powershell
 cd src/PersonalIdp.AdminUI
 npx playwright install chromium
@@ -68,7 +70,11 @@ npx playwright test
 | `permissions.spec.ts` | Pagina Permessi: crea, legge, modifica ed elimina con conferma; axe in tema chiaro e scuro |
 | `console-pages.spec.ts` | Pagine Utenti, Ruoli, Permessi, Client e Scope: nome dei pulsanti e axe in tema chiaro e scuro (da eseguire con il segreto TOTP dell'amministratore) |
 | `security-headers.spec.ts` | CSP e header di sicurezza sulla risposta HTTP della build di produzione, tipi MIME, path traversal rifiutato, avvio senza violazioni CSP |
+| `passkey.spec.ts` | Setup, accesso e conferma di un'azione sensibile con una passkey (autenticatore virtuale di Chromium) |
+| `admin-session.spec.ts` | Accesso dell'amministratore con il secondo fattore, contro un'API finta (non serve l'applicazione) |
 | `test-user.spec.ts`, `totp.spec.ts` | Account di prova con MFA; codici TOTP contro i vettori RFC 6238 |
+
+`passkey.spec.ts` richiede un database appena creato, perché l'amministratore non deve avere un secondo fattore: si avvia l'API su quel database, la console sulla porta 4200 e la SPA di login sulla 4300, entrambe in HTTPS, con `E2E_FRESH_ADMIN_EMAIL` ed `E2E_FRESH_ADMIN_PASSWORD` uguali all'amministratore del seed.
 
 `npm run build` serve ai test degli header, che leggono la build. Lo spec `console-pages.spec.ts` copre ora il tema scuro, ma non è ancora stato eseguito su queste pagine.
 

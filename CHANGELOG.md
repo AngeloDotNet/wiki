@@ -2,6 +2,40 @@
 
 Registro delle modifiche alla wiki unificata (`docs/claude-config/`, `docs/sagreeventi/`, `docs/license-management/`, `docs/personal-idp/` e `docs/blazor-ui/`). Giorni più recenti in alto; dentro lo stesso giorno, gli interventi più recenti in alto.
 
+## 2026-12-10
+
+### PersonalIdp: configurazione di Redis (`personal-idp/`)
+
+**Perché:** Redis conserva il portachiavi che serve anche a decifrare i segreti TOTP, e la wiki non diceva come configurarlo (issue #548 del repository applicativo).
+
+**Cosa:** nuova sezione con AOF, `noeviction`, assenza di TTL, attivazione dell'AOF su un'istanza con dati e backup; rimando dall'avvio con Docker.
+
+**Dove:** `docs/personal-idp/configurazione.md`, `avvio.md`.
+
+**Verifica:** testo allineato a `docs/readme/docker.md` e al runbook del repository applicativo; `npm run typecheck` e `npm run build`.
+
+### PersonalIdp: passkey come secondo fattore (`personal-idp/`)
+
+**Perché:** la versione 0.6.0 di PersonalIdp ha aggiunto le passkey (issue #489 e #538 del repository applicativo) e la wiki non le citava.
+
+**Cosa:** secondo fattore con TOTP o passkey; nuova sezione su gestione, configurazione (`Passkeys:RelyingPartyId`, `PASSKEY_RELYING_PARTY_ID`), endpoint, migrazioni, eventi e passkey persa o rubata; reset dell'MFA, test end-to-end ed elenco degli ADR aggiornati.
+
+**Dove:** `docs/personal-idp/intro.md`, `configurazione.md`, `avvio.md`, `test.md`, `architettura.md`.
+
+**Verifica:** testo confrontato con ADR 0014, runbook, `docs/readme/` ed endpoint del repository applicativo; `npm run typecheck` e `npm run build` eseguiti.
+
+## 2026-12-09
+
+### Claude config: Fase 4 delle skill e degli hook, non ancora rilasciata (`claude-config/plugin.md`)
+
+**Perché:** il repository `claude-config` ha chiuso la Fase 4 (issue #200, passi #201–#210) dopo la 3.7.0; le modifiche sono nel repository ma non ancora rilasciate, e la pagina del plugin non le descriveva tutte.
+
+**Cosa:** nella tabella dei comandi: `/kit:buongiorno` con lo stato di git già raccolto e il modello Sonnet; `/kit:buonasera` con lo script `priorita.mjs`; `/kit:avvia-progetto` con il commit `chore(rules)`; `/kit:regole` con il caso C; `/kit:commit-passo` con `git fetch origin` e partenza da `origin/develop`; frase sugli argomenti corretta (`rilascio` e `revisione` ne hanno due); voce `priorita` di `kit-progetti.json` scritta con lo script. Restano le aggiunte già fatte nella stessa pagina per `/kit:diagnosi`, `KIT_HOOKS` e il registro dei blocchi.
+
+**Dove:** `docs/claude-config/plugin.md`.
+
+**Verifica:** testo confrontato con `plugins/kit/skills/*/SKILL.md`, `plugins/kit/scripts/priorita.mjs` e `docs/skill.md` del repository `claude-config`.
+
 ## 2026-12-07
 
 ### Claude config: versione 3.7.0 (`claude-config/plugin.md`, `contenuto.md`)
