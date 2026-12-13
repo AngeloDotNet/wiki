@@ -5,7 +5,7 @@ sidebar_label: Plugin kit
 
 # Plugin `kit`
 
-Il repository è anche un **marketplace** di Claude Code (`claude-config`) che contiene il plugin `kit`: controlli personali, distribuiti in script, che fanno rispettare in modo tecnico alcune regole del template e tengono Claude allineato alle regole aggiornate. Il plugin si installa una volta per macchina e vale per tutti i progetti; alcuni controlli valgono solo nei progetti che hanno `.claude/rules/core.md` (vedi [Attivazione](#attivazione)). Le regole (`.claude/rules/`) non fanno parte del plugin e si copiano nei progetti come descritto in [Come si usa](uso.md). Il plugin aggiunge anche i comandi `/kit:...` (oggi undici; sezione [Comandi](#comandi)).
+Il repository è anche un **marketplace** di Claude Code (`claude-config`) che contiene il plugin `kit`: controlli personali, distribuiti in script, che fanno rispettare in modo tecnico alcune regole del template e tengono Claude allineato alle regole aggiornate. Il plugin si installa una volta per macchina e vale per tutti i progetti; alcuni controlli valgono solo nei progetti che hanno `.claude/rules/core.md` (vedi [Attivazione](#attivazione)). Le regole (`.claude/rules/`) non fanno parte del plugin e si copiano nei progetti come descritto in [Come si usa](uso.md). Il plugin aggiunge anche i comandi `/kit:...` (oggi dodici; sezione [Comandi](#comandi)).
 
 ## Cosa contiene
 
@@ -193,7 +193,7 @@ Con la versione 1.13.0: il hook non blocca più `git init` né la forma dell'ogg
 
 Con la versione 1.14.0: il plugin ha ventuno comandi, con le nuove `/kit:verifica-frontend` e `/kit:sicurezza`; tutte le skill, tranne `/kit:pr-develop`, hanno `disable-model-invocation: true` e partono solo se le lanci tu (`/kit:pr-develop` la può lanciare Claude, solo dopo il tuo sì al termine di `/kit:commit-passo`); le tredici skill di revisione e controllo hanno anche `disallowed-tools: Edit Write NotebookEdit`, quindi non possono modificare file; ogni skill apre la risposta con la riga «Modello in uso: …», che serviva a vedere l'effetto del campo `model` (la riga è poi stata rimossa, non ancora rilasciato: il modello la leggeva dal contesto di inizio sessione e poteva dire un modello diverso da quello usato, mentre `model` funzionava; il modello realmente usato si legge nel registro della sessione, campo `message.model`); `/kit:consegna` ha il gruppo «non verificata» e un blocco «Da lanciare»; il hook `guard-commands` non scambia più le redirezioni (`2>&1`) per argomenti di git; `docker.md` diventa un modulo opzionale; `/kit:buonasera` consiglia `/clear` o `/compact` secondo il criterio di `lavoro.md`. Dopo l'aggiornamento, `/reload-plugins` o una nuova sessione; nei progetti conviene `/kit:aggiorna-regole`.
 
-Il procedimento per chi mantiene il template è in [Manutenzione](manutenzione.md).
+Ciò che va fatto nei progetti passando da una versione all'altra è in `docs/migrazione.md` del repository. Il procedimento per chi mantiene il template è in [Manutenzione](manutenzione.md).
 
 ## Regole aggiornate: cosa controlla `rules-watch`
 
@@ -202,7 +202,7 @@ Il controllo `rules-watch` gira nello script `prompt-start`, insieme al promemor
 - **Regole cambiate nella sessione.** Se un file di regole cambia (o viene aggiunto o rimosso) tra un messaggio e l'altro, Claude riceve l'elenco e l'ordine di rileggerlo. Il promemoria compare una volta sola per modifica; se nulla è cambiato, nessun testo in più.
 - **Diff con git.** In un repository l'avviso include il `git diff` dei soli file cambiati, calcolato dall'hash di `HEAD` salvato (commit successivi e modifiche non committate). Il diff è troncato e, a inizio sessione, limitato in modo che l'output resti sotto i 10.000 caratteri. Senza git, o con un hash non valido, resta l'elenco dei file. I file nuovi non tracciati compaiono nell'elenco ma non nel diff.
 - **Regole del template più recenti.** Una volta per sessione e per progetto, `rules-watch` confronta la versione di ogni modulo di regole con intestazione di versione (per ora `core.md` e `frontend.md`) tra il progetto e il template, solo per i moduli che il progetto ha. Se un modulo del template è più avanti, Claude riceve i moduli con le versioni e i file diversi e deve proporti l'allineamento con una sola domanda: non copia nulla senza il tuo ok. Una differenza di contenuto a parità di versione non viene segnalata (potrebbe essere una deroga voluta, da annotare in `CLAUDE.md`).
-- **Cartella del template.** Si legge dalla variabile d'ambiente `KIT_CONFIG_TEMPLATE_DIR`, da impostare una volta per macchina con il percorso della cartella del template (per esempio nella sezione `env` di `~/.claude/settings.json`). Il plugin non ha un percorso di default: senza la variabile il confronto non parte e Claude riceve un avviso che chiede il percorso. Se la cartella non esiste o non contiene `.claude/rules`, Claude riceve un avviso (una volta per sessione) e ti chiede il percorso corretto. Il confronto è saltato nel template stesso e nei progetti senza file di regole.
+- **Cartella del template.** Si legge dalla variabile d'ambiente `KIT_CONFIG_TEMPLATE_DIR`, da impostare una volta per macchina con il percorso della cartella del template (come variabile di sistema o di shell; il blocco `env` di `~/.claude/settings.json` non è stato verificato per gli hook). Il plugin non ha un percorso di default: senza la variabile il confronto non parte e Claude riceve un avviso che chiede il percorso. Se la cartella non esiste o non contiene `.claude/rules`, Claude riceve un avviso (una volta per sessione) e ti chiede il percorso corretto. Il confronto è saltato nel template stesso e nei progetti senza file di regole.
 
 ## Versione del plugin: promemoria di aggiornamento
 
@@ -273,7 +273,7 @@ Restano fuori dai hook anche il lint automatico dopo ogni modifica e `docker com
 
 ## Versionamento
 
-SemVer. La versione sale solo al rilascio, insieme a una sottosezione di rilascio in `CHANGELOG.md`, sotto il titolo del giorno.
+SemVer. È MAJOR ciò che richiede un intervento di chi usa il kit (comandi, hook o moduli rimossi o rinominati, numerazione dei `§`, formato dei file di configurazione); aggiunte e regole più severe senza interventi sono MINOR, le correzioni PATCH (ADR 0014 nel repository). La versione sale solo al rilascio, insieme a una sottosezione di rilascio in `CHANGELOG.md`, sotto il titolo del giorno.
 
 Con la versione 1.15.0: promemoria automatico sulla versione del plugin (una volta per sessione e per progetto, se il template ha una versione più recente) e rimozione della riga «Modello in uso» dalle skill. Con la versione 1.16.0: il log dei modelli usati nella sessione, con il comando `/kit:modelli` e l'avviso al primo cambio di modello; il plugin ha ventidue comandi.
 

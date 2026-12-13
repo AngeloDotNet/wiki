@@ -19,7 +19,7 @@ Le operazioni sui file di regole le fa in modo meccanico lo script `regole.mjs` 
 
 ## Progetto nuovo
 
-**Con il plugin `kit`** lancia `/kit:avvia-progetto` nella cartella del progetto nuovo: fa le domande, copia le regole e compila il `CLAUDE.md` in un solo percorso. La conferma del riepilogo vale per tutto l'avvio. Con il profilo `mini` il piano di avvio resta in chat, senza issue né repository remoto; con gli altri profili (e in modalità solo Git) serve il repository remoto su GitHub, perché il piano è una issue padre.
+**Con il plugin `kit`** lancia `/kit:avvia-progetto` nella cartella del progetto nuovo: fa le domande, copia le regole, compila il `CLAUDE.md` e, se la cartella è un repository git, crea il commit `chore(rules)` sul branch di lavoro, in un solo percorso. La conferma del riepilogo vale per tutto l'avvio. Con il profilo `mini` il piano di avvio resta in chat, senza issue né repository remoto; con gli altri profili (e in modalità solo Git) serve il repository remoto su GitHub, perché il piano è una issue padre.
 
 **Senza plugin** segui questi passi.
 
