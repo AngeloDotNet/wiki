@@ -2,7 +2,29 @@
 
 Registro delle modifiche alla wiki unificata (`docs/claude-config/`, `docs/sagreeventi/`, `docs/license-management/`, `docs/personal-idp/` e `docs/blazor-ui/`). Giorni più recenti in alto; dentro lo stesso giorno, gli interventi più recenti in alto.
 
+## 2026-12-12
+
+### claude-config: versionamento delle API (`claude-config/contenuto.md`)
+
+**Perché:** `contratto.md` del template ora definisce anche versionamento e compatibilità delle API, non ancora rilasciati.
+
+**Cosa:** descrizione di `contratto.md` nella tabella dei moduli.
+
+**Dove:** `docs/claude-config/contenuto.md`.
+
+**Verifica:** `npm run typecheck` e `npm run build`.
+
 ## 2026-12-11
+
+### claude-config: allineamento al repository (`claude-config/`)
+
+**Perché:** il template ha cambiato comandi, moduli, flusso dei commit e documentazione, e le pagine non erano più allineate.
+
+**Cosa:** dodici comandi; commit creati senza un ok per ciascuno; modulo `manutenzione-kit.md`, scadenza delle fonti e misura del peso delle regole; politica SemVer e guida di migrazione; descrizioni di `security.md`, `ci/`, `global.example.json` e `settings.example.json`; cartella del template come variabile di sistema o di shell.
+
+**Dove:** `docs/claude-config/` (`contenuto.md`, `funzionamento.md`, `intro.md`, `manutenzione.md`, `plugin.md`, `uso.md`).
+
+**Verifica:** `npm run typecheck` e `npm run build`.
 
 ### PersonalIdp: log ed eventi di sicurezza (`personal-idp/`)
 
