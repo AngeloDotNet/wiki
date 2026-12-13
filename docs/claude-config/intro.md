@@ -16,7 +16,7 @@ Le regole sono in italiano; i commenti di codice sono in italiano per default, m
 | Documento | Contenuto |
 |---|---|
 | [Come si usa, nei dettagli](uso.md) | Quale caso è il tuo (progetto nuovo, esistente senza regole, esistente con regole), il template come cartella a parte, il comando `/kit:regole`, moduli da tenere per tipo di progetto |
-| [Plugin `kit`](plugin.md) | Controlli personali, negli script (blocchi, avvisi e promemoria su comandi, segreti, pattern vietati, piano, regole aggiornate, sito di documentazione) e undici comandi `/kit:...`: installazione, aggiornamento, migrazione |
+| [Plugin `kit`](plugin.md) | Controlli personali, negli script (blocchi, avvisi e promemoria su comandi, segreti, pattern vietati, piano, regole aggiornate, sito di documentazione) e dodici comandi `/kit:...`: installazione, aggiornamento, migrazione |
 | [Cosa contiene](contenuto.md) | Struttura del repository, moduli delle regole, cartella `_template/` e plugin |
 | [Come funziona](funzionamento.md) | Caricamento delle regole, deroghe, cosa chiede Claude e cosa fa da solo |
 | [Manutenzione](manutenzione.md) | Verifiche periodiche, risoluzione dei problemi, punti aperti, aggiornamento del template |
@@ -45,7 +45,7 @@ Claude ti fa le domande **una alla volta**, apre il piano come issue su GitHub (
 
 Per i casi particolari vedi [Come si usa, nei dettagli](uso.md).
 
-Claude non fa mai `git init`. Push e tag li esegue solo con il tuo via; PR e rilasci passano da `gh` solo se la GitHub CLI è dichiarata installata nel `CLAUDE.md` (vedi [Integrazione GitHub](plugin.md#integrazione-github)). Claude li esegue solo su tua richiesta o con tua conferma. Per i commit fa solo commit locali, e, fuori dalle skill `/kit:commit-passo`, `/kit:pr-develop` e `/kit:pr-main` (il cui lancio è il via libera), solo dopo il tuo ok; il branch di lavoro lo crea da solo. Il [plugin `kit`](plugin.md) rende tecnici molti di questi divieti (comandi, segreti, pattern vietati) e la regola della domanda unica; le pratiche che richiedono giudizio arrivano come avvisi. Si installa una volta per macchina:
+Claude non fa mai `git init`. Push e tag li esegue solo con il tuo via; PR e rilasci passano da `gh` solo se la GitHub CLI è dichiarata installata nel `CLAUDE.md` (vedi [Integrazione GitHub](plugin.md#integrazione-github)). I commit sono locali e Claude li crea da solo, sul branch di lavoro che crea senza chiedere conferma; si ferma a chiedere solo nei casi anomali (possibile segreto, build o test rossi, file con modifiche per commit diversi). Il [plugin `kit`](plugin.md) rende tecnici molti di questi divieti (comandi, segreti, pattern vietati) e la regola della domanda unica; le pratiche che richiedono giudizio arrivano come avvisi. Si installa una volta per macchina:
 
 ```
 claude plugin marketplace add AngeloDotNet/claude-config
