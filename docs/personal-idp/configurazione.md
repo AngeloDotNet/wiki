@@ -41,7 +41,7 @@ Le variabili di produzione stanno in `.env`, copiato da `.env.example` nella rad
 - **Indirizzi pubblici:** `PUBLIC_API_BASE_URL`, `ADMIN_ORIGIN` e `LOGIN_ORIGIN`. Le ultime due sono le origini ammesse per il CORS con credenziali (`Spa:AllowedOrigins`).
 - **Proxy e host:** `TRUSTED_PROXY_IP` è l'IP puntuale del reverse proxy dell'host; `ALLOWED_HOSTS` elenca gli host ammessi dall'API: fuori da sviluppo è obbligatorio, e vuoto o `*` impediscono l'avvio con un messaggio che nomina la variabile. Un certificato o la password mancanti fanno fallire l'avvio indicando la variabile del `.env` da impostare.
 - **Certificati:** `CERTS_DIR` punta alla cartella sull'host con i file `SIGNING_CERT_FILE` e `ENCRYPTION_CERT_FILE`, letti in sola lettura con `CERTIFICATES_PASSWORD`. `CERTIFICATE_ALERT_EMAIL` riceve ogni giorno alle 08:00 un avviso se i certificati scadono entro 14 giorni, sono scaduti o non si leggono; vuoto disattiva l'avviso; un indirizzo non valido non viene inviato e produce un avviso nei log ogni giorno. L'avvio non si blocca per la scadenza.
-- **Log:** l'API scrive su file nel volume `api-logs`, con la retention di 90 giorni del sink Serilog.
+- **Log:** l'API scrive in JSON su stdout (`docker logs`) e su file nel volume `api-logs`. I 90 giorni di conservazione (90 file giornalieri) valgono per i file; la copia su stdout segue la rotazione di Docker (nel compose di produzione 5 file da 10 MB). Le categorie `OpenIddict` e `Microsoft.EntityFrameworkCore.Database.Command` registrano solo da `Warning` in su: la prima per non scrivere le richieste del protocollo, la seconda per non scrivere ogni comando SQL.
 - **Avatar:** `Storage__AvatarPath` punta a `/app/avatars`, nel volume dedicato `api-avatars`: i file restano fuori dall'immagine e dalla webroot.
 - **Immagini su Docker Hub:** il workflow `.github/workflows/build-push.yml` pubblica `personalidp-api`, `personalidp-adminui` e `personalidp-loginui` a ogni push su `main` e a ogni tag `X.Y.Z`, con i tag `latest`, lo SHA del commit e la versione. Usa i segreti del repository `DOCKERHUB_USERNAME` e `DOCKERHUB_TOKEN`.
 - **Passkey:** `PASSKEY_RELYING_PARTY_ID` è obbligatorio, vedi «Passkey».
@@ -83,7 +83,7 @@ Il consenso è un'autorizzazione di OpenIddict, quindi non ha tabelle proprie. L
 
 `/connect/authorize` rispetta i parametri con cui un client protegge un'azione:
 
-- **`prompt=login` e `max_age`:** forzano un nuovo accesso con secondo fattore. `max_age` si considera superato se l'accesso è più vecchio del valore, se il valore non è un numero o è negativo, o se l'ora dell'accesso non è nota. La richiesta resta in un cookie `__Host-` protetto con Data Protection, valido 10 minuti e cancellato quando il codice viene emesso, così il ritorno dalla pagina di accesso non crea un ciclo. Mentre la richiesta è in corso il ricordo del dispositivo non salta il TOTP.
+- **`prompt=login` e `max_age`:** forzano un nuovo accesso con secondo fattore. `max_age` si considera superato se l'accesso è più vecchio del valore, se il valore non è un numero o è negativo, o se l'ora dell'accesso non è nota. La richiesta resta in un cookie `__Host-` protetto con Data Protection, valido 10 minuti e cancellato quando il codice viene emesso, così il ritorno dalla pagina di accesso non crea un ciclo. Mentre la richiesta è in corso il ricordo del dispositivo non salta il TOTP. Anche il primo setup del secondo fattore (TOTP o passkey) vale come accesso con secondo fattore: un utente nuovo non deve accedere due volte.
 - **`auth_time`:** l'id_token e i token rinnovati riportano l'ora del vero accesso (resta uguale con il refresh).
 - **`prompt=none`:** il client riceve `login_required` o `consent_required` invece di una pagina.
 - **`prompt=consent`:** riporta sempre alla pagina `/consent`, anche con un consenso già dato; dopo «Consenti» il ritorno non ripropone il consenso.
@@ -135,12 +135,14 @@ L'utente accede con un altro fattore (un'altra passkey, il codice dell'app o un 
 
 ## Eventi di sicurezza nei log
 
-L'API scrive gli eventi di sicurezza nei log strutturati su stdout, con la categoria `PersonalIdp.Security` (#291). Non ci sono notifiche automatiche né contatori nel codice: il controllo è a mano, una volta a settimana, sui log.
+L'API scrive gli eventi di sicurezza nei log strutturati in JSON, su stdout e nei file giornalieri, con la categoria `PersonalIdp.Security` (proprietà `SourceContext`). Non ci sono notifiche automatiche né contatori nel codice: il controllo è a mano, una volta a settimana, sui log.
 
 | Evento | Quando | Livello | Contenuto |
 |---|---|---|---|
 | `AuthLoginFailed` | password errata, account bloccato o errore al login con la password | Warning | id utente (`unknown` per un'email sconosciuta), IP del client, esito |
+| `AuthSecondFactorFailed` | codice dell'app o codice di recupero errato, o account bloccato, al secondo passo del login (per le passkey c'è `PasskeyAssertionFailed`) | Warning | metodo (`authenticator`, `recoveryCode`), id utente, IP, esito |
 | `AuthLockout` | l'account passa a bloccato dopo troppi tentativi | Warning | id utente |
+| `RefreshTokenReuse` | un refresh token già usato viene presentato di nuovo, oltre i 30 secondi di tolleranza per le richieste concorrenti; la richiesta è rifiutata e la catena di token è revocata | Warning | id utente, client, IP |
 | `AccessDenied` | una risposta `403` (azione non consentita o ri-autenticazione richiesta) | Warning | id utente (`anonymous` senza sessione), percorso, IP |
 | `RoleChanged` | un amministratore imposta i ruoli di un utente | Information | id dell'utente, ruoli risultanti, id dell'amministratore, IP |
 | `RateLimited` | richiesta oltre il limite per IP | Warning | percorso, IP |
@@ -155,7 +157,7 @@ Soglie approvate per il controllo settimanale (da verificare sui log, non sono a
 
 Le query si fanno sul testo del messaggio, per esempio con `docker logs` e `grep` (con Docker, vedi la sezione Docker), o con il filtro dello strumento di log che si usa.
 
-Limiti noti: `AuthLoginFailed` copre solo la password; un codice del secondo fattore sbagliato non ha ancora un evento dedicato. `AccessDenied` registra anche i `403` della ri-autenticazione, che sono già seguiti dall'evento `ReauthFailed` per le password sbagliate. Il riuso di un refresh token già ruotato non ha un evento dedicato: OpenIddict 7.9 lo rifiuta, ma non espone un evento per registrarlo.
+Limiti noti: `AccessDenied` registra anche i `403` della ri-autenticazione, che sono già seguiti dall'evento `ReauthFailed` per le password sbagliate. `RefreshTokenReuse` riconosce il rifiuto dal codice di errore di OpenIddict: un test del repository applicativo segnala se un aggiornamento lo cambia.
 
 ## Localizzazione dei messaggi
 
