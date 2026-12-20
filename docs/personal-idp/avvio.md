@@ -8,7 +8,7 @@ sidebar_position: 2
 ## Requisiti
 
 - Runtime .NET 10. Il progetto punta a `net10.0`, quindi si può compilare anche con un SDK più recente.
-- Node 24 LTS, che serve a Tailwind (`src/PersonalIdp.Api`) e alla console (`src/PersonalIdp.AdminUI/`): la build rigenera `wwwroot/css/app.css` se esiste `node_modules`.
+- Node 24 LTS (dalla 24.15 per i test), che serve a Tailwind (`src/PersonalIdp.Api`) e alla console (`src/PersonalIdp.AdminUI/`): la build rigenera `wwwroot/css/app.css` se esiste `node_modules`.
 - Un server PostgreSQL raggiungibile e un server SMTP di test.
 
 ## Prima configurazione
@@ -32,7 +32,7 @@ Per applicare le migrazioni al primo avvio si imposta una volta sola la variabil
 
 Su un database già esistente, `Database__MigrateOnStartup` può fallire con `PendingModelChangesWarning`: in quel caso le migrazioni si applicano con `dotnet ef database update`, passando la connessione dai user-secrets.
 
-Le chiavi dell'autenticatore (TOTP) salvate prima della cifratura a riposo sono in chiaro. Prima del deploy, una volta sola, si cifrano con `dotnet run --launch-profile https -- --encrypt-totp-keys` da `src/PersonalIdp.Api`, con la stessa configurazione e lo stesso keyring di Data Protection dell'app. Il comando è idempotente e termina senza avviare l'API. Senza, gli utenti con MFA attivo non completano il secondo fattore.
+Le chiavi dell'autenticatore (TOTP) salvate prima della cifratura a riposo sono in chiaro. Prima del deploy, una volta sola, si cifrano con `dotnet run --launch-profile https -- --encrypt-totp-keys` da `src/PersonalIdp.Api`, con la stessa configurazione e lo stesso keyring di Data Protection dell'app. Il comando è idempotente e termina senza avviare l'API: cifra solo i valori che sono davvero una chiave in chiaro (Base32); quelli già cifrati, anche con un altro keyring, restano invariati e il log ne riporta il numero e l'id utente (mai il valore). Le chiavi cifrate per errore due volte con una versione precedente non si recuperano: per quegli utenti serve il reset dell'MFA. Senza, gli utenti con MFA attivo non completano il secondo fattore.
 
 ## Avvio in locale
 
@@ -83,7 +83,7 @@ Copy-Item .env.example .env   # poi compilare .env: resta fuori dal repository
 docker compose -f docker-compose.yml -f docker-compose.prod.yml --env-file .env up -d --build
 ```
 
-PostgreSQL e Redis sono esterni: su produzione esiste già un'istanza di ciascuno sul server (per Redis vedi [Configurazione di Redis](configurazione.md#configurazione-di-redis)). I certificati di firma e cifratura sono file sull'host, montati in sola lettura. Il reverse proxy nginx dell'host instrada per percorso: l'API riceve `/api`, `/connect`, `/Account`, `/.well-known` e `/openapi`, la SPA di login riceve `/sign-in`, `/consent`, `/sessions`, `/setup` e `/error`, la console riceve il resto. I container sono raggiungibili solo da `127.0.0.1`.
+PostgreSQL e Redis sono esterni: su produzione esiste già un'istanza di ciascuno sul server (per Redis vedi [Configurazione di Redis](configurazione.md#configurazione-di-redis)). I certificati di firma e cifratura sono file sull'host, montati in sola lettura. Il reverse proxy nginx dell'host pubblica tre host distinti sotto lo stesso dominio registrabile, uno per container, senza regole per percorso: API, console e SPA di login. `LOGIN_ORIGIN` è anche l'indirizzo dei link nelle email. I container sono raggiungibili solo da `127.0.0.1`.
 
 Al primo avvio su un database vuoto impostare `DATABASE_MIGRATE_ON_STARTUP=true`, poi riportarlo a `false`. Le variabili sono descritte in [Configurazione](configurazione.md#docker).
 
@@ -129,9 +129,10 @@ Nel `.env` del server: `CERTS_DIR=/etc/personalidp/certs`, `SIGNING_CERT_FILE=si
 |---|---|
 | `/sign-in` (SPA di login) | Login con l'account amministratore dei secrets; al primo accesso l'MFA va configurato nella pagina `/setup` della SPA di login, con app di autenticazione o passkey |
 | `/.well-known/openid-configuration` | Discovery OpenID Connect |
-| `/Account/Manage/Profile` | Profilo: nome, cognome, lingua, immagine |
-| `/Account/Manage/ChangePassword` | Cambio password |
-| `/Account/Manage/TwoFactor` | Gestione dell'autenticazione a due fattori |
+| `/profile` (SPA di login) | Profilo: nome, cognome, lingua, immagine |
+| `/password` (SPA di login) | Cambio password |
+| `/mfa` (SPA di login) | Gestione dell'autenticazione a due fattori |
+| `/account` (SPA di login) | Cambio email, esportazione e cancellazione dell'account |
 | `/users` (console) | Console di amministrazione, con la sezione utenti come pagina iniziale |
 
 Le opzioni di configurazione sono descritte in [Configurazione](configurazione.md).
