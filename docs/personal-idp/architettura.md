@@ -18,11 +18,15 @@ PersonalIdp segue la Clean Architecture: le dipendenze vanno dall'esterno verso 
 
 ## Console di amministrazione
 
-La console è un'applicazione Angular in `src/PersonalIdp.AdminUI/`, fuori dalla soluzione .NET. Il client TypeScript si genera dallo schema OpenAPI versionato in `src/PersonalIdp.AdminUI/openapi/`, quindi le chiamate HTTP non si scrivono a mano. Lo schema è esposto solo in ambiente di sviluppo.
+La console è un'applicazione Angular 22, con Angular Material e Tailwind, in `src/PersonalIdp.AdminUI/`, fuori dalla soluzione .NET. Il client TypeScript si genera dallo schema OpenAPI versionato in `src/PersonalIdp.AdminUI/openapi/`, quindi le chiamate HTTP non si scrivono a mano. Lo schema è esposto solo in ambiente di sviluppo.
 
-La console ha un tema chiaro e uno scuro, che si cambia dal pulsante in intestazione e resta memorizzato nel browser. Il colore primario è il blu `#2563EB` in entrambi i temi (contrasto 5,17:1 con il testo bianco, sopra la soglia AA di 4,5:1); la configurazione del preset PrimeNG è in `src/PersonalIdp.AdminUI/src/app/app.config.ts`. Spaziature e larghezza del contenuto seguono una scala unica, con il contenuto largo al massimo `max-w-7xl`.
+Le API sono versionate nel percorso: tutte le rotte `/api/...` stanno sotto `/api/v1/...` (ADR 0015), senza alias per le vecchie. `/connect/*` e `/.well-known` restano alla radice. Lo schema OpenAPI è alla versione `2.0.0` e la CI fallisce se il client TypeScript generato e committato di una SPA non coincide con quello rigenerato dallo schema.
+
+La console ha un tema chiaro e uno scuro, che si cambia dal pulsante in intestazione e resta memorizzato nel browser. Il colore primario è il blu `#2563EB` in entrambi i temi (contrasto 5,17:1 con il testo bianco, sopra la soglia AA di 4,5:1); il tema Angular Material è in `src/PersonalIdp.AdminUI/src/styles/theme.scss`, copia identica nella SPA di login (un test controlla che i file in comune non divergano). Spaziature e larghezza del contenuto seguono una scala unica, con il contenuto largo al massimo `max-w-7xl`.
 
 La console non gestisce il login: lo fa la SPA di login (ADR 0010), e la console usa il cookie che ne deriva. La scelta è di servire la console su un host separato, sotto lo stesso dominio delle API, così il cookie resta valido; il dominio pubblico non è ancora definito.
+
+La SPA di login (`src/PersonalIdp.LoginUI/`) usa Angular Material e Tailwind, con lo stesso tema blu `#2563EB` e le icone Material Symbols (un font ridotto alle sole icone usate, generato a ogni build); PrimeNG è stato tolto (ADR 0018). Le pagine anonime (accesso, registrazione, reset, conferma, consenso, MFA) usano una scheda a due pannelli, e le pagine dell'account una shell con menu e uscita; conferme e notifiche passano da `MatDialog` e `MatSnackBar`.
 
 ## Decisioni di architettura
 
@@ -38,6 +42,10 @@ Le decisioni sono registrate come ADR nel repository applicativo, in `docs/adr/`
 - **0008**: CSP con `style-src 'unsafe-inline'` e server di test degli header della SPA.
 - **0009**: MFA obbligatorio al login, con cookie di setup per il primo accesso.
 - **0014**: passkey come secondo fattore, in alternativa al codice TOTP.
+- **0015**: versione dell'API nel percorso (`/api/v1`), con taglio netto e senza alias.
+- **0016**: registro di audit in sola aggiunta delle azioni amministrative.
+- **0017**: cambio email, cancellazione ed esportazione dei dati dall'area account.
+- **0018**: migrazione dell'interfaccia da PrimeNG ad Angular Material, con un tema unico per console e SPA di login.
 
 ## Sicurezza
 
