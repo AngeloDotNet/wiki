@@ -124,6 +124,21 @@ Quando una sessione si chiude (logout, revoca, cambio o reset della password, ca
 
 Un access token già emesso resta valido fino alla scadenza (1 ora) nelle API che non controllano il `sid`.
 
+## Accesso con provider esterni (ADR 0020)
+
+Il provider sostituisce solo la password: poi valgono secondo fattore, blocco, email confermata e scadenza della password. Entra solo un'identità collegata dal titolare dalla pagina `/account`; non si creano account e non si collega per email. Un account senza secondo fattore è rifiutato.
+
+I provider si configurano da `.env` e senza client id sono spenti:
+
+| Variabile | Contenuto |
+|---|---|
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | client registrato presso Google |
+| `MICROSOFT_CLIENT_ID`, `MICROSOFT_CLIENT_SECRET`, `MICROSOFT_TENANT` | client Microsoft; tenant vuoto = `common` |
+| `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` | client registrato presso GitHub |
+| `OIDC_PROVIDER_NAME`, `OIDC_PROVIDER_ISSUER`, `OIDC_PROVIDER_CLIENT_ID`, `OIDC_PROVIDER_CLIENT_SECRET` | un provider OpenID Connect generico, con issuer `https` |
+
+Presso il provider si registra come indirizzo di ritorno `<PUBLIC_API_BASE_URL>/signin-external/<google|microsoft|github|nome>`.
+
 ## Origini della SPA
 
 La sezione `Spa:AllowedOrigins` elenca le origini della console. Solo queste origini ricevono il CORS con credenziali, e solo verso di loro il login può tornare con `returnUrl`. In `appsettings.json` la lista è vuota; in `appsettings.Development.json` contiene `http://localhost:4200` e `https://localhost:4200`, per `npm run start:https` (la console è su HTTPS). In produzione va impostata con un'origine esatta, per esempio `https://<host-console>`.

@@ -14,6 +14,7 @@ Le applicazioni si collegano come client OpenID Connect: fanno login con il codi
 - **Login OpenID Connect** con code flow, PKCE, refresh token e discovery (`/.well-known/openid-configuration`).
 - **Ri-autenticazione chiesta dal client** (`prompt=login`, `max_age`, `prompt=consent`, `auth_time`) e logout OIDC con pagina di conferma contro il CSRF.
 - **Logout verso le applicazioni collegate** (OIDC Back-Channel Logout): alla chiusura di una sessione le applicazioni con un indirizzo di logout ricevono un avviso firmato.
+- **Accesso con provider esterni** (Google, Microsoft, GitHub o un provider OpenID Connect) per gli account già esistenti, che il titolare collega dal proprio profilo; il secondo fattore resta richiesto.
 - **Autenticazione a due fattori** con codice TOTP o passkey (WebAuthn), codici di recupero, ricordo del dispositivo per sette giorni e claim `amr` nei token.
 - **Registrazione pubblica** disattivabile (`App:RegistrationEnabled`) e pagina delle **applicazioni autorizzate** per revocare i consensi dati.
 - **Profilo utente** (nome, cognome, lingua, tema) con i claim nei token e in userinfo, e immagine del profilo (avatar JPEG, PNG o WebP fino a 2 MB).

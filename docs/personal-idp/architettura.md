@@ -46,6 +46,7 @@ Le decisioni sono registrate come ADR nel repository applicativo, in `docs/adr/`
 - **0016**: registro di audit in sola aggiunta delle azioni amministrative.
 - **0017**: cambio email, cancellazione ed esportazione dei dati dall'area account.
 - **0018**: migrazione dell'interfaccia da PrimeNG ad Angular Material, con un tema unico per console e SPA di login.
+- **0020**: accesso con provider esterni per gli account già esistenti, con il secondo fattore locale.
 
 ## Sicurezza
 
