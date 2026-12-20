@@ -16,6 +16,8 @@ sidebar_position: 5
 
 ### Database dei test di integrazione
 
+L'host di test non carica i user-secrets dell'API, così la configurazione locale dello sviluppatore (per esempio la registrazione spenta) non cambia l'esito.
+
 A ogni esecuzione i test creano un database con nome `personalidp_test_<guid>`, applicano le migrazioni e lo cancellano alla fine. L'utente del server deve poter creare ed eliminare database.
 
 La connessione al server va nei user-secrets del progetto di test, mai nel repository:
@@ -77,6 +79,11 @@ npx playwright test
 `passkey.spec.ts` richiede un database appena creato, perché l'amministratore non deve avere un secondo fattore: si avvia l'API su quel database, la console sulla porta 4200 e la SPA di login sulla 4300, entrambe in HTTPS, con `E2E_FRESH_ADMIN_EMAIL` ed `E2E_FRESH_ADMIN_PASSWORD` uguali all'amministratore del seed.
 
 `npm run build` serve ai test degli header, che leggono la build. Lo spec `console-pages.spec.ts` copre ora il tema scuro, ma non è ancora stato eseguito su queste pagine.
+
+## Controlli sulle dipendenze
+
+- **Aggiornamenti:** Dependabot controlla ogni settimana NuGet, npm, GitHub Actions e le immagini dei Dockerfile, con 7 giorni di attesa sulle versioni nuove, e apre le PR verso `develop` (quelle di sicurezza puntano a `main`). Il progetto resta su .NET 10 e Angular 22: le major di .NET, Angular e TypeScript sono escluse, come le major di Node e le versioni mainline di nginx.
+- **Licenze:** la CI controlla le licenze di pacchetti NuGet e npm sulle PR verso `main`; in locale `node tools/license-check/check.mjs`, dopo `dotnet tool restore` e il ripristino della soluzione. Licenze ammesse ed eccezioni, con il motivo, sono in `tools/license-check/allowed-licenses.json`.
 
 ## Scansione dinamica (DAST)
 

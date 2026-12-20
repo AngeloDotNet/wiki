@@ -2,6 +2,122 @@
 
 Registro delle modifiche alla wiki unificata (`docs/claude-config/`, `docs/sagreeventi/`, `docs/license-management/`, `docs/personal-idp/` e `docs/blazor-ui/`). Giorni più recenti in alto; dentro lo stesso giorno, gli interventi più recenti in alto.
 
+## 2026-12-20
+
+### PersonalIdp: logout verso le applicazioni collegate (`personal-idp/`)
+
+**Perché:** nel repository applicativo l'IdP ora avvisa le applicazioni alla chiusura di una sessione.
+
+**Cosa:** `configurazione.md` (nuova sezione ed eventi di sicurezza) e `intro.md`.
+
+**Verifica:** testo confrontato con il codice; `npm run typecheck` e `npm run build`.
+
+### PersonalIdp: lingua del profilo nella console (`personal-idp/`)
+
+**Perché:** nel repository applicativo la console ora applica e salva la lingua del profilo.
+
+**Cosa:** `configurazione.md`, sezione sulla localizzazione dei messaggi.
+
+**Verifica:** testo confrontato con il codice; `npm run typecheck` e `npm run build`.
+
+## 2026-12-19
+
+### PersonalIdp: Angular 22 e area account (`personal-idp/`)
+
+**Perché:** nel repository applicativo le SPA sono passate ad Angular 22 ed è arrivata l'area account con cambio email, esportazione e cancellazione.
+
+**Cosa:** `intro.md`, `architettura.md`, `configurazione.md` (nuova sezione, eventi di sicurezza, menu e lingua), `avvio.md` (percorsi della SPA di login), `test.md`.
+
+**Verifica:** testo confrontato con il codice; `npm run typecheck` e `npm run build`.
+
+### PersonalIdp: CSP delle immagini di console e login (`personal-idp/`)
+
+**Perché:** con la CSP precedente le due immagini mostravano una pagina bianca.
+
+**Cosa:** `configurazione.md` descrive gli hash degli script scritti alla build dell'immagine.
+
+**Verifica:** `npm run typecheck` e `npm run build`.
+
+### PersonalIdp: console su Angular Material (`personal-idp/`)
+
+**Perché:** nel repository applicativo anche la console di amministrazione è passata da PrimeNG ad Angular Material, e i test di integrazione non dipendono più dai user-secrets dell'API.
+
+**Cosa:** `architettura.md` (libreria e tema della console, tolta la nota sulla console ancora su PrimeNG); `test.md` (dipendenze escluse da Dependabot, isolamento dei test di integrazione).
+
+**Verifica:** testo confrontato con il codice e con `.github/dependabot.yml`; `npm run typecheck` e `npm run build`.
+
+## 2026-12-18
+
+### claude-config: `/kit:pr`, `/kit:consegna`, hook `approve-cleanup` e permessi
+
+**Perché:** nel repository `claude-config` (piano #312) `pr-develop` e `pr-main` sono diventate una sola skill `/kit:pr`, è nata `/kit:consegna`, un nuovo hook `approve-cleanup` approva la cancellazione dei branch con la PR mergiata e una pagina del repository descrive i permessi che tolgono le conferme del flusso di consegna. Le modifiche non hanno ancora un numero di versione: la wiki descrive il comportamento attuale del repository.
+
+**Cosa:**
+- `docs/claude-config/plugin.md`: famiglia «approvazioni» e sezione con la tabella di `approve-cleanup`; paragrafo sui permessi; nella tabella dei comandi una riga `/kit:pr` (tre modi: `develop`, `main`, `pulizia`) al posto di `/kit:pr-develop` e `/kit:pr-main`, e una riga `/kit:consegna`; l'unico modo che Claude può lanciare da sé è `/kit:pr develop`; riferimenti in `/kit:commit-passo` e in «Integrazione GitHub»; gli hook sono otto. I comandi restano sedici.
+- `docs/claude-config/contenuto.md`: le skill che leggono `git-pr-rilascio.md`.
+- Le sezioni «Con la versione X» di `plugin.md` e le voci storiche di questo file non si riscrivono: descrivono versioni già rilasciate.
+
+**Verifica:** `npm ci --ignore-scripts`, `npm run typecheck` e `npm run build` senza errori (nessun link rotto: il build è configurato con `onBrokenLinks: 'throw'`); nelle pagine di `claude-config` nessun riferimento a `pr-develop` o `pr-main` fuori dalle sezioni storiche «Con la versione X» e nessun percorso reale del PC (ricerca di `Disco_E` e `C:\Users`).
+
+**Note:** la pagina `docs/permessi.md` del repository `claude-config` è citata come testo e non come link, perché non è ancora sul branch principale. La wiki aveva già modifiche non committate (17 file, tra cui `plugin.md`, `contenuto.md` e questo file) precedenti a questo intervento: non è stato fatto nessun commit.
+
+### Allineamento di tutte le wiki ai repository applicativi
+
+**Perché:** richiesta dell'utente di rileggere la documentazione dei repository e aggiornare le wiki; `claude-config` era alla 3.10.0, PersonalIdp alla 0.7.0 e SagreEventi alla 2.0.0.
+
+**Cosa:**
+- `claude-config/`: versioni 3.9.0 e 3.10.0 (sedici comandi, con `/kit:stato`, `/kit:segnala` e `/kit:eject`), template incluso nel plugin senza più `KIT_CONFIG_TEMPLATE_DIR` obbligatoria, modalità solo avvisi degli hook, misura dei tempi, peso delle regole in `/kit:diagnosi`, sette temi frontend di `/kit:revisione`, `security-avanzata.md` con `paths:`, profilo `standard` consigliato.
+- `personal-idp/`: API sotto `/api/v1` (0.7.0), registro attività con `audit.read`, login SPA su Angular Material (ADR 0015, 0016, 0018), correzione di `--encrypt-totp-keys`.
+- `sagreeventi/`: requisito Node, anteprima dei link, icone e schermate di avvio della PWA, gzip di nginx.
+- `blazor-ui/`: nessuna modifica, il repository non ha cambiamenti dopo il 2026-11-30.
+- `license-management/`: non controllato, il repository `license-manager` non è nella cartella dei progetti di questo PC.
+
+**Dove:** `docs/claude-config/` (`plugin.md`, `intro.md`, `contenuto.md`, `uso.md`), `docs/personal-idp/` (tutte le pagine con rotte `/api`), `docs/sagreeventi/` (`sviluppo.md`, `sincronizzazione-pwa.md`, `deployment.md`).
+
+**Verifica:** testo confrontato con i `CHANGELOG.md`, i README e i `docs/` dei repository; `npm run typecheck` e `npm run build` senza errori; ricerca di `Disco_E` e `C:\Users` in `docs/` senza risultati.
+
+## 2026-12-16
+
+### SagreEventi: client su Angular 22 e Angular Material (`sagreeventi/`)
+
+**Perché:** nel repository applicativo PrimeNG è stato sostituito da Angular Material e il client è passato ad Angular 22.
+
+**Cosa:** `architettura.md` (tabella dei progetti e motivazioni dello stack) e `intro.md` (descrizione) non citano più PrimeNG né Angular 21.
+
+**Verifica:** pagine rilette; `npm run typecheck` e `npm run build` non eseguiti in questo intervento.
+
+## 2026-12-14
+
+### Claude config: Angular Material al posto di PrimeNG (`claude-config/`)
+
+**Perché:** PrimeNG dalla 22 non è open source e le regole del kit passano ad Angular Material e CDK.
+
+**Cosa:** libreria UI nella descrizione dei moduli frontend, guida di migrazione nell'elenco di `docs/`, elenco delle librerie da tenere d'occhio. La modifica al kit non è ancora rilasciata.
+
+**Dove:** `docs/claude-config/contenuto.md`, `docs/claude-config/manutenzione.md`.
+
+**Verifica:** `npm run build`.
+
+### PersonalIdp: versioni 0.6.1–0.6.5 (`personal-idp/`)
+
+**Perché:** PersonalIdp ha rilasciato cinque versioni con correzioni alle immagini, controlli sulla supply chain e aggiornamenti di dipendenze che le pagine non descrivevano.
+
+**Cosa:** OpenIddict 7.10; Node 24.15 per i test; revoca dell'autorizzazione al riuso di un refresh token; `tmpfs` di console e login nel compose di produzione; scansione, SBOM e provenienza delle immagini; Dependabot e controllo delle licenze.
+
+**Dove:** `docs/personal-idp/` (`intro.md`, `avvio.md`, `configurazione.md`, `test.md`).
+
+**Verifica:** testo confrontato con `CHANGELOG.md`, `README.md`, `docs/readme/` e compose del repository applicativo; `npm run typecheck` e `npm run build`.
+
+### Claude config: versione 3.8.0 (`claude-config/`)
+
+**Perché:** il repository `claude-config` ha rilasciato la 3.8.0 (tredici comandi) e le pagine davano alcune funzioni come non rilasciate.
+
+**Cosa:** comando `/kit:sessione`; paragrafo della 3.8.0 nelle versioni; prerequisiti di installazione; domanda sulla wiki una volta per sessione e non nel profilo `mini`; riepilogo prima delle domande, worktree e verifica delle prestazioni.
+
+**Dove:** `docs/claude-config/` (`plugin.md`, `intro.md`, `contenuto.md`, `funzionamento.md`, `manutenzione.md`).
+
+**Verifica:** testo confrontato con `docs/`, le skill e `prompt-start.mjs` del repository `claude-config`; `npm run typecheck` e `npm run build`.
+
 ## 2026-12-12
 
 ### claude-config: versionamento delle API (`claude-config/contenuto.md`)
