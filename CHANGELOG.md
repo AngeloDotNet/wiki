@@ -2,6 +2,12 @@
 
 Registro delle modifiche alla wiki unificata (`docs/claude-config/`, `docs/sagreeventi/`, `docs/license-management/`, `docs/personal-idp/` e `docs/blazor-ui/`). Giorni più recenti in alto; dentro lo stesso giorno, gli interventi più recenti in alto.
 
+## 2026-12-22 — claude-config: regole e guide Blazor
+
+**Perché:** il kit copre ora anche i frontend Blazor.
+**Cosa / Dove:** modulo `blazor.md` in `docs/claude-config/contenuto.md` e le tre guide in `docs/claude-config/plugin.md`.
+**Verifica:** `npm run typecheck` e `npm run build` senza errori.
+
 ## 2026-12-22
 
 ### Blazor UI: prima versione pubblicata
