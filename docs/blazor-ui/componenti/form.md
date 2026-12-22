@@ -161,6 +161,7 @@ Selezione di file: la libreria non li legge né li carica. Quello lo fa l'applic
 | `Accept` | nessuno | tipi ammessi, come l'attributo `accept`: è un suggerimento al browser |
 | `MaxFiles` | `1` | numero massimo di file per scelta; oltre il limite nessun file è accettato |
 | `MaxFileSize` | 5 MB | dimensione massima di ciascun file, in byte |
+| `Error` | | messaggio di errore mostrato al posto dell'aiuto |
 | `FilesChanged` | nessuno | riceve i file accettati dopo ogni scelta |
 
 Con file rifiutati compare un messaggio (chiave `Upload_Rejected`) e vengono accettati solo quelli entro i limiti. Il nome dei file è mostrato come testo.

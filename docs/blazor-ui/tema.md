@@ -9,7 +9,17 @@ La libreria ha un tema chiaro e uno scuro. La preferenza può essere `Light`, `D
 
 **Limite accettato:** in modalità Server, se il tema del dispositivo cambia mentre il collegamento con il server è chiuso, nella console del browser può comparire un errore che la libreria non può intercettare. È stato riprodotto con Firefox durante il ricaricamento della pagina; la pagina successiva applica il tema corretto. Il caso di un'interruzione di rete con riconnessione non è ancora stato verificato.
 
-**Limite noto:** la pagina inviata dal server usa sempre il tema predefinito, perché il server non conosce il tema del dispositivo né la scelta salvata. Quando il tema da mostrare è diverso, per esempio con un dispositivo scuro, quello predefinito si vede finché la pagina diventa interattiva.
+## Prima che la pagina diventi interattiva
+
+`<UiStyles />`, nell'intestazione della pagina, scrive i colori dei due temi e carica lo script esterno `ui-theme-boot.js`, che legge la preferenza salvata e il tema del dispositivo e applica quelli giusti prima del primo disegno. Lo script non è in linea, quindi è compatibile con una CSP senza script in linea; gli stili, come quelli del fornitore del tema, sono in linea.
+
+Con una `IUiThemeStore` sostituita il browser non può leggere la preferenza: l'applicazione che la conosce sul server la passa al componente.
+
+```razor
+<UiStyles Mode="savedMode" />
+```
+
+Senza `Mode`, con uno store sostituito la pagina usa il tema predefinito finché diventa interattiva. Il valore serve solo all'avvio: poi vale quello letto dallo store, quindi i due devono coincidere.
 
 ## Opzioni
 
@@ -69,7 +79,7 @@ Si usa `IUiThemeService`:
 <button type="button" @onclick="() => ThemeService.SetModeAsync(UiThemeMode.Dark).AsTask()">...</button>
 ```
 
-`ModeChanged` segnala i cambi. `UiProviders` carica la preferenza salvata dopo il primo rendering interattivo: prima di quel momento è mostrato il tema predefinito.
+`ModeChanged` segnala i cambi. `UiProviders` carica la preferenza salvata dopo il primo rendering interattivo; per i colori prima di quel momento vedi «Prima che la pagina diventi interattiva».
 
 ## Salvataggio
 

@@ -2,6 +2,108 @@
 
 Registro delle modifiche alla wiki unificata (`docs/claude-config/`, `docs/sagreeventi/`, `docs/license-management/`, `docs/personal-idp/` e `docs/blazor-ui/`). Giorni più recenti in alto; dentro lo stesso giorno, gli interventi più recenti in alto.
 
+## 2026-12-22
+
+### Blazor UI: prima versione pubblicata
+
+**Perché:** le pagine dicevano che nessun pacchetto era stato pubblicato e che le pipeline non erano mai state eseguite.
+
+**Cosa:** stato alla versione 0.1.1, indice completo dei componenti, feed in `http` per chi installa e per la pubblicazione.
+
+**Dove:** `docs/blazor-ui/intro.md`, `docs/blazor-ui/installazione.md`, `docs/blazor-ui/sviluppo.md`.
+
+**Verifica:** `npm run typecheck` e `npm run build`.
+
+### Blazor UI: pubblicazione dei pacchetti
+
+**Perché:** la libreria ha ora un workflow di pubblicazione.
+
+**Cosa:** secret richiesti, versione, tag e job del workflow.
+
+**Dove:** `docs/blazor-ui/sviluppo.md`.
+
+### Blazor UI: installazione dei pacchetti
+
+**Perché:** la prova da applicazioni esterne ha mostrato che nella WebAssembly autonoma mancavano gli stili isolati dei componenti.
+
+**Cosa:** installazione dal feed privato con mappatura delle fonti e foglio degli stili dell'applicazione.
+
+**Dove:** `docs/blazor-ui/installazione.md`.
+
+### Blazor UI: form generato da uno schema
+
+**Perché:** nuovo componente composito della libreria.
+
+**Cosa:** sezione su `UiFormFields` e parametro `Error` di `UiFileUpload`.
+
+**Dove:** `docs/blazor-ui/componenti/compositi.md`, `docs/blazor-ui/componenti/form.md`.
+
+### Blazor UI: stato vuoto
+
+**Perché:** primo dei componenti compositi della libreria.
+
+**Cosa:** nuova pagina con `UiEmptyState` e rimando nella pagina di introduzione.
+
+**Dove:** `docs/blazor-ui/componenti/compositi.md`, `docs/blazor-ui/intro.md`.
+
+### Blazor UI: sidebar e struttura dell'applicazione
+
+**Perché:** nuovi componenti di layout della libreria.
+
+**Cosa:** sezione su `UiAppShell` e `UiSidebar`.
+
+**Dove:** `docs/blazor-ui/componenti/layout.md`.
+
+### Blazor UI: percorso, schede e procedura a passi
+
+**Perché:** nuovi componenti di navigazione della libreria.
+
+**Cosa:** sezioni su `UiBreadcrumb`, `UiTabs` e `UiStepper`.
+
+**Dove:** `docs/blazor-ui/componenti/navigazione.md`.
+
+### Blazor UI: menu e menu contestuale (`componenti/navigazione.md`)
+
+**Perché:** la libreria ha i componenti di menu.
+
+**Cosa:** nuova pagina `componenti/navigazione.md`.
+
+**Verifica:** `npm run typecheck` e `npm run build`.
+
+## 2026-12-21
+
+### Blazor UI: dialog e pannello laterale (`componenti/overlay.md`)
+
+**Perché:** la libreria ha i primi componenti di overlay.
+
+**Cosa:** nuova pagina `componenti/overlay.md`.
+
+**Verifica:** `npm run typecheck` e `npm run build`.
+
+### Blazor UI: tema prima dell'interattività (`tema.md`)
+
+**Perché:** `UiStyles` ora applica il tema giusto già alla pagina inviata dal server.
+
+**Cosa:** nuova sezione con il parametro `Mode`; tolto il limite noto.
+
+**Verifica:** `npm run typecheck` e `npm run build`.
+
+### Blazor UI: versione dell'SDK richiesta
+
+**Perché:** `global.json` del progetto ora fissa la versione esatta.
+
+**Cosa:** aggiornate `sviluppo.md` e `intro.md`.
+
+**Verifica:** `npm run typecheck` e `npm run build`.
+
+### Blazor UI: componenti di layout (`componenti/layout.md`)
+
+**Perché:** la libreria ha i primi componenti di layout.
+
+**Cosa:** nuova pagina `componenti/layout.md`: `UiCard`, `UiPageHeader`, `UiAccordion` e `UiAccordionItem`.
+
+**Verifica:** `npm run typecheck` e `npm run build`.
+
 ## 2026-12-20
 
 ### PersonalIdp: logout verso le applicazioni collegate (`personal-idp/`)

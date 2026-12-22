@@ -7,7 +7,7 @@ sidebar_position: 6
 
 ## Requisiti
 
-SDK .NET 10.0.404 o successivo della versione 10 (vedi `global.json`).
+SDK .NET 10.0.405, esattamente questa versione (vedi `global.json`): due pacchetti del lock file dipendono dall'SDK. Per aggiornarlo si cambia `global.json`, si rigenerano i lock file con `dotnet restore --force-evaluate` e si committano insieme.
 
 ## Comandi
 
@@ -56,11 +56,11 @@ I file sono in `.github/`.
 
 | Workflow | Quando | Cosa esegue |
 |---|---|---|
-| `ci.yml` | a ogni pull request verso `develop` o `main`, oppure a mano | restore con lock file, build `Release`, test unitari, formattazione, pacchetti vulnerabili, licenze, ricerca di segreti in tutta la storia (gitleaks) |
+| `ci.yml` | a ogni pull request verso `develop` o `main`, oppure a mano | prove dei controlli sul tag, restore con lock file, build `Release`, test unitari, formattazione, pacchetti vulnerabili, licenze, ricerca di segreti in tutta la storia (gitleaks) |
+| `publish.yml` | al push di un tag `X.Y.Z` | pubblicazione dei pacchetti (vedi sotto) |
 | `browser.yml` | solo a mano | test nel browser con Chromium, Firefox e WebKit |
 
-L'avvio manuale di un workflow è disponibile su GitHub solo quando il file è presente sul branch predefinito. Le pipeline non sono ancora state eseguite.
-
+L'avvio manuale di un workflow è disponibile su GitHub solo quando il file è presente sul branch predefinito.
 Gli stessi controlli sui pacchetti si eseguono in locale con:
 
 ```
@@ -72,6 +72,25 @@ dotnet nuget-license --input AngeloDotNet.Blazor.Ui.slnx --include-transitive --
 `dotnet list package --vulnerable` termina con successo anche quando trova vulnerabilità: per questo la CI usa lo script. Le licenze ammesse sono in `.github/allowed-licenses.json`.
 
 Dependabot (`.github/dependabot.yml`) propone ogni settimana verso `develop` gli aggiornamenti di pacchetti NuGet e GitHub Actions, dopo 7 giorni dalla pubblicazione di una versione. Gli aggiornamenti di sicurezza non aspettano e vanno sul branch predefinito. La versione di gitleaks e il suo checksum, in `ci.yml`, si aggiornano a mano.
+
+## Pubblicazione
+
+I pacchetti si pubblicano solo da CI. Nel repository servono due secret:
+
+| Secret | Contenuto |
+|---|---|
+| `NUGET_SOURCE_URL` | indirizzo del feed, per esempio `https://feed.example.com/v3/index.json`; è ammesso anche `http`, con chiave e pacchetti in chiaro |
+| `NUGET_API_KEY` | chiave con diritto di pubblicazione |
+
+La versione è `<Version>` in `Directory.Build.props`, uguale per i due pacchetti. Dopo il merge su `main` si crea sul commit di merge un tag annotato con lo stesso numero, senza prefisso, e se ne fa il push.
+
+Il workflow ha tre job:
+
+1. controlli sul tag, build, test unitari, audit, licenze, pacchetti e SBOM in formato CycloneDX;
+2. push dei pacchetti sul feed: è l'unico job che vede i due secret;
+3. release di GitHub con pacchetti e SBOM allegati.
+
+Il tag è rifiutato se non ha il formato `X.Y.Z`, se è diverso dalla versione o se il commit non è su `main`. Una versione già presente sul feed viene saltata; il feed deve rifiutarne la sovrascrittura. Se fallisce solo il terzo job, si rilancia quello.
 
 ## Galleria
 
