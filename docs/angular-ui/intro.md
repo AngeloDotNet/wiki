@@ -7,7 +7,7 @@ sidebar_position: 1
 
 `@angelodotnet/ui` è una libreria Angular di componenti astratti, costruiti su PrimeNG. L'applicazione usa solo i componenti `ui-*` e i servizi della libreria, senza importare PrimeNG. Il codice è nel repository [frontend-components](https://github.com/AngeloDotNet/frontend-components).
 
-:::info Versione
+:::info[Versione]
 La versione corrente è la 0.3.0: le API possono ancora cambiare.
 :::
 

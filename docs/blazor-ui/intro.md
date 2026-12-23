@@ -7,7 +7,7 @@ sidebar_position: 1
 
 `AngeloDotNet.Blazor.Ui` è una libreria Blazor di componenti astratti, con MudBlazor come libreria UI di partenza. Il codice è nel repository [fe-blazor-components](https://github.com/AngeloDotNet/fe-blazor-components).
 
-:::info Prima versione
+:::info[Prima versione]
 La versione corrente è la 0.1.2: le API possono ancora cambiare.
 :::
 

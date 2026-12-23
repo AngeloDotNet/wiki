@@ -9,7 +9,7 @@ License Manager è un servizio per gestire in modo centralizzato le licenze dell
 
 Le app SaaS chiedono al servizio cosa può fare un account con un prodotto (gli *entitlements*) e mettono in cache la risposta. Gli amministratori gestiscono prodotti, piani, account, membri e licenze dal pannello admin, che usa l'API di gestione.
 
-:::info Stato di sviluppo
+:::info[Stato di sviluppo]
 Il progetto è in sviluppo (fase 1, backend). Sono pronti il dominio, la persistenza, la sicurezza, l'API di validazione degli entitlements e, nell'API di gestione, prodotti, piani, account e membri. Mancano licenze e impostazioni nell'API di gestione, audit, webhook di pagamento, job in background, deploy e pannello admin. Le pagine descrivono ciò che esiste oggi e si aggiornano a ogni passo.
 :::
 

@@ -2,6 +2,14 @@
 
 Registro delle modifiche alla wiki unificata (`docs/claude-config/`, `docs/sagreeventi/`, `docs/license-management/`, `docs/personal-idp/`, `docs/blazor-ui/`, `docs/angular-ui/`, `docs/appengine/`, `docs/registro-servizi/`, `docs/personal-dms/` e `docs/efcore-generic-repository/`). Giorni più recenti in alto; dentro lo stesso giorno, gli interventi più recenti in alto.
 
+## 2026-12-23 — Riquadri informativi mostrati come testo
+
+**Perché:** la forma `:::info Titolo` non è riconosciuta con la configurazione attuale: il riquadro compariva come testo grezzo.
+
+**Cosa / Dove:** titolo scritto `:::info[Titolo]` (e `:::note[Titolo]`) in sei pagine di `angular-ui`, `blazor-ui`, `efcore-generic-repository`, `license-management` e `personal-idp`.
+
+**Verifica:** `npm run typecheck`, `npm run build` e controllo dell'HTML generato.
+
 ## 2026-12-23 — Menu di navigazione raggruppato
 
 **Perché:** con dieci wiki le voci in fila nella barra in alto (in colonna nel menu ☰ sugli schermi stretti) erano troppe.

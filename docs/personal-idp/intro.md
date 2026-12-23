@@ -27,7 +27,7 @@ Le applicazioni si collegano come client OpenID Connect: fanno login con il codi
 - **Area account**: cambio email con conferma, esportazione dei propri dati in JSON e cancellazione dell'account.
 - **Posta di conferma e recupero** inviata tramite SMTP in background.
 
-:::info Stato di sviluppo
+:::info[Stato di sviluppo]
 Il progetto è in sviluppo. Le funzioni descritte qui sono quelle già presenti nel repository; lo stato di avanzamento è nel changelog del repository applicativo.
 :::
 
