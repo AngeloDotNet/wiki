@@ -26,7 +26,7 @@ const lastUpdateAvailable =
 
 const config: Config = {
   title: 'Documentazione',
-  tagline: 'Claude Code Kit, Sagre & Eventi, License Manager, Identity Provider e Blazor UI',
+  tagline: 'Claude Code Kit, Sagre & Eventi, License Manager, Identity Provider, Blazor UI, Angular UI, AppEngine, Registro Servizi, Personal DMS e EFCore Repository',
   favicon: 'img/favicon.svg',
 
   // Metadati di default per motori di ricerca e condivisioni. Ogni pagina può sovrascriverli
@@ -36,7 +36,7 @@ const config: Config = {
       tagName: 'meta',
       attributes: {
         name: 'description',
-        content: 'Wiki di Claude Code Kit, Sagre & Eventi, License Manager, Identity Provider e Blazor UI: regole, plugin, API, componenti e deployment.',
+        content: 'Wiki di Claude Code Kit, Sagre & Eventi, License Manager, Identity Provider, Blazor UI, Angular UI, AppEngine, Registro Servizi, Personal DMS e EFCore Repository: regole, plugin, API, componenti e deployment.',
       },
     },
   ],
@@ -123,6 +123,8 @@ const config: Config = {
     },
     navbar: {
       title: 'Documentazione',
+      // Stessa immagine della favicon. Il testo alternativo è vuoto perché il titolo è accanto.
+      logo: {alt: '', src: 'img/favicon.svg'},
       items: wikis.map((wiki) => ({
         type: 'docSidebar' as const,
         sidebarId: wiki.sidebarId,

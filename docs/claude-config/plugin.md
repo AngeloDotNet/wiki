@@ -74,6 +74,8 @@ Il plugin aggiunge dodici comandi, che si lanciano digitando `/kit:` seguito dal
 | `/kit:modelli` | Mostra quali modelli sono stati usati nella sessione corrente e per cosa (sessione, skill, subagent), leggendo il registro della sessione e non il contesto del modello. | No | Nessuno |
 | `/kit:diagnosi` | Diagnostica l'ambiente del kit nella cartella corrente con uno script deterministico: Node, `KIT_CONFIG_TEMPLATE_DIR`, versione del plugin rispetto al template, regole, profilo e moduli del progetto, GitHub CLI e riga `gh` nel `CLAUDE.md`, voce in `kit-progetti.json`, hook sospesi e blocchi recenti. Ogni riga è `OK`, `INFO`, `AVVISO` o `ERRORE`; per errori e avvisi propone il rimedio, che esegui tu. È il primo comando da lanciare quando un hook non scatta. | No | Nessuno |
 
+Dalla versione 3.13.0 il plugin contiene anche tre guide per i progetti Blazor, che non sono comandi da lanciare: Claude le legge quando il lavoro le richiede. Sono `blazor-wrapper-component` (componenti che avvolgono un controllo di terze parti), `blazor-bunit-test` (test unitari dei componenti) e `blazor-playwright-test` (test nel browser).
+
 Il comando `/kit:revisione` sostituisce undici comandi della versione 1.x: `/kit:sicurezza`, `/kit:gdpr-dati`, `/kit:accessi-api`, `/kit:dati-efcore`, `/kit:accessibilita-ui`, `/kit:colori-tema`, `/kit:localizzazione`, `/kit:qualita-test` e `/kit:review-regole` diventano `/kit:revisione <tema>`; `/kit:verifica-frontend` è assorbito da `/kit:verifica`; `/kit:aggiorna-docs` è assorbito da `/kit:buonasera`.
 
 Tre note pratiche:

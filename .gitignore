@@ -9,3 +9,6 @@ last-update.json
 # Local environment and logs
 .env
 npm-debug.log*
+
+# Immagini Social preview per i repository GitHub (generate, solo locali)
+social-preview/
