@@ -26,7 +26,7 @@ Ogni wiki è un'istanza separata del plugin `docs` di Docusaurus, con un proprio
 
 ## Features
 
-- **Dieci wiki in un sito**: la navbar passa dall'una all'altra, con sidebar generate dalla cartella `docs/` e ordinate tramite `sidebar_position`.
+- **Dieci wiki in un sito**: la navbar passa dall'una all'altra con quattro menu a tendina (Applicazioni, Servizi, Librerie, Strumenti), con sidebar generate dalla cartella `docs/` e ordinate tramite `sidebar_position`.
 - **Solo Markdown**: i file `.md` sono interpretati come CommonMark, quindi testi con segnaposto come `<percorso del template>` non vengono letti come JSX.
 - **Lingua italiana**: il sito è configurato con una sola locale (`it`).
 - **Versione visibile nel footer**: il numero `x.y.z` è letto dal file `VERSION` e aggiornato automaticamente dalla CI a ogni push su `main` (vedi [Versionamento](#versionamento)).
