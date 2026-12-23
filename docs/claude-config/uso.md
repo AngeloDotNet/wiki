@@ -15,7 +15,7 @@ La premessa e la tabella delle frasi da scrivere a Claude sono nella [pagina ini
 | [Progetto esistente senza regole](#progetto-esistente-senza-regole) | `/kit:regole` in Claude Code, dentro il progetto; poi *"Applica le regole di questo progetto"* | `/kit:regole` |
 | [Progetto esistente con regole già presenti](#progetto-esistente-con-regole-già-presenti) | `git pull` nel template, `/kit:regole` in Claude Code, dentro il progetto (allinea anche il `CLAUDE.md`) | `/kit:regole` |
 
-Le operazioni sui file di regole le fa in modo meccanico lo script `regole.mjs` del plugin; le domande, le ispezioni e la compilazione del `CLAUDE.md` sono di Claude. Il percorso del template non si scrive: lo legge dalla variabile d'ambiente `KIT_CONFIG_TEMPLATE_DIR`, impostata una volta per macchina (vedi [Plugin `kit`](plugin.md#regole-aggiornate-cosa-controlla-rules-watch)). I comandi richiedono il plugin `kit` installato ([Installazione](plugin.md#installazione)). Dettagli in [Comandi di copia e aggiornamento](#comandi-di-copia-e-aggiornamento).
+Le operazioni sui file di regole le fa in modo meccanico lo script `regole.mjs` del plugin; le domande, le ispezioni e la compilazione del `CLAUDE.md` sono di Claude. Il percorso del template non si scrive: dalla 3.10.0 il plugin porta con sé una copia del template, e se la variabile d'ambiente `KIT_CONFIG_TEMPLATE_DIR` è impostata ha la precedenza (vedi [Plugin `kit`](plugin.md#regole-aggiornate-cosa-controlla-rules-watch)). I comandi richiedono il plugin `kit` installato ([Installazione](plugin.md#installazione)). Dettagli in [Comandi di copia e aggiornamento](#comandi-di-copia-e-aggiornamento).
 
 ## Progetto nuovo
 
@@ -88,7 +88,7 @@ Per aggiungere un modulo che il progetto non ha: `/kit:regole`, oppure *"Aggiung
 
 Per i progetti esistenti il template vive **fuori da ogni progetto**, per esempio in `C:\Template\ClaudeCode`: clonalo una volta (senza collegarlo ai repository dei progetti) e aggiornalo con `git pull` prima di ogni uso.
 
-- **Percorso del template per i comandi:** si imposta una volta per macchina nella variabile d'ambiente `KIT_CONFIG_TEMPLATE_DIR` (vedi [Plugin `kit`](plugin.md#regole-aggiornate-cosa-controlla-rules-watch)). Senza di essa i comandi non sanno dove leggere il template e si fermano.
+- **Percorso del template per i comandi:** dalla 3.10.0 non serve: i comandi usano la copia inclusa nel plugin. Chi lavora sul repository del kit o vuole regole più recenti dell'ultimo rilascio imposta `KIT_CONFIG_TEMPLATE_DIR`, che ha la precedenza (vedi [Plugin `kit`](plugin.md#regole-aggiornate-cosa-controlla-rules-watch)). Con una versione precedente alla 3.10.0, senza la variabile i comandi si fermano.
 - **Il percorso del progetto** è la cartella in cui apri Claude Code: i comandi di copia e aggiornamento lavorano lì. I comandi rifiutano un progetto che coincide con la cartella del template.
 - **Repository già su GitHub:** non serve cambiarlo né ricrearlo. Cloni il repository del progetto in locale, applichi le regole come sopra, fai il commit `chore(rules)` e il `push`.
 - **Percorso del template per Claude:** serve nelle frasi della strada B e per aggiungere un modulo o riallineare le regole; la cartella deve essere completa, `_template/` compresa.
@@ -108,4 +108,4 @@ Quando scrivi una di queste frasi, Claude legge `_template/avvio-progetto.md` e 
 - Il `CLAUDE.md` si copia **solo se manca**: è il modello con i campi `[..]`, che Claude compila poi con le domande di avvio. Se il progetto ne ha già uno, il comando non lo tocca e Claude lo allinea alle regole senza sostituirlo.
 - `/kit:regole` sceglie il caso da sé: copia se il progetto non ha `.claude/rules/`, aggiorna se lo ha già.
 - `NuGet.config` e `.editorconfig` servono solo ai progetti con backend .NET.
-- Entrambi i comandi sono sempre su richiesta: non partono da soli. Il template in `KIT_CONFIG_TEMPLATE_DIR` deve essere completo (vedi sopra).
+- Entrambi i comandi sono sempre su richiesta: non partono da soli. Il template (quello incluso nel plugin o quello in `KIT_CONFIG_TEMPLATE_DIR`) deve essere completo (vedi sopra).

@@ -11,7 +11,7 @@ sidebar_label: Manutenzione
 
 - Licenza di Mailpit (SMTP di prova per test e sviluppo, servizio esterno già presente nell'infrastruttura, vedi `core.md` §3 e `backend-email.md`): da verificare al primo uso sul repository ufficiale.
 
-- Le soglie di partenza sono ancora adatte: copertura 80%, p95 sotto 300 ms per le letture e sotto 1 s per le scritture, ultime 2 versioni dei browser.
+- Le soglie di partenza sono ancora adatte: copertura 80%, p95 sotto 300 ms per le letture e sotto 1 s per le scritture, ultime 2 versioni dei browser. Come si verifica il p95 dipende dal tipo di progetto (campo «Prestazioni critiche» del `CLAUDE.md`); per le pagine pubbliche si usa Lighthouse prima del rilascio.
 
 - Il `CLAUDE.md` del template rispecchia i campi che compili davvero ogni volta.
 
@@ -29,7 +29,7 @@ sidebar_label: Manutenzione
 # Punti aperti
 
 - **Automazioni non configurate:** i divieti di `git push --force` e `--no-verify`, e il blocco di PR, rilasci, issue e Project senza la GitHub CLI dichiarata nel progetto, sono tecnici solo con il [plugin `kit`](plugin.md) installato; senza, valgono come regole scritte (`git-flusso.md`). Push e tag non sono bloccati dal hook, ma restano con il tuo via. Restano fuori dal plugin: lint automatico dopo ogni modifica e `docker compose config` quando cambiano i file Docker. I segreti nei commit sono bloccati dal plugin (`guard-commands` e `guard-write`), ma non da uno scanner come `gitleaks`.
-- **Moduli mancanti:** non esistono regole per un frontend Blazor. Per il mobile c'è il modulo opzionale `mobile.md` con regole di base generiche, non specifiche di MAUI, Ionic + Capacitor, Flutter o React Native (la PWA è solo un'opzione nel `CLAUDE.md`); la sezione minima «Mobile» di `security.md` rimanda a OWASP MASVS. Non c'è una sezione dedicata a Dapper (solo la regola di scelta in `backend.md` §1). Si creano come moduli ad hoc solo quando un progetto li richiede.
+- **Moduli mancanti:** per il mobile c'è il modulo opzionale `mobile.md` con regole di base generiche, non specifiche di MAUI, Ionic + Capacitor, Flutter o React Native (la PWA è solo un'opzione nel `CLAUDE.md`); la sezione minima «Mobile» di `security.md` rimanda a OWASP MASVS. Non c'è una sezione dedicata a Dapper (solo la regola di scelta in `backend.md` §1). Si creano come moduli ad hoc solo quando un progetto li richiede.
 
 Le fonti citate nelle regole, con la data di verifica, stanno in `docs/fonti.md` del repository: scadono dopo 6 mesi e si ricontrollano prima di un rilascio (regola `manutenzione-kit.md`).
 
@@ -40,6 +40,6 @@ Le regole si modificano nel template (`.claude/rules/`, `.claude/rules-optional/
 - Ogni revisione di `core.md` e di `frontend.md` aggiorna versione e data nell'intestazione e aggiunge una sottosezione a `CHANGELOG.md`, sotto il titolo del giorno (un titolo `## AAAA-MM-GG` per giorno, con una sottosezione per intervento). Il controllo `rules-watch` del plugin confronta la versione di ogni modulo di regole con intestazione (per ora `core.md` e `frontend.md`) con quella del template, solo per i moduli che il progetto ha.
 - Il template ha un repository su GitHub (`AngeloDotNet/claude-config`) con il flusso git flow: ogni modifica nasce da un branch `feature/` o `bugfix/` partito da `develop`, va in PR verso `develop` con squash, e `develop` va in `main` con una PR che usa un merge commit. Il plugin `kit` si aggiorna sulle macchine solo quando sale la sua versione (vedi [Plugin](plugin.md)).
 - Una regola che vale solo per un progetto va nel suo `CLAUDE.md`, non nei moduli.
-- Quando una libreria cambia (Angular, PrimeNG, `OperationResults`, FusionCache), rivedi le regole che la citano: Claude verifica la versione installata, ma le regole vanno tenute aggiornate.
+- Quando una libreria cambia (Angular, Angular Material, `OperationResults`, FusionCache), rivedi le regole che la citano: Claude verifica la versione installata, ma le regole vanno tenute aggiornate.
 - Una modifica agli script o a `hooks/hooks.json` del plugin `kit` raggiunge chi lo ha installato solo quando sale `version` in `plugins/kit/.claude-plugin/plugin.json`: alla versione si aggiunge la voce di rilascio in `CHANGELOG.md`, poi si esegue `claude plugin marketplace update claude-config` e `claude plugin update kit@claude-config` (vedi [plugin.md](plugin.md)). Prima del rilascio: `claude plugin validate`. Se cambia il comportamento dei hook, si aggiorna anche la pagina [Plugin](plugin.md): il sito non la genera dal codice. Lo stesso vale per i comandi `/kit:...` (cartella `plugins/kit/skills/`): se cambia il loro comportamento, si aggiorna la sezione «Comandi» della stessa pagina.
 - Evita di far crescere i file: più sono lunghi, più alcune regole vengono trascurate. Se un modulo supera circa 200 righe, valuta di dividerlo. Il peso per profilo si misura con `node plugins/kit/scripts/misura.mjs` (token stimati) e un test fallisce se supera le soglie in `scripts/lib/misura.mjs`.
