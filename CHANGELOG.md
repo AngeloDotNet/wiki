@@ -1,6 +1,136 @@
 # Changelog
 
-Registro delle modifiche alla wiki unificata (`docs/claude-config/`, `docs/sagreeventi/`, `docs/license-management/`, `docs/personal-idp/` e `docs/blazor-ui/`). Giorni più recenti in alto; dentro lo stesso giorno, gli interventi più recenti in alto.
+Registro delle modifiche alla wiki unificata (`docs/claude-config/`, `docs/sagreeventi/`, `docs/license-management/`, `docs/personal-idp/`, `docs/blazor-ui/`, `docs/angular-ui/`, `docs/appengine/`, `docs/registro-servizi/`, `docs/personal-dms/` e `docs/efcore-generic-repository/`). Giorni più recenti in alto; dentro lo stesso giorno, gli interventi più recenti in alto.
+
+## 2026-12-23 — README allineato alle dieci wiki
+
+**Perché:** il README parlava ancora di sei wiki e non elencava AppEngine, Registro Servizi e Personal DMS.
+
+**Cosa / Dove:** numero, elenco, route e cartelle in `README.md`.
+
+**Verifica:** rilettura delle sezioni modificate.
+
+## 2026-12-23 — Wiki EFCore Generic Repository
+
+**Perché:** richiesta di aggiungere il progetto come fatto per Angular UI, con banner e PNG per la Social preview.
+
+**Cosa:** nuova wiki (introduzione, installazione, sei guide, sviluppo), scheda in homepage, copertina e PNG locale. Le pagine descrivono anche le modifiche non ancora committate nel repository applicativo (versione 1.1, non ancora su NuGet), per scelta dell'utente.
+
+**Dove:** `docs/efcore-generic-repository/`, `sidebars/`, `src/data/wikis.ts`, `static/img/`, `docusaurus.config.ts`, `README.md`, `CLAUDE.md`.
+
+**Verifica:** `npm run typecheck` e `npm run build`; controllo visivo di copertina e PNG.
+
+## 2026-12-23 — Immagini Social preview per i repository GitHub
+
+**Perché:** richiesta di ricavare dai banner le PNG per la Social preview di GitHub, senza versionarle.
+
+**Cosa:** dieci PNG 1280×640 (nome del repository, descrizione e mockup del banner, senza filigrana), generate solo in locale; la cartella è esclusa da Git.
+
+**Dove:** `social-preview/` (non versionata), `.gitignore`.
+
+**Verifica:** dimensioni e peso sotto 1 MB, controllo visivo, `git check-ignore`.
+
+## 2026-12-23 — Wiki di base per AppEngine, Registro Servizi e Personal DMS
+
+**Perché:** richiesta di preimpostare le wiki dei tre progetti, come fatto per Angular UI.
+
+**Cosa:** per ciascuna scheda in homepage, copertina, menu e tre pagine di base scritte dal codice attuale.
+
+**Dove:** `docs/appengine/`, `docs/registro-servizi/`, `docs/personal-dms/`, `sidebars/`, `src/data/wikis.ts`, `static/img/`, `docusaurus.config.ts`, `README.md`, `CLAUDE.md`.
+
+**Verifica:** `npm run typecheck` e `npm run build`; controllo visivo delle copertine.
+
+## 2026-12-23 — Documentazione di Angular UI: due lacune colmate
+
+**Perché:** il confronto tra ciò che la libreria esporta e le pagine ha trovato due dettagli mancanti.
+
+**Cosa:** proprietà dei singoli tipi di campo di `ui-form-builder` e posizioni di `ui-toaster`.
+
+**Dove:** `docs/angular-ui/componenti/compositi.md`, `docs/angular-ui/componenti/feedback.md`.
+
+**Verifica:** `npm run typecheck` e `npm run build`.
+
+## 2026-12-23 — Copertine di Blazor UI e Angular UI come librerie di componenti
+
+**Perché:** le due copertine mostravano dati di un'applicazione (quella di Angular UI richiamava Sagre & Eventi), mentre sono librerie di componenti.
+
+**Cosa:** Blazor UI mostra la pagina galleria con i componenti divisi per area; Angular UI un editor con il template e la relativa anteprima. Le due impaginazioni sono diverse.
+
+**Dove:** `static/img/home-blazor-ui.svg`, `static/img/home-angular-ui.svg`.
+
+**Verifica:** `npm run typecheck` e `npm run build`; controllo visivo in un browser.
+
+## 2026-12-23 — Favicon, logo, pagina 404 e banner del README ridisegnati
+
+**Perché:** richiesta di rendere più realistiche e professionali la favicon e le immagini collegate.
+
+**Cosa:** nuovo libro aperto con copertina, spessore delle pagine e segnalibro, usato in favicon, pagina 404 e banner; la favicon compare anche come logo nella barra in alto.
+
+**Dove:** `static/img/favicon.svg`, `static/img/404.svg`, `static/img/readme-banner.svg`, `docusaurus.config.ts`.
+
+**Verifica:** `npm run typecheck` e `npm run build`; controllo visivo in un browser.
+
+## 2026-12-23
+
+### Copertine della homepage ridisegnate
+
+**Perché:** richiesta di copertine più realistiche e professionali.
+
+**Cosa:** sei mockup vettoriali delle interfacce, con dati di esempio inventati; restano le etichette e la scritta «WORK IN PROGRESS» su Sagre & Eventi e License Manager.
+
+**Dove:** `static/img/home-*.svg`.
+
+**Verifica:** resa controllata in un browser; `npm run typecheck` e `npm run build`.
+
+### Copertina di Sagre & Eventi: nomi delle tecnologie
+
+**Perché:** richiesta di un riferimento alle tecnologie, come per le librerie di componenti.
+
+**Cosa:** etichette «Angular» e «ASP.NET Core».
+
+**Dove:** `static/img/home-sagre.svg`.
+
+**Verifica:** resa controllata in un browser; `npm run build`.
+
+### SagreEventi: screenshot della versione 2.0.0
+
+**Perché:** le immagini mostravano l'interfaccia precedente.
+
+**Cosa:** rifatti i tre screenshot della PWA (online, senza rete, nuova versione) con il client compilato dal ramo `main` e risposte vuote al posto dell'API.
+
+**Dove:** `static/img/pwa-*.png`.
+
+**Verifica:** immagini controllate a vista; `npm run build`.
+
+### Copertine di Blazor UI e Angular UI: nomi delle tecnologie
+
+**Perché:** richiesta di un riferimento alle tecnologie nelle copertine.
+
+**Cosa:** due etichette di testo per copertina (Blazor e MudBlazor, Angular e PrimeNG), senza loghi.
+
+**Dove:** `static/img/home-blazor-ui.svg`, `static/img/home-angular-ui.svg`.
+
+**Verifica:** resa controllata in un browser; `npm run build`.
+
+### Nuova wiki Angular UI
+
+**Perché:** richiesta di una wiki per la libreria di componenti Angular, come quelle esistenti.
+
+**Cosa:** dodici pagine scritte dal codice della versione 0.3.0, sidebar, copertina e voce in homepage.
+
+**Dove:** `docs/angular-ui/`, `sidebars/angular-ui.ts`, `static/img/home-angular-ui.svg`, `src/data/wikis.ts`, `docusaurus.config.ts`, `README.md`, `CLAUDE.md`.
+
+**Verifica:** `npm run typecheck` e `npm run build`.
+
+### Copertina di Blazor UI e allineamento ai repository
+
+**Perché:** richiesta di togliere la filigrana e di verificare che le wiki siano aggiornate.
+
+**Cosa:** tolta la scritta «WORK IN PROGRESS» dalla copertina; Blazor UI portata alla versione 0.1.2; tolta la frase secondo cui il kit non ha regole Blazor.
+
+**Dove:** `static/img/home-blazor-ui.svg`, `docs/blazor-ui/intro.md`, `docs/blazor-ui/installazione.md`, `docs/claude-config/manutenzione.md`.
+
+**Verifica:** confronto con i repository; `npm run typecheck` e `npm run build`.
 
 ## 2026-12-22 — claude-config: regole e guide Blazor
 
@@ -109,6 +239,32 @@ Registro delle modifiche alla wiki unificata (`docs/claude-config/`, `docs/sagre
 **Cosa:** nuova pagina `componenti/layout.md`: `UiCard`, `UiPageHeader`, `UiAccordion` e `UiAccordionItem`.
 
 **Verifica:** `npm run typecheck` e `npm run build`.
+
+### SagreEventi: versione corrente nella pagina Informazioni (`sagreeventi/informazioni.md`)
+
+**Perché:** richiesta di riallineare le wiki ai repository applicativi; la pagina riportava ancora la versione `1.2.0`, mentre il repository è alla `2.0.0`.
+
+**Cosa:** corretta la versione in `informazioni.md`. Confrontati anche PersonalIdp, claude-config, License Manager e Blazor UI con i rispettivi changelog: dai controlli a campione non risultano altre differenze.
+
+**Verifica:** versione letta da `src/SagreEventi.Web/package.json`; `npm run typecheck` e `npm run build`.
+
+### claude-config: versioni 3.11.0 e 3.12.0 (`claude-config/`)
+
+**Perché:** la sezione delle versioni si fermava alla 3.10.0.
+
+**Cosa:** `plugin.md`, due paragrafi.
+
+**Verifica:** testo confrontato con il `CHANGELOG.md` del kit; `npm run typecheck` e `npm run build` senza errori.
+
+### claude-config: ciclo di lavoro (`claude-config/`)
+
+**Perché:** nel kit c'è un nuovo ciclo di lavoro (ragiona, pianifica, esegui, controlla), valido in ogni profilo.
+
+**Cosa:** `funzionamento.md` (nuova sezione), `intro.md` (rimando) e `plugin.md` (promemoria di `ask-one-question`).
+
+**Verifica:** testo confrontato con `core.md` e `prompt-start.mjs`; `npm run typecheck` e `npm run build` senza errori.
+
+**Note:** le modifiche del kit descritte sono rilasciate nella 3.12.0.
 
 ## 2026-12-20
 
