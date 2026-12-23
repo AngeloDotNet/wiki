@@ -2,6 +2,20 @@
 
 Registro delle modifiche alla wiki unificata (`docs/claude-config/`, `docs/sagreeventi/`, `docs/license-management/`, `docs/personal-idp/`, `docs/blazor-ui/`, `docs/angular-ui/`, `docs/appengine/`, `docs/registro-servizi/`, `docs/personal-dms/` e `docs/efcore-generic-repository/`). Giorni più recenti in alto; dentro lo stesso giorno, gli interventi più recenti in alto.
 
+## 2026-12-23 — Rilascio 0.11.1
+
+### Rilascio 0.11.1
+
+**Sicurezza:** dipendenze aggiornate con `npm audit fix` (`postcss-selector-parser`, `parse5`); restano le voci senza correzione compatibile, descritte in #105.
+
+**Corretto:** la build delle pull request senza segreti (Dependabot) falliva per il nome dell'immagine non valido.
+
+**Perché:** patch SemVer. Il sito non cambia comportamento.
+
+**Dove:** `CHANGELOG.md`; `VERSION`, `package.json` e `package-lock.json` li aggiorna la CI al merge su `main`.
+
+**Verifica:** `npm run typecheck` e `npm run build`.
+
 ## 2026-12-23 — Vulnerabilità delle dipendenze e build delle PR di Dependabot
 
 **Perché:** nuove segnalazioni di `npm audit` dopo la deroga di #105. Le PR di Dependabot fallivano perché non ricevono i segreti e il nome dell'immagine risultava non valido.
