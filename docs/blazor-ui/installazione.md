@@ -5,7 +5,7 @@ sidebar_position: 2
 
 # Installazione e configurazione
 
-> La prima versione pubblicata è la 0.1.1: le API possono ancora cambiare. La [galleria](sviluppo.md#galleria) è una Blazor Web App con interattività su tutta l'applicazione. L'interattività per singola pagina (Server) e il WebAssembly autonomo sono stati provati a mano, in Chromium, con applicazioni di prova: non hanno test automatici.
+> La versione corrente è la 0.1.2: le API possono ancora cambiare. La [galleria](sviluppo.md#galleria) è una Blazor Web App con interattività su tutta l'applicazione. L'interattività per singola pagina (Server) e il WebAssembly autonomo sono stati provati a mano, in Chromium, con applicazioni di prova: non hanno test automatici.
 
 ## Installare il pacchetto
 
