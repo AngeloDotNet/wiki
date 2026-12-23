@@ -2,6 +2,20 @@
 
 Registro delle modifiche alla wiki unificata (`docs/claude-config/`, `docs/sagreeventi/`, `docs/license-management/`, `docs/personal-idp/`, `docs/blazor-ui/`, `docs/angular-ui/`, `docs/appengine/`, `docs/registro-servizi/`, `docs/personal-dms/` e `docs/efcore-generic-repository/`). Giorni più recenti in alto; dentro lo stesso giorno, gli interventi più recenti in alto.
 
+## 2026-12-23 — Rilascio 0.11.0
+
+### Rilascio 0.11.0
+
+**Modificato:** le dieci wiki sono raggruppate nella barra di navigazione in quattro menu (Applicazioni, Servizi, Librerie, Strumenti).
+
+**Corretto:** riquadri informativi che in sei pagine comparivano come testo.
+
+**Perché:** minor SemVer. Cambia la navigazione del sito, senza rotture.
+
+**Dove:** `CHANGELOG.md`; `VERSION`, `package.json` e `package-lock.json` li aggiorna la CI al merge su `main`.
+
+**Verifica:** `npm run typecheck` e `npm run build`.
+
 ## 2026-12-23 — Riquadri informativi mostrati come testo
 
 **Perché:** la forma `:::info Titolo` non è riconosciuta con la configurazione attuale: il riquadro compariva come testo grezzo.
