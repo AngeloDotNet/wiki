@@ -5,7 +5,7 @@ import {existsSync, readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
-import {wikis} from './src/data/wikis';
+import {wikiCategories, wikis} from './src/data/wikis';
 
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
@@ -125,12 +125,20 @@ const config: Config = {
       title: 'Documentazione',
       // Stessa immagine della favicon. Il testo alternativo è vuoto perché il titolo è accanto.
       logo: {alt: '', src: 'img/favicon.svg'},
-      items: wikis.map((wiki) => ({
-        type: 'docSidebar' as const,
-        sidebarId: wiki.sidebarId,
-        docsPluginId: wiki.id,
+      // Un menu a tendina per categoria, con le wiki in ordine alfabetico.
+      items: wikiCategories.map((category) => ({
+        type: 'dropdown' as const,
         position: 'left' as const,
-        label: wiki.title,
+        label: category,
+        items: wikis
+          .filter((wiki) => wiki.category === category)
+          .sort((a, b) => a.title.localeCompare(b.title, 'it'))
+          .map((wiki) => ({
+            type: 'docSidebar' as const,
+            sidebarId: wiki.sidebarId,
+            docsPluginId: wiki.id,
+            label: wiki.title,
+          })),
       })),
     },
     footer: {

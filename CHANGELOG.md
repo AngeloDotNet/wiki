@@ -2,6 +2,38 @@
 
 Registro delle modifiche alla wiki unificata (`docs/claude-config/`, `docs/sagreeventi/`, `docs/license-management/`, `docs/personal-idp/`, `docs/blazor-ui/`, `docs/angular-ui/`, `docs/appengine/`, `docs/registro-servizi/`, `docs/personal-dms/` e `docs/efcore-generic-repository/`). Giorni più recenti in alto; dentro lo stesso giorno, gli interventi più recenti in alto.
 
+## 2026-12-23 — Rilascio 0.11.0
+
+### Rilascio 0.11.0
+
+**Modificato:** le dieci wiki sono raggruppate nella barra di navigazione in quattro menu (Applicazioni, Servizi, Librerie, Strumenti).
+
+**Corretto:** riquadri informativi che in sei pagine comparivano come testo.
+
+**Perché:** minor SemVer. Cambia la navigazione del sito, senza rotture.
+
+**Dove:** `CHANGELOG.md`; `VERSION`, `package.json` e `package-lock.json` li aggiorna la CI al merge su `main`.
+
+**Verifica:** `npm run typecheck` e `npm run build`.
+
+## 2026-12-23 — Riquadri informativi mostrati come testo
+
+**Perché:** la forma `:::info Titolo` non è riconosciuta con la configurazione attuale: il riquadro compariva come testo grezzo.
+
+**Cosa / Dove:** titolo scritto `:::info[Titolo]` (e `:::note[Titolo]`) in sei pagine di `angular-ui`, `blazor-ui`, `efcore-generic-repository`, `license-management` e `personal-idp`.
+
+**Verifica:** `npm run typecheck`, `npm run build` e controllo dell'HTML generato.
+
+## 2026-12-23 — Menu di navigazione raggruppato
+
+**Perché:** con dieci wiki le voci in fila nella barra in alto (in colonna nel menu ☰ sugli schermi stretti) erano troppe.
+
+**Cosa:** quattro menu a tendina: Applicazioni, Servizi, Librerie e Strumenti, con le wiki in ordine alfabetico. La homepage non cambia.
+
+**Dove:** `src/data/wikis.ts` (campo `category`, obbligatorio), `docusaurus.config.ts`, `README.md`.
+
+**Verifica:** `npm run typecheck`, `npm run build` e schermate del sito servito in locale.
+
 ## 2026-12-23 — Rilascio 0.10.0
 
 ### Rilascio 0.10.0

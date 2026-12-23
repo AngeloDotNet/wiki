@@ -3,7 +3,12 @@
 // in sidebars/, la cartella in docs/ e la copertina in static/img/.
 // Questo file non importa React né moduli del browser: può essere letto anche dal config Node.
 
+// Gruppi del menu di navigazione, nell'ordine in cui compaiono nella navbar.
+export const wikiCategories = ['Applicazioni', 'Servizi', 'Librerie', 'Strumenti'] as const;
+
 export interface WikiDefinition {
+  // Menu a tendina della navbar in cui compare la wiki.
+  category: (typeof wikiCategories)[number];
   // Identificativo del plugin docs (univoco) e nome della sidebar esportata dal file in sidebars/.
   id: string;
   sidebarId: string;
@@ -25,6 +30,7 @@ export interface WikiDefinition {
 export const wikis: WikiDefinition[] = [
   {
     id: 'claude-config',
+    category: 'Strumenti',
     sidebarId: 'claudeConfigSidebar',
     sidebarPath: './sidebars/claude-config.ts',
     folder: 'docs/claude-config',
@@ -36,6 +42,7 @@ export const wikis: WikiDefinition[] = [
   },
   {
     id: 'sagreeventi',
+    category: 'Applicazioni',
     sidebarId: 'sagreeventiSidebar',
     sidebarPath: './sidebars/sagreeventi.ts',
     folder: 'docs/sagreeventi',
@@ -47,6 +54,7 @@ export const wikis: WikiDefinition[] = [
   },
   {
     id: 'license-management',
+    category: 'Servizi',
     sidebarId: 'licenseManagementSidebar',
     sidebarPath: './sidebars/license-management.ts',
     folder: 'docs/license-management',
@@ -58,6 +66,7 @@ export const wikis: WikiDefinition[] = [
   },
   {
     id: 'personal-idp',
+    category: 'Servizi',
     sidebarId: 'personalIdpSidebar',
     sidebarPath: './sidebars/personal-idp.ts',
     folder: 'docs/personal-idp',
@@ -69,6 +78,7 @@ export const wikis: WikiDefinition[] = [
   },
   {
     id: 'blazor-ui',
+    category: 'Librerie',
     sidebarId: 'blazorUiSidebar',
     sidebarPath: './sidebars/blazor-ui.ts',
     folder: 'docs/blazor-ui',
@@ -80,6 +90,7 @@ export const wikis: WikiDefinition[] = [
   },
   {
     id: 'angular-ui',
+    category: 'Librerie',
     sidebarId: 'angularUiSidebar',
     sidebarPath: './sidebars/angular-ui.ts',
     folder: 'docs/angular-ui',
@@ -91,6 +102,7 @@ export const wikis: WikiDefinition[] = [
   },
   {
     id: 'appengine',
+    category: 'Librerie',
     sidebarId: 'appEngineSidebar',
     sidebarPath: './sidebars/appengine.ts',
     folder: 'docs/appengine',
@@ -102,6 +114,7 @@ export const wikis: WikiDefinition[] = [
   },
   {
     id: 'registro-servizi',
+    category: 'Applicazioni',
     sidebarId: 'registroServiziSidebar',
     sidebarPath: './sidebars/registro-servizi.ts',
     folder: 'docs/registro-servizi',
@@ -113,6 +126,7 @@ export const wikis: WikiDefinition[] = [
   },
   {
     id: 'personal-dms',
+    category: 'Applicazioni',
     sidebarId: 'personalDmsSidebar',
     sidebarPath: './sidebars/personal-dms.ts',
     folder: 'docs/personal-dms',
@@ -124,6 +138,7 @@ export const wikis: WikiDefinition[] = [
   },
   {
     id: 'efcore-generic-repository',
+    category: 'Librerie',
     sidebarId: 'efCoreGenericRepositorySidebar',
     sidebarPath: './sidebars/efcore-generic-repository.ts',
     folder: 'docs/efcore-generic-repository',

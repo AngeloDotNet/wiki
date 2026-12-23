@@ -20,7 +20,7 @@ I metodi `Range` salvano una sola volta per tutto l'insieme.
 
 `DeleteByIdAsync` non carica la riga, salvo per le entità con token di concorrenza. Se la riga non esiste solleva `DbUpdateConcurrencyException`.
 
-:::note Entità tracciate
+:::note[Entità tracciate]
 Le entità create restano tracciate: modificare nello stesso contesto un'altra istanza con la stessa chiave genera un errore. Si riusa l'istanza tracciata, o si svuota il change tracker.
 :::
 
