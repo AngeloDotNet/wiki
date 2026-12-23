@@ -28,7 +28,7 @@ dotnet user-secrets set "Coravel:Mail:Password" "<password SMTP>"
 
 I segreti non vanno mai nel repository: restano nei user-secrets della macchina di sviluppo o nelle variabili d'ambiente del server.
 
-Per applicare le migrazioni al primo avvio si imposta una volta sola la variabile `Database__MigrateOnStartup` a `true`. Dopo il primo avvio non serve più. Le migrazioni `AddLocalization` e `AddPermissions` vanno applicate prima di usare la localizzazione e la gestione dei permessi.
+Per applicare le migrazioni al primo avvio si imposta una volta sola la variabile `Database__MigrateOnStartup` a `true`. Dopo il primo avvio non serve più. Le migrazioni `AddLocalization` e `AddPermissions` vanno applicate prima di usare la localizzazione e la gestione dei permessi. Dalla 0.10.0 servono anche `AddSessionClients`, `AddLogoutNotifications` e `AddLogoutIssuer`, per il logout verso le applicazioni collegate.
 
 Su un database già esistente, `Database__MigrateOnStartup` può fallire con `PendingModelChangesWarning`: in quel caso le migrazioni si applicano con `dotnet ef database update`, passando la connessione dai user-secrets.
 

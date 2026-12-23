@@ -2,6 +2,14 @@
 
 Registro delle modifiche alla wiki unificata (`docs/claude-config/`, `docs/sagreeventi/`, `docs/license-management/`, `docs/personal-idp/`, `docs/blazor-ui/`, `docs/angular-ui/`, `docs/appengine/`, `docs/registro-servizi/`, `docs/personal-dms/` e `docs/efcore-generic-repository/`). Giorni più recenti in alto; dentro lo stesso giorno, gli interventi più recenti in alto.
 
+## 2026-12-23 — Aggiunte al repository le wiki mancanti
+
+**Perché:** il build dell'immagine su `main` falliva: `src/data/wikis.ts` dichiarava dieci wiki, ma cinque cartelle di `docs/` non erano mai state aggiunte a git.
+
+**Cosa / Dove:** `docs/angular-ui/`, `docs/appengine/`, `docs/registro-servizi/`, `docs/personal-dms/` e `docs/efcore-generic-repository/`; insieme, gli aggiornamenti rimasti in locale alle pagine di `claude-config`, `blazor-ui`, `personal-idp` e `sagreeventi` e le sezioni delle nuove wiki in `CLAUDE.md`.
+
+**Verifica:** `npm ci --ignore-scripts`, `npm run typecheck` e `npm run build` su una copia pulita dei soli file committati.
+
 ## 2026-12-23 — README allineato alle dieci wiki
 
 **Perché:** il README parlava ancora di sei wiki e non elencava AppEngine, Registro Servizi e Personal DMS.

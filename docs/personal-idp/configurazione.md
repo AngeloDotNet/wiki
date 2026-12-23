@@ -121,6 +121,7 @@ Quando una sessione si chiude (logout, revoca, cambio o reset della password, ca
 - **Tentativi:** con errori di rete, `408`, `429` o `5xx` l'IdP ritenta fino a 24 ore.
 - **Destinazioni:** loopback, link-local e metadati sono sempre rifiutati. Un indirizzo privato è ammesso solo se il nome host è in `App:BackChannelLogout:AllowedPrivateHosts` (con Docker, `BACKCHANNEL_PRIVATE_HOST`).
 - **Pulizia:** ogni notte alle 04:30 un job elimina gli avvisi consegnati da più di 7 giorni e quelli abbandonati da più di 90.
+- **Migrazioni:** `AddSessionClients`, `AddLogoutNotifications` e `AddLogoutIssuer`, da applicare prima dell'aggiornamento alla 0.10.0.
 
 Un access token già emesso resta valido fino alla scadenza (1 ora) nelle API che non controllano il `sid`.
 

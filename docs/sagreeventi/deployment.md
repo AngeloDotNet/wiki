@@ -40,7 +40,7 @@ Per tenere separati i due container, su una rete `docker-net` già esistente, us
 
 Qui `ForwardedHeaders__KnownNetworks__0` deve essere la subnet di `docker-net`. Aggiorna con `docker compose -f <file> pull && docker compose -f <file> up -d`. La procedura passo passo è in [DEPLOY.md](https://github.com/AngeloDotNet/SagreEventi/blob/main/DEPLOY.md).
 
-Il nginx dentro il container Angular (`src/SagreEventi.Web/nginx.conf`) serve i file statici e inoltra `/api/` a `http://sagreeventi-api:8080`, così client e API condividono un'unica origine e `apiBaseUrl` resta vuoto. Il workflow richiede i secret di repository `DOCKERHUB_USERNAME` e `DOCKERHUB_TOKEN`; le build girano senza cache.
+Il nginx dentro il container Angular (`src/SagreEventi.Web/nginx.conf`) serve i file statici (con compressione gzip) e inoltra `/api/` a `http://sagreeventi-api:8080`, così client e API condividono un'unica origine e `apiBaseUrl` resta vuoto. Il workflow richiede i secret di repository `DOCKERHUB_USERNAME` e `DOCKERHUB_TOKEN`; le build girano senza cache.
 
 > [!WARNING]
 > Il `docker-compose.yml` unico non è ancora stato eseguito su un host Docker (sono state verificate le immagini e la loro disponibilità pubblica, non l'avvio dello stack). In produzione usa un SQL Server gestito o con backup e un archivio di segreti al posto di `.env`.

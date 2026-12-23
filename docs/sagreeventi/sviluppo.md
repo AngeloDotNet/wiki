@@ -6,6 +6,8 @@ sidebar_position: 9
 
 ## Build e test
 
+Per il client serve Node.js `^22.22.3`, `^24.15` o `>=26`. In locale rigenera il lock file con npm 11 solo se serve: la CI usa npm 10 e richiede le copie annidate opzionali di `chokidar`, quindi dopo averlo toccato verifica con `npm ci --dry-run --ignore-scripts`.
+
 ```bash
 dotnet test
 cd src/SagreEventi.Web
