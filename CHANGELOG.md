@@ -2,6 +2,32 @@
 
 Registro delle modifiche alla wiki unificata (`docs/claude-config/`, `docs/sagreeventi/`, `docs/license-management/`, `docs/personal-idp/`, `docs/blazor-ui/`, `docs/angular-ui/`, `docs/appengine/`, `docs/registro-servizi/`, `docs/personal-dms/` e `docs/efcore-generic-repository/`). Giorni più recenti in alto; dentro lo stesso giorno, gli interventi più recenti in alto.
 
+## 2026-12-23 — Rilascio 0.11.1
+
+### Rilascio 0.11.1
+
+**Sicurezza:** dipendenze aggiornate con `npm audit fix` (`postcss-selector-parser`, `parse5`); restano le voci senza correzione compatibile, descritte in #105.
+
+**Corretto:** la build delle pull request senza segreti (Dependabot) falliva per il nome dell'immagine non valido.
+
+**Perché:** patch SemVer. Il sito non cambia comportamento.
+
+**Dove:** `CHANGELOG.md`; `VERSION`, `package.json` e `package-lock.json` li aggiorna la CI al merge su `main`.
+
+**Verifica:** `npm run typecheck` e `npm run build`.
+
+## 2026-12-23 — Vulnerabilità delle dipendenze e build delle PR di Dependabot
+
+**Perché:** nuove segnalazioni di `npm audit` dopo la deroga di #105. Le PR di Dependabot fallivano perché non ricevono i segreti e il nome dell'immagine risultava non valido.
+
+**Cosa:** `npm audit fix` senza `--force`: `postcss-selector-parser` 6.1.6 e 7.2.1 (comprende la PR #141) e `hast-util-raw` 9.2.2 con `parse5` 8.1.1. Nel workflow il nome dell'immagine ripiega su `local` quando manca l'utente Docker Hub.
+
+**Residuo:** 30 vulnerabilità (1 critica, 19 alte, 10 moderate), dalle catene di `websocket-driver`, `parse5`, `domutils` e `css-what`, senza correzione compatibile.
+
+**Dove:** `package-lock.json`, `.github/workflows/build-push.yml`.
+
+**Verifica:** `npm ci --ignore-scripts`, `npm run typecheck`, `npm run build` e generazione della CSP. La modifica al workflow si verifica solo con una PR verso `main`.
+
 ## 2026-12-23 — Rilascio 0.11.0
 
 ### Rilascio 0.11.0

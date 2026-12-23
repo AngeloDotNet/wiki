@@ -81,6 +81,8 @@ jobs:
             echo "value=" >> "$GITHUB_OUTPUT"
           fi
 
+      # Le pull request di Dependabot (e dei fork) non ricevono i segreti: il nome dell'immagine ripiega
+      # su «local» per avere un tag valido. Con quel nome non si pubblica nulla, le PR non fanno push.
       - name: Build (and push on main or on a release tag)
         uses: docker/build-push-action@v7
         with:
@@ -90,8 +92,8 @@ jobs:
           build-args: |
             APP_VERSION=${{ steps.version.outputs.value }}
           tags: |
-            ${{ secrets.DOCKERHUB_USERNAME }}/${{ env.IMAGE_NAME }}:latest
-            ${{ secrets.DOCKERHUB_USERNAME }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
+            ${{ secrets.DOCKERHUB_USERNAME || 'local' }}/${{ env.IMAGE_NAME }}:latest
+            ${{ secrets.DOCKERHUB_USERNAME || 'local' }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
             ${{ steps.version.outputs.value != '' && format('{0}/{1}:{2}', secrets.DOCKERHUB_USERNAME, env.IMAGE_NAME, steps.version.outputs.value) || '' }}
 
       # Registra la nuova versione su main. Il push con GITHUB_TOKEN non riavvia il workflow, quindi
