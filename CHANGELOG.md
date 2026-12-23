@@ -2,6 +2,22 @@
 
 Registro delle modifiche alla wiki unificata (`docs/claude-config/`, `docs/sagreeventi/`, `docs/license-management/`, `docs/personal-idp/`, `docs/blazor-ui/`, `docs/angular-ui/`, `docs/appengine/`, `docs/registro-servizi/`, `docs/personal-dms/` e `docs/efcore-generic-repository/`). Giorni più recenti in alto; dentro lo stesso giorno, gli interventi più recenti in alto.
 
+## 2026-12-23 — Rilascio 0.10.0
+
+### Rilascio 0.10.0
+
+**Aggiunto:** wiki di Angular UI, AppEngine, Registro Servizi, Personal DMS ed EFCore Generic Repository.
+
+**Modificato:** favicon, logo, pagina 404 e banner del README ridisegnati; aree della homepage in ordine alfabetico; pagine di Claude Code Kit, Blazor UI, PersonalIdp e SagreEventi aggiornate.
+
+**Corretto:** build dell'immagine, che falliva perché cinque cartelle di documentazione non erano nel repository.
+
+**Perché:** minor SemVer. Ci sono contenuti nuovi e nessuna rottura.
+
+**Dove:** `CHANGELOG.md`; `VERSION`, `package.json` e `package-lock.json` li aggiorna la CI al merge su `main`.
+
+**Verifica:** `npm run typecheck` e `npm run build`.
+
 ## 2026-12-23 — Aggiunte al repository le wiki mancanti
 
 **Perché:** il build dell'immagine su `main` falliva: `src/data/wikis.ts` dichiarava dieci wiki, ma cinque cartelle di `docs/` non erano mai state aggiunte a git.
