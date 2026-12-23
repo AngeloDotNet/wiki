@@ -7,7 +7,7 @@ sidebar_position: 1
 
 SagreEventi (*sagre ed eventi enogastronomici*) è un'applicazione web per consultare, segnalare e gestire sagre ed eventi enogastronomici. Chiunque può segnalare un evento e vedere cosa c'è in programma, senza account. La modifica degli eventi esistenti è riservata agli utenti con ruolo `Admin` o `Editor`.
 
-La soluzione è composta da un'API ASP.NET Core (solo API, nessuna interfaccia ospitata) e da un client Angular + PrimeNG che la usa. Due container Docker (API e Angular) girano dietro il nginx dell'host. L'app **non** vende biglietti e non gestisce prenotazioni.
+La soluzione è composta da un'API ASP.NET Core (solo API, nessuna interfaccia ospitata) e da un client Angular + Angular Material che la usa. Due container Docker (API e Angular) girano dietro il nginx dell'host. L'app **non** vende biglietti e non gestisce prenotazioni.
 
 ## Da dove iniziare
 

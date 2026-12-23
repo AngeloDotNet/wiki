@@ -31,6 +31,36 @@
 - **Fonte di verità:** le pagine descrivono il comportamento del repository `fe-blazor-components`, che a ogni passo del piano che cambia comportamento, configurazione o struttura aggiorna anche queste pagine. La documentazione di un nuovo componente va in `docs/blazor-ui/componenti/<area>.md`.
 - **Nessun dettaglio interno:** il sito è pubblico, quindi niente host reali (compreso il feed NuGet), indirizzi o credenziali; solo segnaposto.
 
+## Documentazione di Angular UI (`docs/angular-ui/`)
+
+- **Sorgente unica:** le pagine della libreria di componenti Angular vivono qui (richiesta dell'utente del 2026-12-23: una wiki come le altre); i link alle pagine hanno la forma `http://wiki.aepserver.it/angular-ui/<pagina>`. Le regole di lingua, percorsi, front matter, verifica, changelog e git delle sezioni precedenti valgono anche per questa wiki.
+- **Fonte di verità:** le pagine descrivono il comportamento del repository `frontend-components`. Quando il codice cambia, la pagina cambia nello stesso intervento. La documentazione di un nuovo componente va in `docs/angular-ui/componenti/<area>.md`.
+- **Nessun dettaglio interno:** il sito è pubblico, quindi niente indirizzi interni, token o credenziali; solo segnaposto.
+
+## Documentazione di AppEngine (`docs/appengine/`)
+
+- **Sorgente unica:** le pagine vivono qui (richiesta dell'utente del 2026-12-23: una wiki come le altre); i link hanno la forma `http://wiki.aepserver.it/appengine/<pagina>`. Le regole di lingua, percorsi, front matter, verifica, changelog e git delle sezioni precedenti valgono anche per questa wiki.
+- **Fonte di verità:** le pagine descrivono il comportamento del repository `appengine`. Quando il codice cambia, la pagina cambia nello stesso intervento.
+- **Nessun dettaglio interno:** il sito è pubblico, quindi niente host reali (compreso il feed NuGet), indirizzi o credenziali; solo segnaposto.
+
+## Documentazione di Registro Servizi (`docs/registro-servizi/`)
+
+- **Sorgente unica:** le pagine vivono qui (richiesta dell'utente del 2026-12-23: una wiki come le altre); i link hanno la forma `http://wiki.aepserver.it/registro-servizi/<pagina>`. Le regole di lingua, percorsi, front matter, verifica, changelog e git delle sezioni precedenti valgono anche per questa wiki.
+- **Fonte di verità:** le pagine descrivono il comportamento del repository `RegistroServizi`. Quando il codice cambia, la pagina cambia nello stesso intervento.
+- **Nessun dettaglio interno:** il sito è pubblico, quindi niente indirizzi, credenziali, dati reali di persone o problemi di sicurezza aperti; solo segnaposto.
+
+## Documentazione di Personal DMS (`docs/personal-dms/`)
+
+- **Sorgente unica:** le pagine vivono qui (richiesta dell'utente del 2026-12-23: una wiki come le altre); i link hanno la forma `http://wiki.aepserver.it/personal-dms/<pagina>`. Le regole di lingua, percorsi, front matter, verifica, changelog e git delle sezioni precedenti valgono anche per questa wiki.
+- **Fonte di verità:** le pagine descrivono il comportamento del repository `personal.dsm`. Quando il codice cambia, la pagina cambia nello stesso intervento.
+- **Nessun dettaglio interno:** il repository è privato e il sito pubblico, quindi niente host, indirizzi, credenziali, nomi di realm o di client, deroghe di sicurezza o dettagli di infrastruttura; qui si riassume senza copiare.
+
+## Documentazione di EFCore Generic Repository (`docs/efcore-generic-repository/`)
+
+- **Sorgente unica:** le pagine vivono qui (richiesta dell'utente del 2026-12-23: una wiki come le altre); i link hanno la forma `http://wiki.aepserver.it/efcore-generic-repository/<pagina>`. Le regole di lingua, percorsi, front matter, verifica, changelog e git delle sezioni precedenti valgono anche per questa wiki.
+- **Fonte di verità:** le pagine descrivono il comportamento del repository `EFCore-GenericRepository`. Quando il codice cambia, la pagina cambia nello stesso intervento.
+- **Nessun dettaglio interno:** il sito è pubblico, quindi niente stringhe di connessione, host o credenziali; solo segnaposto.
+
 ## Eccezioni alle regole globali
 
 - **Integrazione GitHub approvata:** PR sì, push sì, tag no, rilasci no (2026-11-07)
