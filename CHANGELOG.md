@@ -2,6 +2,16 @@
 
 Registro delle modifiche alla wiki unificata (`docs/claude-config/`, `docs/sagreeventi/`, `docs/license-management/`, `docs/personal-idp/`, `docs/blazor-ui/`, `docs/angular-ui/`, `docs/appengine/`, `docs/registro-servizi/`, `docs/personal-dms/` e `docs/efcore-generic-repository/`). Giorni più recenti in alto; dentro lo stesso giorno, gli interventi più recenti in alto.
 
+## 2026-12-23 — Menu di navigazione raggruppato
+
+**Perché:** con dieci wiki le voci in fila nella barra in alto (in colonna nel menu ☰ sugli schermi stretti) erano troppe.
+
+**Cosa:** quattro menu a tendina: Applicazioni, Servizi, Librerie e Strumenti, con le wiki in ordine alfabetico. La homepage non cambia.
+
+**Dove:** `src/data/wikis.ts` (campo `category`, obbligatorio), `docusaurus.config.ts`, `README.md`.
+
+**Verifica:** `npm run typecheck`, `npm run build` e schermate del sito servito in locale.
+
 ## 2026-12-23 — Rilascio 0.10.0
 
 ### Rilascio 0.10.0
