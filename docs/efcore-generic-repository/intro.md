@@ -7,7 +7,7 @@ sidebar_position: 1
 
 Libreria .NET 10 con un repository generico e una unit of work per Entity Framework Core: evita di riscrivere in ogni progetto lo stesso codice di CRUD, interrogazione e paginazione. Il codice è nel repository [EFCore-GenericRepository](https://github.com/AngeloDotNet/EFCore-GenericRepository), il pacchetto su NuGet è [NET10Library.EFCore](https://www.nuget.org/packages/NET10Library.EFCore), con licenza MIT.
 
-:::info Versione
+:::info[Versione]
 Queste pagine descrivono la versione **1.1**, non ancora pubblicata su NuGet: il pacchetto disponibile oggi è della serie 1.0 e non contiene tutte le funzioni descritte qui.
 :::
 
