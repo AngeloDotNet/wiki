@@ -2,6 +2,56 @@
 
 Registro delle modifiche alla wiki unificata (`docs/claude-config/`, `docs/sagreeventi/`, `docs/license-management/`, `docs/personal-idp/`, `docs/blazor-ui/`, `docs/angular-ui/`, `docs/appengine/`, `docs/registro-servizi/`, `docs/personal-dms/` e `docs/efcore-generic-repository/`). Giorni più recenti in alto; dentro lo stesso giorno, gli interventi più recenti in alto.
 
+## 2026-12-27 — AppEngine: una pagina per pacchetto e Novità
+
+**Perché:** la sezione era ferma alla versione 2 non pubblicata (issue #156 del repository `appengine`).
+
+**Cosa:** una pagina per ogni pacchetto, ricavata dai README; introduzione, installazione e sviluppo aggiornate; nuova pagina «Novità». Il codice non ancora rilasciato è segnalato nelle pagine.
+
+**Dove:** `docs/appengine/`.
+
+**Verifica:** `npm run typecheck` e `npm run build`.
+
+## 2026-12-26 — AppEngine: pacchetti Auth e OpenApi
+
+**Perché:** nel repository `AppEngine` (piano #101) l’autenticazione JWT e la documentazione OpenAPI sono passate da `Tools` a due pacchetti propri.
+
+**Cosa:** pacchetti `Auth` e `OpenApi`, limiti e validazione all’avvio delle impostazioni JWT, algoritmo accettato, nuovo namespace, `UserId` e `IsAuthenticated` dell’utente corrente.
+
+**Dove:** `docs/appengine/`.
+
+**Verifica:** `npm run typecheck` e `npm run build`.
+
+## 2026-12-24 — AppEngine: nuovi pacchetti della versione 2
+
+**Perché:** nel repository `AppEngine` (piano #101) le funzioni di `Tools` sono state divise in pacchetti separati. La versione 2 non è ancora pubblicata, e le pagine lo dicono.
+
+**Cosa:** quattro nuovi pacchetti (`Serialization`, `Localization`, `Errors`, `Results`), registrazioni per pacchetto, risposta `422` per la validazione, paginazione con `PaginatedList<T>`.
+
+**Dove:** `docs/appengine/`.
+
+**Verifica:** `npm run typecheck` e `npm run build`.
+
+## 2026-12-24 — claude-config: conferma unica, merge di sincronizzazione e revisione fullstack
+
+**Perché:** nel repository `claude-config` (piano #349) sono cambiati il rilascio, la consegna e i temi di `/kit:revisione`.
+
+**Cosa:** una sola conferma per tag, release e pulizia; merge della sola PR di sincronizzazione da parte di Claude; controlli aggiunti in `/kit:consegna` ed elenco dei modelli a fine consegna; tema `fullstack` e checklist di accessibilità per componente.
+
+**Dove:** `docs/claude-config/plugin.md`.
+
+**Verifica:** `npm run typecheck` e `npm run build`.
+
+## 2026-12-23 — claude-config: code review nella consegna, tre nuovi temi e controlli Blazor
+
+**Perché:** nel repository `claude-config` (piano #349) sono cambiati il flusso di consegna, i temi di `/kit:revisione` e gli hook sui file Blazor. Le modifiche non hanno ancora un numero di versione: la wiki descrive il comportamento attuale del repository.
+
+**Cosa:** `/code-review` prima della PR in `/kit:consegna` e `/kit:pr develop` (`senza-review` la salta); i temi `performance-backend`, `contratto` e `audit-blazor`; `async void` e i divieti del C# bloccati anche nei `.razor`.
+
+**Dove:** `docs/claude-config/plugin.md`.
+
+**Verifica:** `npm run typecheck` e `npm run build`.
+
 ## 2026-12-23 — Rilascio 0.11.1
 
 ### Rilascio 0.11.1
