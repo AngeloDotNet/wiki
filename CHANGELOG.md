@@ -2,6 +2,18 @@
 
 Registro delle modifiche alla wiki unificata (`docs/claude-config/`, `docs/sagreeventi/`, `docs/license-management/`, `docs/personal-idp/`, `docs/blazor-ui/`, `docs/angular-ui/`, `docs/appengine/`, `docs/registro-servizi/`, `docs/personal-dms/` e `docs/efcore-generic-repository/`). Giorni più recenti in alto; dentro lo stesso giorno, gli interventi più recenti in alto.
 
+## 2026-12-29 — Versione 0.15.0
+
+**Perché:** le pagine pubblicate con #147 e #151 non avevano fatto salire la versione.
+
+**Cosa:** versione portata a 0.14.0; con il merge su `main` di oggetto `feat(docs): release 0.15.0` la CI passa a 0.15.0.
+
+**Dove:** `VERSION`, `package.json`, `package-lock.json`.
+
+**Verifica:** `node scripts/bump-version.mjs --dry-run`, `npm run typecheck` e `npm run build`.
+
+---
+
 ## 2026-12-29 — Wiki allineate ai repository e README più breve
 
 **Perché:** EFCore Generic Repository è passato al feed privato con nuovo comportamento, `claude-config` ha una guida nuova, e il `README.md` era troppo lungo.
