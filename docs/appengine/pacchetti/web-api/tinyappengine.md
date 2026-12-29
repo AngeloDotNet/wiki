@@ -1,17 +1,12 @@
 ---
 title: TinyAppEngine
-sidebar_position: 0
+sidebar_position: 1
+slug: /pacchetti/tinyappengine
 ---
 
 # TinyAppEngine
 
-:::warning[Non ancora rilasciato]
-
-Questa pagina descrive la versione 3.0, **non ancora pubblicata** sul feed. Rispetto alla 2.0 pubblicata: porta le nuove versioni maggiori dei pacchetti che include e `IEndpointRouteHandlerBuilder` passa dal namespace `AppEngine.Routing` ad `AppEngine.Interfaces`.
-
-:::
-
-`TinyAppEngine` è il metapacchetto: oltre alle proprie estensioni porta con sé [`Auth`](auth.md), [`EFCore`](efcore.md), [`Errors`](errors.md), [`Localization`](localization.md), [`OpenApi`](openapi.md), [`Results`](results.md), [`Serialization`](serialization.md), [`Tools`](tools.md) e [`Validations`](validations.md). Restano fuori, da aggiungere quando servono, `EFCore.Repositories`, `EFCore.UnitOfWork`, `Logging.Serilog`, `Caching` e `Caching.Redis`.
+`TinyAppEngine` è il metapacchetto: oltre alle proprie estensioni porta con sé [`Auth`](../sicurezza/auth.md), [`EFCore`](../dati/efcore.md), [`Errors`](errors.md), [`Localization`](localization.md), [`OpenApi`](openapi.md), [`Results`](results.md), [`Security`](../sicurezza/security.md), [`Serialization`](serialization.md), [`Tools`](../sicurezza/tools.md) e [`Validations`](validations.md). Restano fuori, da aggiungere quando servono, `Auth.Identity`, `Auth.Keycloak`, `Permissions`, `EFCore.Repositories`, `EFCore.UnitOfWork`, `Logging.Serilog`, `Caching` e `Caching.Redis`.
 
 ```shell
 dotnet add package TinyAppEngine

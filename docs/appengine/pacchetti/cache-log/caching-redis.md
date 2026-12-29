@@ -1,17 +1,23 @@
 ---
 title: Caching.Redis
-sidebar_position: 14
+sidebar_position: 2
+slug: /pacchetti/caching-redis
 ---
 
 # TinyAppEngine.Caching.Redis
 
-:::warning[Non ancora rilasciato]
+Aggiunge Redis a [TinyAppEngine.Caching](../cache-log/caching.md): livello distribuito (L2), backplane tra le istanze e serializzazione con `System.Text.Json`.
 
-Pacchetto **non ancora pubblicato** sul feed: la pagina descrive il codice in sviluppo.
+## Funzionalità
 
-:::
+- `WithEngineRedis`, per aggiungere Redis alla cache predefinita e a quelle con nome, da configurazione e da codice;
+- livello distribuito (L2) e backplane tra le istanze;
+- serializzazione con `System.Text.Json`;
+- validazione delle opzioni di connessione all'avvio.
 
-Aggiunge Redis a [TinyAppEngine.Caching](caching.md): livello distribuito (L2), backplane tra le istanze e serializzazione con `System.Text.Json`.
+## Installazione
+
+Serve il **.NET 10 SDK**. Il feed è descritto in [Installazione](../../installazione.md).
 
 ```bash
 dotnet add package TinyAppEngine.Caching.Redis
@@ -19,7 +25,7 @@ dotnet add package TinyAppEngine.Caching.Redis
 
 Serve quando più istanze o container devono condividere la cache. Con una sola istanza basta `TinyAppEngine.Caching`.
 
-## Utilizzo
+## Uso
 
 ```csharp
 using AppEngine.Caching;
@@ -60,15 +66,21 @@ La connessione si può impostare o completare da codice con `WithEngineRedis(bui
 
 Con il pacchetto, la cache accetta nella sezione `Caching` (o `Caching:<nome>`) le opzioni del livello distribuito, del backplane e dell'auto-recovery, per esempio `DefaultEntryOptions:DistributedCacheDuration`. `EnableAutoClone` funziona, perché il serializzatore è registrato.
 
-## Più applicazioni sullo stesso Redis
+### Più applicazioni sullo stesso Redis
 
 `CacheKeyPrefix` separa sia le chiavi sia le notifiche: ogni applicazione deve avere il suo. Il canale del backplane è il prefisso, salvo che si imposti `BackplaneChannelPrefix`. Le istanze di una stessa applicazione devono avere lo stesso prefisso.
 
 Il prefisso separa i dati, non li protegge: chi ha la password di Redis legge le voci di tutte le applicazioni.
 
-## Limiti
+## Note e limiti
 
 - L'invalidazione tra istanze non è immediata: la notifica arriva poco dopo la scrittura.
 - I valori devono essere serializzabili con `System.Text.Json`.
 - Redis va usato solo come cache: ciò che contiene deve essere ricostruibile dalla fonte dei dati.
 - Le voci in Redis non sono cifrate: metti dati sensibili solo se necessario, e tieni il server sulla rete interna.
+
+## Compatibilità
+
+- **Framework:** .NET 10 (`net10.0`), ASP.NET Core 10.
+- **Dipendenze:** `Microsoft.Extensions.Caching.StackExchangeRedis` 10.0.16; `ZiggyCreatures.FusionCache.Backplane.StackExchangeRedis` e `ZiggyCreatures.FusionCache.Serialization.SystemTextJson` 2.10.0, fissate in `Directory.Packages.props`.
+- **Pacchetti AppEngine:** `TinyAppEngine.Caching`.

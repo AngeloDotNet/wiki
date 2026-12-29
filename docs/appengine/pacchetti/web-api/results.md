@@ -1,6 +1,7 @@
 ---
 title: Results
-sidebar_position: 10
+sidebar_position: 5
+slug: /pacchetti/results
 ---
 
 # TinyAppEngine.Results
@@ -26,7 +27,7 @@ Integrazione di [OperationResults](https://github.com/marcominerva/OperationResu
 
 ## Installazione
 
-Serve il **.NET 10 SDK**. Il feed è descritto in [Installazione](../installazione.md).
+Serve il **.NET 10 SDK**. Il feed è descritto in [Installazione](../../installazione.md).
 
 ```shell
 dotnet add package TinyAppEngine.Results
@@ -59,13 +60,13 @@ Usare `ToApiResponse`, non `ToResponse` o `CreateResponse` del pacchetto di base
 
 :::
 
+## Sicurezza
+
+- Il messaggio passato a `Fail` esce nella risposta così com'è: passare sempre una chiave di traduzione, mai `exception.Message` né dati inseriti dall'utente.
+- Le eccezioni non escono mai nella risposta: vengono registrate nei log.
+
 ## Compatibilità
 
 - **Framework:** .NET 10 (`net10.0`), ASP.NET Core 10.
 - **Dipendenze:** `OperationResultTools` e `OperationResultTools.AspNetCore.Http` 1.0.39, fissate a `[1.0.39]` in `Directory.Packages.props`. La 2.x è solo per `net11.0`.
 - **Pacchetti AppEngine:** nessuno.
-
-## Sicurezza
-
-- Il messaggio passato a `Fail` esce nella risposta così com'è: passare sempre una chiave di traduzione, mai `exception.Message` né dati inseriti dall'utente.
-- Le eccezioni non escono mai nella risposta: vengono registrate nei log.

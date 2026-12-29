@@ -2,6 +2,16 @@
 
 Registro delle modifiche alla wiki unificata (`docs/claude-config/`, `docs/sagreeventi/`, `docs/license-management/`, `docs/personal-idp/`, `docs/blazor-ui/`, `docs/angular-ui/`, `docs/appengine/`, `docs/registro-servizi/`, `docs/personal-dms/` e `docs/efcore-generic-repository/`). Giorni più recenti in alto; dentro lo stesso giorno, gli interventi più recenti in alto.
 
+## 2026-12-29 — AppEngine: pagine per area e pacchetti pubblicati
+
+**Perché:** i nuovi pacchetti di AppEngine sono sul feed, quattro non avevano una pagina e gli avvisi di codice non pubblicato erano superati.
+
+**Cosa:** pagine dei pacchetti rigenerate dai README e raccolte per area (indirizzi invariati); pagine nuove per `Permissions`, `Security`, `Auth.Keycloak` e `Auth.Identity`; introduzione, installazione, sviluppo e novità aggiornate.
+
+**Dove:** `docs/appengine/`.
+
+**Verifica:** `npm run typecheck` e `npm run build`.
+
 ## 2026-12-29 — claude-config: `/kit:pr` diventa `/kit:pull-request`
 
 **Perché:** nel repository `claude-config` (issue #376) la skill è stata rinominata, perché digitando `/pr` il menu proponeva `/privacy-settings`.

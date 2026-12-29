@@ -9,31 +9,48 @@ AppEngine è un insieme di librerie per costruire Web API con ASP.NET Core: este
 
 Il codice è su [GitHub](https://github.com/AngeloDotNet/AppEngine), con licenza MIT.
 
-:::warning[Parti non ancora rilasciate]
-
-Queste pagine descrivono anche codice **non ancora pubblicato** sul feed: la cache e le prossime versioni maggiori di diversi pacchetti. L'ultimo rilascio è la 3.0.0. Ogni pagina interessata lo dice in testa; il riepilogo è in [Novità](novita.md).
-
-:::
-
 ## Pacchetti
+
+`TinyAppEngine` è il metapacchetto: oltre alle proprie estensioni porta con sé i dieci pacchetti segnati «sì». Gli altri si aggiungono quando servono; ogni pacchetto si può installare anche da solo.
+
+### Web API
 
 | Pacchetto | Contenuto | Nel metapacchetto |
 |---|---|---|
-| [`TinyAppEngine`](pacchetti/tinyappengine.md) | Metapacchetto, estensioni e registrazione degli endpoint | è lui |
-| [`TinyAppEngine.Auth`](pacchetti/auth.md) | Autenticazione JWT Bearer | sì |
-| [`TinyAppEngine.EFCore`](pacchetti/efcore.md) | Entità base, auditing, soft delete, filtri, CRUD generico | sì |
-| [`TinyAppEngine.EFCore.Repositories`](pacchetti/efcore-repositories.md) | Repository che non salva mai, paginazione ordinata | no |
-| [`TinyAppEngine.EFCore.UnitOfWork`](pacchetti/efcore-unitofwork.md) | Unit of work con transazioni esplicite | no |
-| [`TinyAppEngine.OpenApi`](pacchetti/openapi.md) | Documento OpenAPI, Scalar, Swagger UI, versioning | sì |
-| [`TinyAppEngine.Tools`](pacchetti/tools.md) | Schemi di sicurezza OpenAPI | sì |
-| [`TinyAppEngine.Serialization`](pacchetti/serialization.md) | Convertitori JSON e opzioni HTTP | sì |
-| [`TinyAppEngine.Localization`](pacchetti/localization.md) | Localizzazione e fuso orario del client | sì |
-| [`TinyAppEngine.Errors`](pacchetti/errors.md) | Gestione delle eccezioni e `ProblemDetails` | sì |
-| [`TinyAppEngine.Results`](pacchetti/results.md) | Risultati delle operazioni come risposte HTTP | sì |
-| [`TinyAppEngine.Validations`](pacchetti/validations.md) | Validazione con FluentValidation | sì |
-| [`TinyAppEngine.Logging.Serilog`](pacchetti/logging-serilog.md) | Arricchimento dei log Serilog | no |
-| [`TinyAppEngine.Caching`](pacchetti/caching.md) | Cache in memoria con FusionCache (non pubblicato) | no |
-| [`TinyAppEngine.Caching.Redis`](pacchetti/caching-redis.md) | Livello distribuito e backplane Redis (non pubblicato) | no |
+| [`TinyAppEngine`](pacchetti/web-api/tinyappengine.md) | Metapacchetto, estensioni e registrazione degli endpoint | è lui |
+| [`TinyAppEngine.OpenApi`](pacchetti/web-api/openapi.md) | Documento OpenAPI per ogni versione, Scalar, Swagger UI, versioning | sì |
+| [`TinyAppEngine.Validations`](pacchetti/web-api/validations.md) | Validazione delle richieste con FluentValidation | sì |
+| [`TinyAppEngine.Errors`](pacchetti/web-api/errors.md) | Gestione delle eccezioni e ProblemDetails | sì |
+| [`TinyAppEngine.Results`](pacchetti/web-api/results.md) | Risultati delle operazioni e ProblemDetails con chiavi di traduzione | sì |
+| [`TinyAppEngine.Serialization`](pacchetti/web-api/serialization.md) | Convertitori JSON e opzioni HTTP | sì |
+| [`TinyAppEngine.Localization`](pacchetti/web-api/localization.md) | Localizzazione e fuso orario del client | sì |
+
+### Sicurezza e accesso
+
+| Pacchetto | Contenuto | Nel metapacchetto |
+|---|---|---|
+| [`TinyAppEngine.Auth`](pacchetti/sicurezza/auth.md) | Autenticazione JWT Bearer da configurazione | sì |
+| [`TinyAppEngine.Auth.Identity`](pacchetti/sicurezza/auth-identity.md) | Login con ASP.NET Core Identity e JWT | no |
+| [`TinyAppEngine.Auth.Keycloak`](pacchetti/sicurezza/auth-keycloak.md) | Access token di un realm Keycloak | no |
+| [`TinyAppEngine.Permissions`](pacchetti/sicurezza/permissions.md) | Permessi su database per ruoli e utenti | no |
+| [`TinyAppEngine.Security`](pacchetti/sicurezza/security.md) | Header di sicurezza e rate limiting | sì |
+| [`TinyAppEngine.Tools`](pacchetti/sicurezza/tools.md) | Schemi di sicurezza OpenAPI: autenticazione semplice e Keycloak | sì |
+
+### Accesso ai dati
+
+| Pacchetto | Contenuto | Nel metapacchetto |
+|---|---|---|
+| [`TinyAppEngine.EFCore`](pacchetti/dati/efcore.md) | Entità base, auditing, soft delete, filtri, multi-tenancy, CRUD generico | sì |
+| [`TinyAppEngine.EFCore.Repositories`](pacchetti/dati/efcore-repositories.md) | Repository che non salva mai, paginazione ordinata con allow-list | no |
+| [`TinyAppEngine.EFCore.UnitOfWork`](pacchetti/dati/efcore-unitofwork.md) | Unit of work con transazioni esplicite | no |
+
+### Cache e log
+
+| Pacchetto | Contenuto | Nel metapacchetto |
+|---|---|---|
+| [`TinyAppEngine.Caching`](pacchetti/cache-log/caching.md) | Cache in memoria con FusionCache | no |
+| [`TinyAppEngine.Caching.Redis`](pacchetti/cache-log/caching-redis.md) | Redis come livello distribuito e backplane della cache | no |
+| [`TinyAppEngine.Logging.Serilog`](pacchetti/cache-log/logging-serilog.md) | Arricchimento dei log Serilog con i dati HTTP | no |
 
 ## Pagine
 
