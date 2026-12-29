@@ -1,15 +1,10 @@
 ---
 title: Serialization
-sidebar_position: 7
+sidebar_position: 6
+slug: /pacchetti/serialization
 ---
 
 # TinyAppEngine.Serialization
-
-:::warning[Non ancora rilasciato]
-
-Questa pagina descrive la versione 2.0, **non ancora pubblicata** sul feed. Rispetto alla 1.0 pubblicata: le classi non pensate per essere estese sono `sealed`.
-
-:::
 
 Convertitori `System.Text.Json` e opzioni JSON per ASP.NET Core. Fa parte di [AppEngine](https://github.com/AngeloDotNet/appengine).
 
@@ -20,9 +15,18 @@ Convertitori `System.Text.Json` e opzioni JSON per ASP.NET Core. Fa parte di [Ap
 - Le date si scrivono sempre nel calendario gregoriano, indipendentemente dalla cultura della richiesta.
 - Un valore non valido produce `JsonException`, quindi le minimal API rispondono `400`.
 
+| Convertitore | Lettura | Scrittura |
+|---|---|---|
+| `UtcDateTimeConverter` | data ISO 8601, convertita in UTC | UTC con suffisso `Z` |
+| `ShortDateConverter` | stringa con una data, l'orario si scarta | `yyyy-MM-dd` |
+| `TimeSpanTicksConverter` | numero di tick | numero di tick |
+| `StringTrimmingConverter` | stringa senza spazi iniziali e finali | stringa senza spazi iniziali e finali |
+
+`UtcDateTimeConverter` e `ShortDateConverter` accettano nel costruttore un formato diverso per la scrittura. `AddHttpJsonOptions()` registra solo `UtcDateTimeConverter`: gli altri si aggiungono alle proprie `JsonSerializerOptions`.
+
 ## Installazione
 
-Serve il **.NET 10 SDK**. Il feed è descritto in [Installazione](../installazione.md).
+Serve il **.NET 10 SDK**. Il feed è descritto in [Installazione](../../installazione.md).
 
 ```shell
 dotnet add package TinyAppEngine.Serialization
@@ -52,13 +56,13 @@ app.Run();
 
 :::
 
+## Sicurezza
+
+- `AddHttpJsonOptions()` imposta `UnsafeRelaxedJsonEscaping`: il JSON non va inserito in una pagina HTML senza codifica (vedi la nota sopra).
+- I convertitori non sostituiscono la validazione: un valore ben formato va comunque validato, per esempio con `TinyAppEngine.Validations`.
+
 ## Compatibilità
 
 - **Framework:** .NET 10 (`net10.0`), ASP.NET Core 10; usa `System.Text.Json` del framework.
 - **Dipendenze:** nessuna oltre al framework.
 - **Pacchetti AppEngine:** nessuno.
-
-## Sicurezza
-
-- `AddHttpJsonOptions()` imposta `UnsafeRelaxedJsonEscaping`: il JSON non va inserito in una pagina HTML senza codifica (vedi la nota sopra).
-- I convertitori non sostituiscono la validazione: un valore ben formato va comunque validato, per esempio con `TinyAppEngine.Validations`.

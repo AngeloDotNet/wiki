@@ -9,23 +9,34 @@ sidebar_position: 5
 
 ```text
 src/
-  AppEngine/              pacchetto TinyAppEngine
-  AppEngine.EFCore/       pacchetto TinyAppEngine.EFCore
-  AppEngine.Auth/         pacchetto TinyAppEngine.Auth
-  AppEngine.OpenApi/      pacchetto TinyAppEngine.OpenApi
-  AppEngine.Tools/        pacchetto TinyAppEngine.Tools
-  AppEngine.Serialization/ pacchetto TinyAppEngine.Serialization
-  AppEngine.Localization/ pacchetto TinyAppEngine.Localization
-  AppEngine.Errors/       pacchetto TinyAppEngine.Errors
-  AppEngine.Results/      pacchetto TinyAppEngine.Results
-  AppEngine.EFCore.Repositories/  pacchetto TinyAppEngine.EFCore.Repositories
-  AppEngine.EFCore.UnitOfWork/    pacchetto TinyAppEngine.EFCore.UnitOfWork
-  AppEngine.Logging.Serilog/      pacchetto TinyAppEngine.Logging.Serilog
-  AppEngine.Caching/              pacchetto TinyAppEngine.Caching
-  AppEngine.Caching.Redis/        pacchetto TinyAppEngine.Caching.Redis
-  AppEngine.Validations/  pacchetto TinyAppEngine.Validations
-tests/                    progetti di test
+├── AppEngine/                 # TinyAppEngine
+├── AppEngine.Auth/            # TinyAppEngine.Auth
+├── AppEngine.Auth.Identity/   # TinyAppEngine.Auth.Identity
+├── AppEngine.Auth.Keycloak/   # TinyAppEngine.Auth.Keycloak
+├── AppEngine.Permissions/     # TinyAppEngine.Permissions
+├── AppEngine.Caching/         # TinyAppEngine.Caching (opzionale)
+├── AppEngine.Caching.Redis/   # TinyAppEngine.Caching.Redis (opzionale)
+├── AppEngine.EFCore/          # TinyAppEngine.EFCore
+├── AppEngine.EFCore.Repositories/  # TinyAppEngine.EFCore.Repositories (opzionale)
+├── AppEngine.EFCore.UnitOfWork/    # TinyAppEngine.EFCore.UnitOfWork (opzionale)
+├── AppEngine.Errors/          # TinyAppEngine.Errors
+├── AppEngine.Security/        # TinyAppEngine.Security
+├── AppEngine.Localization/    # TinyAppEngine.Localization
+├── AppEngine.Logging.Serilog/ # TinyAppEngine.Logging.Serilog (opzionale)
+├── AppEngine.OpenApi/         # TinyAppEngine.OpenApi
+├── AppEngine.Results/         # TinyAppEngine.Results
+├── AppEngine.Serialization/   # TinyAppEngine.Serialization
+├── AppEngine.Tools/           # TinyAppEngine.Tools
+└── AppEngine.Validations/     # TinyAppEngine.Validations
+tests/                      # un progetto di test per ogni libreria, più test di integrazione e di architettura
+AppEngine.slnx
+Directory.Packages.props    # versioni dei pacchetti NuGet
+global.json                 # versione dell'SDK
 ```
+
+## Dipendenze
+
+I pacchetti NuGet usati, con autore e licenza, sono elencati nel [documento Dipendenze su GitHub](https://github.com/AngeloDotNet/appengine/blob/main/docs/dipendenze.md).
 
 ## Build e test
 

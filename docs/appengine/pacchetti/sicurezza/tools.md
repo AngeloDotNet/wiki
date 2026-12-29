@@ -1,15 +1,10 @@
 ---
 title: Tools
 sidebar_position: 6
+slug: /pacchetti/tools
 ---
 
 # TinyAppEngine.Tools
-
-:::warning[Non ancora rilasciato]
-
-Questa pagina descrive la versione 4.0, **non ancora pubblicata** sul feed. Rispetto alla 3.0 pubblicata: il namespace `AppEngine.Tools.Settings` diventa `AppEngine.Tools.Options`; le classi non pensate per essere estese sono `sealed`.
-
-:::
 
 Schemi di sicurezza per il documento OpenAPI di Web API ASP.NET Core: autenticazione semplice e Keycloak. Fa parte di [AppEngine](https://github.com/AngeloDotNet/appengine).
 
@@ -20,13 +15,13 @@ Schemi di sicurezza per il documento OpenAPI di Web API ASP.NET Core: autenticaz
 
 I pacchetti correlati:
 
-- Il JWT Bearer (configurazione, validazione e token) sta in [TinyAppEngine.Auth](auth.md).
-- Documento OpenAPI, Scalar, Swagger UI e versionamento stanno in [TinyAppEngine.OpenApi](openapi.md).
-- Risultati, convertitori JSON, localizzazione ed eccezioni stanno nei pacchetti [Results](results.md), [Serialization](serialization.md), [Localization](localization.md) ed [Errors](errors.md).
+- Il JWT Bearer (configurazione, validazione e token) sta in [TinyAppEngine.Auth](../sicurezza/auth.md).
+- Documento OpenAPI, Scalar, Swagger UI e versionamento stanno in [TinyAppEngine.OpenApi](../web-api/openapi.md).
+- Risultati, convertitori JSON, localizzazione ed eccezioni stanno nei pacchetti [Results](../web-api/results.md), [Serialization](../web-api/serialization.md), [Localization](../web-api/localization.md) ed [Errors](../web-api/errors.md).
 
 ## Installazione
 
-Serve il **.NET 10 SDK**. Il feed è descritto in [Installazione](../installazione.md).
+Serve il **.NET 10 SDK**. Il feed è descritto in [Installazione](../../installazione.md).
 
 ```shell
 dotnet add package TinyAppEngine.Tools
@@ -63,9 +58,9 @@ app.MapGet("/status", () => TypedResults.NoContent());
 app.Run();
 ```
 
-In questo esempio `/status` risponde `204`. `AddVersioningApi` con `OpenApiOptionSettings` e `KeyCloakSettings` aggiunge al documento OpenAPI gli schemi di autenticazione scelti: il resto della configurazione OpenAPI è descritto nel [README di OpenApi](openapi.md).
+In questo esempio `/status` risponde `204`. `AddVersioningApi` con `OpenApiOptionSettings` e `KeyCloakSettings` aggiunge al documento OpenAPI gli schemi di autenticazione scelti: il resto della configurazione OpenAPI è descritto nel [README di OpenApi](../web-api/openapi.md).
 
-## Schemi di autenticazione
+### Schemi di autenticazione
 
 Lo schema si attiva da `OpenApiOptionSettings`:
 
@@ -76,7 +71,29 @@ Lo schema si attiva da `OpenApiOptionSettings`:
 
 `KeyCloakSettings.AddOpenApiKeyCloakSettings` legge la sezione `Keycloak`: per una chiave mancante resta il valore predefinito (`Name` = `OAuth2`, indirizzo e realm vuoti, nessuno scope).
 
-Lo schema descrive il documento: non valida i token. La validazione è in [TinyAppEngine.Auth](auth.md).
+```json
+{
+  "Keycloak": {
+    "Name": "OAuth2",
+    "BaseUrl": "https://sso.example.com",
+    "Realm": "orders",
+    "Scopes": { "openid": "Identità" }
+  }
+}
+```
+
+```csharp
+var keycloak = KeyCloakSettings.AddOpenApiKeyCloakSettings(builder.Configuration);
+var openApi = new OpenApiOptionSettings { AddKeyCloakAuthentication = true };
+
+builder.Services.AddVersioningApi(["v1"], builder.Configuration, openApi, [], keycloak);
+```
+
+Con Keycloak attivo `BaseUrl` e `Realm` sono necessari. La stessa sezione può contenere anche le chiavi di [TinyAppEngine.Auth.Keycloak](../sicurezza/auth-keycloak.md), il pacchetto che valida i token.
+
+Il pacchetto espone anche `ConfigureAndGet<T>(configuration, sectionName)`, che associa una sezione alle opzioni e restituisce subito i valori. Le opzioni si validano all'avvio: un `IValidateOptions<T>` registrato blocca l'applicazione con un valore non valido.
+
+Lo schema descrive il documento: non valida i token. La validazione è in [TinyAppEngine.Auth](../sicurezza/auth.md).
 
 :::info
 
@@ -84,13 +101,13 @@ Esporre OpenAPI, Scalar e Swagger UI solo in Development, come nell'esempio.
 
 :::
 
+## Sicurezza
+
+- Gli schemi descrivono l'autenticazione nel documento OpenAPI: non proteggono gli endpoint e non validano i token. La protezione è `RequireAuthorization()` con la validazione JWT del pacchetto Auth.
+- Il documento descrive tutta l'API: va esposto solo in Development, come negli esempi.
+
 ## Compatibilità
 
 - **Framework:** .NET 10 (`net10.0`), ASP.NET Core 10.
 - **Pacchetti AppEngine:** `TinyAppEngine.Auth` e `TinyAppEngine.OpenApi`, installati insieme a questo pacchetto.
 - **Dipendenze:** quelle dei due pacchetti sopra, nelle versioni fissate in `Directory.Packages.props`.
-
-## Sicurezza
-
-- Gli schemi descrivono l'autenticazione nel documento OpenAPI: non proteggono gli endpoint e non validano i token. La protezione è `RequireAuthorization()` con la validazione JWT del pacchetto Auth.
-- Il documento descrive tutta l'API: va esposto solo in Development, come negli esempi.

@@ -1,15 +1,10 @@
 ---
 title: Validations
-sidebar_position: 11
+sidebar_position: 3
+slug: /pacchetti/validations
 ---
 
 # TinyAppEngine.Validations
-
-:::warning[Non ancora rilasciato]
-
-Questa pagina descrive la versione 2.0, **non ancora pubblicata** sul feed. Rispetto alla 1.0 pubblicata: `ValidationOptions` passa in `AppEngine.Validations.Options`; le classi non pensate per essere estese sono `sealed`.
-
-:::
 
 Validazione delle richieste delle minimal API con [FluentValidation](https://docs.fluentvalidation.net). Fa parte di [AppEngine](https://github.com/AngeloDotNet/appengine).
 
@@ -21,7 +16,7 @@ Validazione delle richieste delle minimal API con [FluentValidation](https://doc
 
 ## Installazione
 
-Serve il **.NET 10 SDK**. Il feed è descritto in [Installazione](../installazione.md).
+Serve il **.NET 10 SDK**. Il feed è descritto in [Installazione](../../installazione.md).
 
 ```shell
 dotnet add package TinyAppEngine.Validations
@@ -58,7 +53,7 @@ public sealed class CreateUserValidator : AbstractValidator<CreateUserRequest>
 }
 ```
 
-## Risposta in caso di errore
+### Risposta in caso di errore
 
 Stato `422` in formato ProblemDetails, con `traceId` ed `errors`. Il titolo predefinito è la chiave di traduzione `ERROR_VALIDATION`; i messaggi per campo sono quelli dei validatori, quindi per usare chiavi proprie si imposta `WithMessage`. Il formato di `errors` si sceglie con `ErrorResponseFormat`:
 
@@ -78,13 +73,13 @@ var app = builder.Build();
 app.UseStatusCodePages();
 ```
 
+## Sicurezza
+
+- `WithValidation<TModel>()` valida solo il corpo della richiesta: parametri di query, di route e intestazioni vanno validati a parte.
+- La validazione non sostituisce l'autorizzazione né i controlli di proprietà dei dati: vanno aggiunti sull'endpoint.
+
 ## Compatibilità
 
 - **Framework:** .NET 10 (`net10.0`), ASP.NET Core 10.
 - **Dipendenze:** `FluentValidation` e `FluentValidation.DependencyInjectionExtensions` 12.2.0, fissate in `Directory.Packages.props`.
 - **Pacchetti AppEngine:** nessuno.
-
-## Sicurezza
-
-- `WithValidation<TModel>()` valida solo il corpo della richiesta: parametri di query, di route e intestazioni vanno validati a parte.
-- La validazione non sostituisce l'autorizzazione né i controlli di proprietà dei dati: vanno aggiunti sull'endpoint.
