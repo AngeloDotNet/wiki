@@ -21,6 +21,8 @@ public class TransferService(IRepository<Account, int> accounts, IUnitOfWork uni
 
 `ExecuteInTransactionAsync` rispetta la strategia di esecuzione del provider, conferma se l'azione termina e annulla se solleva un'eccezione. Sono disponibili anche `BeginTransactionAsync` e `SaveChangesAsync`.
 
+Se il provider ritenta sugli errori transitori (`EnableRetryOnFailure`), l'intera azione viene rieseguita con il change tracker vuoto. Le entità vanno quindi lette **dentro** l'azione, e le modifiche in sospeso vanno salvate o scartate prima della chiamata, altrimenti viene sollevata `InvalidOperationException`.
+
 ## Concorrenza ottimistica
 
 Le entità `IConcurrencyAware` hanno un `byte[] RowVersion`; in `OnModelCreating` si chiama `ApplyConcurrencyTokens()`. Una modifica su dati superati solleva `DbUpdateConcurrencyException`, che il repository non avvolge.
@@ -48,3 +50,5 @@ await unitOfWork.ExecuteInTransactionAsync(async ct =>
 | Chiave su più colonne | non supportata |
 
 SQL Server usa `UPDLOCK, ROWLOCK`; PostgreSQL e MySQL usano `FOR UPDATE`. I test di integrazione coprono solo SQL Server. Le transazioni con blocco vanno tenute brevi, per limitare attese e deadlock.
+
+Un'entità già tracciata dal contesto viene riletta con i valori bloccati, salvo che abbia modifiche in sospeso, che vengono conservate.

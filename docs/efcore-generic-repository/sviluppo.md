@@ -36,4 +36,4 @@ Senza stringa di connessione i test di integrazione vengono saltati.
 ## CI e pubblicazione
 
 - `ci.yml`: build e test sulle pull request e sui push ai branch diversi da `main`.
-- `dotnet.yml`: a ogni push su `main` che tocca la libreria esegue i test, pubblica il pacchetto su NuGet e GitHub Packages e crea il rilascio.
+- `dotnet.yml`: a ogni push su `main` che tocca la libreria esegue i test, pubblica il pacchetto sul feed NuGet privato e crea il rilascio su GitHub. La versione è calcolata da Nerdbank.GitVersioning.

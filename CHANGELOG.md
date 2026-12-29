@@ -2,6 +2,44 @@
 
 Registro delle modifiche alla wiki unificata (`docs/claude-config/`, `docs/sagreeventi/`, `docs/license-management/`, `docs/personal-idp/`, `docs/blazor-ui/`, `docs/angular-ui/`, `docs/appengine/`, `docs/registro-servizi/`, `docs/personal-dms/` e `docs/efcore-generic-repository/`). Giorni più recenti in alto; dentro lo stesso giorno, gli interventi più recenti in alto.
 
+## 2026-12-29 — Versione 0.15.0
+
+**Perché:** le pagine pubblicate con #147 e #151 non avevano fatto salire la versione.
+
+**Cosa:** versione portata a 0.14.0; con il merge su `main` di oggetto `feat(docs): release 0.15.0` la CI passa a 0.15.0.
+
+**Dove:** `VERSION`, `package.json`, `package-lock.json`.
+
+**Verifica:** `node scripts/bump-version.mjs --dry-run`, `npm run typecheck` e `npm run build`.
+
+---
+
+## 2026-12-29 — Wiki allineate ai repository e README più breve
+
+**Perché:** EFCore Generic Repository è passato al feed privato con nuovo comportamento, `claude-config` ha una guida nuova, e il `README.md` era troppo lungo.
+
+**Cosa:**
+
+- EFCore: feed NuGet, filtri del soft delete, transazioni con nuovi tentativi, cancellazione per chiave;
+- claude-config: guida `appengine` (non ancora pubblicata) e versioni 3.13.0 e 3.14.0;
+- `README.md` ridotto, con il dettaglio in `guida/`.
+
+**Dove:** `docs/efcore-generic-repository/`, `docs/claude-config/plugin.md`, `README.md`, `guida/`.
+
+**Verifica:** `npm run typecheck` e `npm run build`.
+
+---
+
+## 2026-12-29 — AppEngine: licenze, database per tenant e blocco di riga
+
+**Perché:** il repository ha un pacchetto nuovo e due funzionalità non descritte.
+
+**Cosa:** pagina `Licensing`, sezione sul database per tenant in `Permissions`, blocco di una riga in `EFCore`, voce «Non ancora pubblicato» nelle novità.
+
+**Dove:** `docs/appengine/`.
+
+**Verifica:** `npm run typecheck` e `npm run build` senza errori.
+
 ## 2026-12-29 — AppEngine: pagine per area e pacchetti pubblicati
 
 **Perché:** i nuovi pacchetti di AppEngine sono sul feed, quattro non avevano una pagina e gli avvisi di codice non pubblicato erano superati.

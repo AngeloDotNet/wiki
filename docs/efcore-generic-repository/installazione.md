@@ -5,13 +5,16 @@ sidebar_position: 2
 
 # Installazione
 
-Serve il SDK di .NET 10.
+Serve l'SDK di .NET 10.
+
+## Feed NuGet
+
+Dalla versione 1.1 il pacchetto sta su un feed NuGet privato, da aggiungere una volta. L'indirizzo qui sotto è un segnaposto; quello da usare è nel [README del repository](https://github.com/AngeloDotNet/EFCore-GenericRepository#readme).
 
 ```shell
+dotnet nuget add source https://nuget.example.org/v3/index.json --name pacchetti
 dotnet add package NET10Library.EFCore
 ```
-
-La versione pubblicata su NuGet può essere precedente a quella descritta in queste pagine: vedi l'[introduzione](intro.md).
 
 ## Entità
 

@@ -89,6 +89,13 @@ Il plugin aggiunge sedici comandi, che si lanciano digitando `/kit:` seguito dal
 
 Dalla versione 3.13.0 il plugin contiene anche tre guide per i progetti Blazor, che non sono comandi da lanciare: Claude le legge quando il lavoro le richiede. Sono `blazor-wrapper-component` (componenti che avvolgono un controllo di terze parti), `blazor-bunit-test` (test unitari dei componenti) e `blazor-playwright-test` (test nel browser).
 
+Una quarta guida, `appengine`, non è ancora pubblicata. Claude la legge nei progetti .NET 10 con ASP.NET Core (backend, fullstack o progetto server di Blazor; non in Blazor WebAssembly) prima di scrivere codice di infrastruttura:
+
+- indica quale pacchetto [AppEngine](http://wiki.aepserver.it/appengine/intro) (`TinyAppEngine.*`) usare e fa leggere il README della versione installata;
+- aggiunge pacchetti e feed NuGet solo dopo il tuo sì, e limita il feed ai pacchetti `TinyAppEngine*`;
+- controlla se ci sono versioni nuove e propone l'aggiornamento, senza farlo da sola;
+- nelle soluzioni nuove propone i pacchetti utili ai requisiti.
+
 Il comando `/kit:revisione` sostituisce undici comandi della versione 1.x: `/kit:sicurezza`, `/kit:gdpr-dati`, `/kit:accessi-api`, `/kit:dati-efcore`, `/kit:accessibilita-ui`, `/kit:colori-tema`, `/kit:localizzazione`, `/kit:qualita-test` e `/kit:review-regole` diventano `/kit:revisione <tema>`; `/kit:verifica-frontend` è assorbito da `/kit:verifica`; `/kit:aggiorna-docs` è assorbito da `/kit:buonasera`.
 
 Tre note pratiche:
@@ -333,4 +340,6 @@ Con la versione 3.11.0 le skill `/kit:pr-develop` e `/kit:pr-main` diventano `/k
 
 Con la versione 3.12.0 `core.md` dichiara il [ciclo di lavoro](funzionamento.md) «ragiona, pianifica, esegui, controlla». Regole più severe senza interventi sui file: nel profilo `mini` il lavoro non piccolo richiede il piano (issue padre e sub-issue, o il file locale), il promemoria del piano esce in ogni profilo e con il «via libera per tutto il piano» i test rossi fermano al terzo tentativo.
 
-Dalla versione successiva alla 3.13.0, non ancora pubblicata, `/kit:pr` si chiama `/kit:pull-request`, con gli stessi argomenti: il vecchio nome non esiste più.
+Con la versione 3.13.0 arrivano le regole per Blazor (`blazor.md`) e le tre guide `blazor-*`.
+
+Con la versione 3.14.0 `/kit:pr` diventa `/kit:pull-request`, con gli stessi argomenti e senza alias: chi lo lanciava usa il nome nuovo. Si aggiungono la code review nella consegna e prima della PR verso `develop`, quattro temi di `/kit:revisione` (`performance-backend`, `contratto`, `audit-blazor`, `fullstack`), i controlli sui file `.razor` e il riepilogo dei modelli usati a fine consegna.

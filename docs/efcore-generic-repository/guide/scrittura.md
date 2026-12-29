@@ -18,7 +18,7 @@ Con `AutoSave` attivo (predefinito) ogni metodo salva subito.
 
 I metodi `Range` salvano una sola volta per tutto l'insieme.
 
-`DeleteByIdAsync` non carica la riga, salvo per le entità con token di concorrenza. Se la riga non esiste solleva `DbUpdateConcurrencyException`.
+`DeleteByIdAsync`, `HardDeleteByIdAsync` e `RestoreAsync` non caricano la riga, salvo quando `AutoSave` è disattivato, l'entità ha un token di concorrenza o filtri globali oltre al soft delete, oppure la chiave ha il valore predefinito. Se nessuna riga visibile ha quella chiave sollevano `DbUpdateConcurrencyException`.
 
 :::note[Entità tracciate]
 Le entità create restano tracciate: modificare nello stesso contesto un'altra istanza con la stessa chiave genera un errore. Si riusa l'istanza tracciata, o si svuota il change tracker.
