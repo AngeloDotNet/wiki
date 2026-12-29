@@ -1,15 +1,10 @@
 ---
 title: EFCore
-sidebar_position: 2
+sidebar_position: 1
+slug: /pacchetti/efcore
 ---
 
 # TinyAppEngine.EFCore
-
-:::warning[Non ancora rilasciato]
-
-Questa pagina descrive la versione 3.0, **non ancora pubblicata** sul feed. Rispetto alla 2.0 pubblicata: i namespace `AppEngine.EFCore.Entities.Interfaces` e `AppEngine.EFCore.Services.Interfaces` diventano `AppEngine.EFCore.Interfaces`; le classi non pensate per essere estese sono `sealed`.
-
-:::
 
 Componenti per l'accesso ai dati con Entity Framework Core nelle Web API ASP.NET Core. Fa parte di [AppEngine](https://github.com/AngeloDotNet/appengine).
 
@@ -18,14 +13,15 @@ Componenti per l'accesso ai dati con Entity Framework Core nelle Web API ASP.NET
 - Entità base: `BaseEntity<TKey>`, `BaseAuditable<TKey>`, `BaseSoftDelete<TKey>`.
 - Interceptor per l'auditing (chi e quando) e per la cancellazione logica, con `TimeProvider`.
 - `ApplySoftDeleteQueryFilter()` per nascondere i record cancellati in tutte le query (facoltativo).
-- Repository e unit of work sono in pacchetti facoltativi: [`TinyAppEngine.EFCore.Repositories`](efcore-repositories.md) e [`TinyAppEngine.EFCore.UnitOfWork`](efcore-unitofwork.md).
+- Repository e unit of work sono in pacchetti facoltativi: [`TinyAppEngine.EFCore.Repositories`](../dati/efcore-repositories.md) e [`TinyAppEngine.EFCore.UnitOfWork`](../dati/efcore-unitofwork.md).
 - Endpoint CRUD generici per minimal API, direttamente sul `DbContext`, con elenco paginato e validazione FluentValidation.
 - Filtri `IQueryable`: `WhereActive()` esclude i record cancellati logicamente, `ForTenant(tenantId)` tiene quelli di un tenant (`ITenantEntity<TTenantId>`).
+- Multi-tenancy facoltativa: filtro globale per tenant e tenant assegnato al salvataggio.
 - `ApplyMigrations<TDbContext>()` per applicare le migrazioni all'avvio.
 
 ## Installazione
 
-Serve il **.NET 10 SDK**. Il feed è descritto in [Installazione](../installazione.md).
+Serve il **.NET 10 SDK**. Il feed è descritto in [Installazione](../../installazione.md).
 
 ```shell
 dotnet add package TinyAppEngine.EFCore
@@ -46,7 +42,6 @@ using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddHttpContextAccessor();
 builder.Services.AddAuthentication().AddBearerToken(); // o il proprio schema
 builder.Services.AddAuthorization();
 
@@ -103,12 +98,73 @@ public sealed class UpdateProductValidator : AbstractValidator<UpdateProductDto>
 }
 ```
 
-## Da sapere
+### Multi-tenancy
+
+È facoltativa e isola i dati delle entità `ITenantEntity<TTenantId>`. `TTenantId` può essere `Guid`, `int`, `string` o un altro tipo `IParsable<T>`: uno solo per applicazione.
+
+```csharp
+builder.Services.AddMultiTenancy<Guid>(); // claim "tenant_id"; si cambia con options => options.ClaimType = "..."
+
+builder.Services.AddDbContext<AppDbContext>((provider, options) => options
+    .UseSqlServer(connectionString)
+    .AddInterceptors(provider.GetRequiredService<TenantSaveChangesInterceptor<Guid>>()));
+
+public sealed class Order : ITenantEntity<Guid>
+{
+    public int Id { get; set; }
+    public Guid TenantId { get; set; }
+}
+
+public sealed class AppDbContext(DbContextOptions<AppDbContext> options, ICurrentTenant<Guid> tenant)
+    : DbContext(options), ITenantContext<Guid>
+{
+    public ICurrentTenant<Guid> CurrentTenant => tenant;
+
+    public DbSet<Order> Orders => Set<Order>();
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+        => modelBuilder.ApplyTenantQueryFilter<Guid>(this); // dopo aver configurato le entità
+}
+```
+
+- **Lettura:** le query vedono solo il tenant corrente (filtro con nome `Tenant`).
+- **Scrittura:** le entità nuove ricevono il tenant corrente. Scrivere senza tenant o per un altro tenant genera `TenantViolationException`; gli endpoint CRUD rispondono `403`.
+- **Senza tenant si nega:** fuori da una richiesta, per un utente anonimo o con il claim mancante, ripetuto o non valido non si legge e non si scrive nulla. Per job e seeding registra una tua `ICurrentTenant<TTenantId>`.
+- **Chiavi altrui:** `TenantId` è un token di concorrenza, quindi aggiornare o cancellare un'entità agganciata con la chiave di un altro tenant non tocca la riga e genera `DbUpdateConcurrencyException`. Non entra nell'`ETag`. Vale anche per i dati *owned*.
+- **Identificativi di tipo stringa:** il filtro confronta nel database, con la sua collation. Se ignora le maiuscole (predefinito su SQL Server), `acme` e `ACME` leggono le stesse righe: la colonna `TenantId` deve avere una collation binaria.
+- **Da controllare nell'applicazione:** `IgnoreQueryFilters` (anche per leggere solo i record cancellati, va indicato il nome del filtro), SQL scritto a mano e tabelle senza `ITenantEntity` non sono isolati; `ExecuteUpdate` ed `ExecuteDelete` rispettano il filtro ma non passano dall'interceptor; `Find` restituisce un'entità già caricata nel contesto senza rifare la query. Il claim deve venire da un token verificato dal server.
+- **Contesto:** il tenant arriva dal costruttore, quindi `AddDbContextPool` non è adatto.
+
+### Migrazioni e utente corrente
+
+```csharp
+using AppEngine.EFCore.DependencyInjection;
+
+app.ApplyMigrations<AppDbContext>(); // applica le migrazioni in sospeso all'avvio
+```
+
+Con più istanze conviene applicare le migrazioni in un passo del rilascio, non all'avvio di ciascuna.
+
+Per l'auditing l'utente viene letto dalla richiesta HTTP (`CurrentUserService`); per job e altri contesti si registra una propria `ICurrentUserService`.
+
+## Sicurezza
+
+- Gli endpoint CRUD non impongono autorizzazione né controlli di proprietà. Senza di essi un utente può leggere o modificare le risorse di un altro (IDOR): vanno aggiunti per ogni risorsa.
+- Fuori dagli endpoint CRUD, la cancellazione logica nasconde i dati solo se il filtro è dichiarato nel `DbContext`.
+- I dati di auditing (chi ha modificato e quando) sono dati personali: vanno conservati e cancellati secondo le regole del progetto.
+- La stringa di connessione spesso contiene credenziali: va in User Secrets o in variabili d'ambiente, mai nel repository.
+
+## Note e limiti
 
 - **Autorizzazione:** gli endpoint CRUD non la impongono. Va aggiunta sul gruppo restituito (`RequireAuthorization()`), insieme ai controlli di proprietà sui dati.
 - **Cancellazione logica:** gli endpoint CRUD non restituiscono, modificano o cancellano mai un record già cancellato (`404`). Le altre query sono filtrate solo con `ApplySoftDeleteQueryFilter()` nel `DbContext` (filtro con nome `SoftDelete`, escludibile con `IgnoreQueryFilters`) o con `WhereActive()`. Un'entità con un filtro senza nome non può ricevere anche quello con nome: in quel caso si dichiarano entrambi con un nome.
-- **Tenant:** la libreria non determina il tenant corrente e gli endpoint CRUD non filtrano per tenant. `ForTenant` riceve un identificativo preso da una fonte fidata (per esempio un claim), mai da un valore scelto dal client.
+- **Tenant:** senza la [multi-tenancy](#multi-tenancy) la libreria non filtra per tenant; `ForTenant` riceve un identificativo preso da una fonte fidata (per esempio un claim), mai da un valore scelto dal client.
 - **Interceptor:** agiscono su `SaveChanges` e `SaveChangesAsync`, in qualsiasi ordine di registrazione. La cancellazione logica valorizza `Deleted*` e `Updated*` con lo stesso istante.
+- **Utente corrente:** `AddInterceptors` registra ciò che serve a leggere l’utente dalla richiesta HTTP; un `ICurrentUserService` già registrato dall’applicazione resta quello in uso.
+- **Risposta alla creazione:** `Location` segue il percorso della richiesta, quindi comprende `PathBase` e i gruppi di route che contengono il CRUD; la chiave è codificata.
+- **Chiave:** serve una chiave singola del tipo `TKey`; le chiavi composte non sono supportate. Altrimenti `MapCrudEndpoints` ferma l’avvio con un errore. Per questo controllo il `DbContext` viene risolto mentre si mappano le rotte, quindi deve potersi creare fuori da una richiesta HTTP.
+- **Concorrenza:** se il modello dichiara un token (`IsRowVersion()` o `IsConcurrencyToken()`), `GET /{id}`, `POST` e `PUT` restituiscono `ETag`. `PUT` e `DELETE` rispondono `412` se `If-Match` non corrisponde e `409` se il record cambia mentre viene salvato. Senza `If-Match` la versione letta dal client non viene controllata. Un token non generato dal database va cambiato dall’applicazione a ogni modifica, altrimenti `ETag` non cambia; senza token un `If-Match` diverso da `*` riceve `412`. Contano solo i token dichiarati sull’entità: quelli di tipi owned o complex non producono `ETag`.
+- **Conflitti fuori dal CRUD:** `AddConcurrencyExceptionHandler()` trasforma `DbUpdateConcurrencyException` in `409`. Va chiamato prima di registrare un gestore generico, come quello di `TinyAppEngine.Errors`, e serve `UseExceptionHandler()`.
 - **Dati collegati:** la cancellazione logica di un padre conserva i tipi owned, i figli delle relazioni obbligatorie (anche molti a molti) e le chiavi esterne di quelle opzionali; i figli `ISoftDelete` caricati nel `DbContext` sono cancellati logicamente, quelli non caricati restano invariati. Un figlio non `ISoftDelete` rimosso o scollegato nello stesso salvataggio del padre resta com'era: va salvato prima, con una chiamata a parte. `ExecuteUpdate` ed `ExecuteDelete` non passano dagli interceptor.
 - **Paginazione:** l'elenco CRUD è `GET /?pageNumber=1&pageSize=20`, ordinato per chiave, e risponde con `PaginatedList<T>`: `pageNumber` parte da 1, `pageIndex` nel risultato da 0. Il `pageSize` massimo è 100 (configurabile con `AddPaging`); valori fuori limite ricevono `400`.
 - **Errori di validazione:** gli endpoint CRUD validano con il filtro di `TinyAppEngine.Validations`: risposta `422` in formato ProblemDetails, titolo `ERROR_VALIDATION` ed `errors` raggruppati per campo. `ConfigureValidation` cambia formato e titolo.
@@ -119,10 +175,3 @@ public sealed class UpdateProductValidator : AbstractValidator<UpdateProductDto>
 - **Dipendenze:** `Microsoft.EntityFrameworkCore` e `Microsoft.EntityFrameworkCore.Relational` 10.0.16 (EF Core 10), `OperationResultTools` 1.0.39. `FluentValidation` 12.2.0 arriva da `TinyAppEngine.Validations`. Versioni fissate in `Directory.Packages.props`.
 - **Provider:** va scelto compatibile con EF Core 10.
 - **Pacchetti AppEngine:** `TinyAppEngine.Validations`.
-
-## Sicurezza
-
-- Gli endpoint CRUD non impongono autorizzazione né controlli di proprietà. Senza di essi un utente può leggere o modificare le risorse di un altro (IDOR): vanno aggiunti per ogni risorsa.
-- Fuori dagli endpoint CRUD, la cancellazione logica nasconde i dati solo se il filtro è dichiarato nel `DbContext`.
-- I dati di auditing (chi ha modificato e quando) sono dati personali: vanno conservati e cancellati secondo le regole del progetto.
-- La stringa di connessione spesso contiene credenziali: va in User Secrets o in variabili d'ambiente, mai nel repository.

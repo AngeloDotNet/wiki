@@ -1,15 +1,10 @@
 ---
 title: OpenApi
-sidebar_position: 5
+sidebar_position: 2
+slug: /pacchetti/openapi
 ---
 
 # TinyAppEngine.OpenApi
-
-:::warning[Non ancora rilasciato]
-
-Questa pagina descrive la versione 2.0, **non ancora pubblicata** sul feed. Rispetto alla 1.0 pubblicata: le classi di impostazioni passano in `AppEngine.OpenApi.Options`; le classi non pensate per essere estese sono `sealed`.
-
-:::
 
 Documentazione OpenAPI per Web API ASP.NET Core: un documento per ogni versione dell'API, interfaccia Scalar o Swagger UI, API versioning e personalizzazioni del documento. Fa parte di [AppEngine](https://github.com/AngeloDotNet/appengine).
 
@@ -21,11 +16,11 @@ Documentazione OpenAPI per Web API ASP.NET Core: un documento per ogni versione 
 - Titolo, versione e informazioni di contatto configurabili nella sezione `ApiDocs`.
 - Protezione con credenziali base per Swagger UI.
 
-Gli schemi di autenticazione (semplice e Keycloak) nel documento OpenAPI stanno nel pacchetto [Tools](tools.md). Il JWT Bearer sta nel pacchetto [Auth](auth.md).
+Gli schemi di autenticazione (semplice e Keycloak) nel documento OpenAPI stanno nel pacchetto [Tools](../sicurezza/tools.md). Il JWT Bearer sta nel pacchetto [Auth](../sicurezza/auth.md).
 
 ## Installazione
 
-Serve il **.NET 10 SDK**. Il feed è descritto in [Installazione](../installazione.md).
+Serve il **.NET 10 SDK**. Il feed è descritto in [Installazione](../../installazione.md).
 
 ```shell
 dotnet add package TinyAppEngine.OpenApi
@@ -82,7 +77,7 @@ if (app.Environment.IsDevelopment())
 app.Run();
 ```
 
-Con `RequireAuthentication` attivo, Swagger UI chiede utente e password (`UserName` e `Password`) e senza credenziali risponde `401`. Il middleware va registrato prima di `MapToolSwaggerUI`, come sopra.
+Con `RequireAuthentication` attivo (con `MapDocumentationTool` basta che lo sia nell’argomento o nelle opzioni registrate), Swagger UI chiede utente e password (`UserName` e `Password`) e senza credenziali risponde `401`. Se utente o password sono vuoti, l’applicazione non si avvia. Il middleware va registrato prima di `MapToolSwaggerUI`, come sopra. Con `MapDocumentationTool` il middleware è registrato dal metodo, che usa le credenziali ricevute o, se mancano, quelle di `Configure<SwaggerSettings>`.
 
 ## Configurazione
 
@@ -97,7 +92,68 @@ Il titolo e le informazioni del documento si leggono dalla sezione `ApiDocs`, as
 }
 ```
 
-Le personalizzazioni si attivano con `OpenApiOptionSettings`, per esempio `AddAcceptLanguageHeader` o `AddTimeExamples`.
+| Chiave di `ApiDocs` | Predefinito |
+|---|---|
+| `TitleInfoApiVersion` | `API` |
+| `TextInfoApiVersion` | vuoto |
+| `TextApiDeprecated` | ` This API version has been deprecated.` |
+| `EnabledExternalDocs`, `ExternalDocsText`, `ExternalDocsUri` | `true`, vuoto, nessuno |
+| `EnabledLicense`, `LicenseText`, `LicenseUri` | `true`, vuoto, nessuno |
+
+### Personalizzazioni del documento
+
+Si attivano con `OpenApiOptionSettings`, il terzo parametro di `AddVersioningApi`:
+
+| Proprietà | Predefinito | Effetto |
+|---|---|---|
+| `RemoveServerList` | `true` | Toglie l'elenco dei server |
+| `AddDefaultProblemDetailsResponse` | `true` | Aggiunge la risposta di errore predefinita |
+| `AddAcceptLanguageHeader` | `false` | Intestazione `Accept-Language` su ogni operazione |
+| `AddOperationParameters` | `false` | Aggiunge i parametri comuni registrati con `AddOpenApiOperationParameters` |
+| `WriteNumberAsString` | `false` | Descrive i numeri secondo `JsonNumberHandling` |
+| `DescribeAllParametersInCamelCase` | `false` | Parametri di query in camel case |
+| `AddTimeExamples` | `false` | Esempi per `TimeSpan` e `TimeOnly` |
+
+`AddSimpleAuthentication`, `AddKeyCloakAuthentication` e `SimpleAuthenticationSectionName` hanno effetto solo con il pacchetto [Tools](../sicurezza/tools.md).
+
+```csharp
+using AppEngine.OpenApi.Extensions;
+using Microsoft.OpenApi;
+
+builder.Services.AddOpenApiOperationParameters(options =>
+    options.Parameters.Add(new OpenApiParameter { Name = "X-Correlation-Id", In = ParameterLocation.Header }));
+```
+
+### Versioni deprecate e sunset
+
+Il quarto parametro di `AddVersioningApi` è l'elenco delle politiche di sunset (`[]` se non servono):
+
+```csharp
+List<ApiPoliciesSettings> policies =
+[
+    new()
+    {
+        MajorVersion = 1,
+        EffectiveDate = new DateTimeOffset(2027, 6, 30, 0, 0, 0, TimeSpan.Zero),
+        Link = "https://docs.example.test/api/v1",
+        Title = "Ritiro della versione 1"
+    }
+];
+
+builder.Services.AddVersioningApi(["v1", "v2"], builder.Configuration, new OpenApiOptionSettings(), policies);
+```
+
+La versione si legge dal segmento del percorso (`/api/v1/...`).
+
+### Scalar e Swagger UI
+
+`ScalarSettings` imposta `Title`, `Theme`, `DarkMode`, `ShowSidebar`, `ShowDeveloperToolsVisibility`, `Target` e `Client`.
+
+| Chiave di `SwaggerSettings` | Significato |
+|---|---|
+| `RequireAuthentication` | Chiede le credenziali base |
+| `UserName`, `Password` | Credenziali richieste |
+| `UseKeyCloakAuth`, `KeyCloakClientId` | Login con Keycloak (PKCE) da Swagger UI |
 
 ### Esposizione del documento
 
@@ -125,14 +181,14 @@ Con `Authenticated` il documento richiede la policy predefinita: l'applicazione 
 
 :::
 
-## Compatibilità
-
-- **Framework:** .NET 10 (`net10.0`), ASP.NET Core 10.
-- **Dipendenze:** `Microsoft.AspNetCore.OpenApi` 10.0.16; versioning con `Asp.Versioning.Http` e `Asp.Versioning.OpenApi` 10.2.3 e `Asp.Versioning.Mvc.ApiExplorer` 10.2.1; `Scalar.AspNetCore` 3.6.0; `Swashbuckle.AspNetCore.SwaggerUI` 11.0.1. Versioni fissate in `Directory.Packages.props`.
-- **Pacchetti AppEngine:** nessuno. Lo usa `TinyAppEngine.Tools`.
-
 ## Sicurezza
 
 - Il documento OpenAPI, Scalar e Swagger UI vanno mappati solo in Development: in produzione non vanno esposti.
 - Con `RequireAuthentication` la password di Swagger UI va in una variabile d'ambiente (`SwaggerSettings__Password`), mai nel file di configurazione del repository.
 - Con `UseKeyCloakAuth` Swagger UI usa il flusso PKCE per il login.
+
+## Compatibilità
+
+- **Framework:** .NET 10 (`net10.0`), ASP.NET Core 10.
+- **Dipendenze:** `Microsoft.AspNetCore.OpenApi` 10.0.16; versioning con `Asp.Versioning.Http` e `Asp.Versioning.OpenApi` 10.2.3 e `Asp.Versioning.Mvc.ApiExplorer` 10.2.1; `Scalar.AspNetCore` 3.6.0; `Swashbuckle.AspNetCore.SwaggerUI` 11.0.1. Versioni fissate in `Directory.Packages.props`.
+- **Pacchetti AppEngine:** nessuno. Lo usa `TinyAppEngine.Tools`.
