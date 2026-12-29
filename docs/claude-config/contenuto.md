@@ -31,7 +31,7 @@ In un progetto nuovo Claude elimina il materiale che appartiene al template e no
 |---|---|---|
 | `core.md` | `rules/` | all'avvio (sempre) |
 | `git-flusso.md` | `rules/` | profili standard e strutturato: branch, commit e flusso git (le regole minime di Git sono in `core.md` §5c, sempre attive); nel profilo mini sta in `rules-optional/` |
-| `git-pr-rilascio.md` | `rules-optional/` | pull request, rilascio e skill, estratti da `git-flusso.md` in ogni profilo. Non si carica da solo: Claude lo legge prima di aprire una PR, creare un tag o un rilascio, e lo leggono le skill `/kit:pr` e `/kit:rilascio` |
+| `git-pr-rilascio.md` | `rules-optional/` | pull request, rilascio e skill, estratti da `git-flusso.md` in ogni profilo. Non si carica da solo: Claude lo legge prima di aprire una PR, creare un tag o un rilascio, e lo leggono le skill `/kit:pull-request` e `/kit:rilascio` |
 | `workflow.md`, `qualita.md`, `documentazione.md` | `rules/` | profili standard e strutturato (nel mini stanno in `rules-optional/`): workflow esteso, checklist di consegna e test, README e CHANGELOG |
 | `operativita.md` | `rules/` | solo sui file `.github/**`: controlli obbligatori della CI, cache, release |
 | `contratto.md` | `rules/` | quando si legge o modifica un file backend o frontend (contratto API, OpenAPI, versionamento e compatibilità delle API) |
