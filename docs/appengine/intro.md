@@ -32,6 +32,7 @@ Il codice è su [GitHub](https://github.com/AngeloDotNet/AppEngine), con licenza
 | [`TinyAppEngine.Auth`](pacchetti/sicurezza/auth.md) | Autenticazione JWT Bearer da configurazione | sì |
 | [`TinyAppEngine.Auth.Identity`](pacchetti/sicurezza/auth-identity.md) | Login con ASP.NET Core Identity e JWT | no |
 | [`TinyAppEngine.Auth.Keycloak`](pacchetti/sicurezza/auth-keycloak.md) | Access token di un realm Keycloak | no |
+| [`TinyAppEngine.Licensing`](pacchetti/sicurezza/licensing.md) | Licenze di aziende e utenti: piani, posti e quote | no |
 | [`TinyAppEngine.Permissions`](pacchetti/sicurezza/permissions.md) | Permessi su database per ruoli e utenti | no |
 | [`TinyAppEngine.Security`](pacchetti/sicurezza/security.md) | Header di sicurezza e rate limiting | sì |
 | [`TinyAppEngine.Tools`](pacchetti/sicurezza/tools.md) | Schemi di sicurezza OpenAPI: autenticazione semplice e Keycloak | sì |

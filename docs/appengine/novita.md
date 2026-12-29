@@ -7,6 +7,14 @@ sidebar_position: 4
 
 Riepilogo per versione. Il dettaglio di ogni intervento è nel [CHANGELOG su GitHub](https://github.com/AngeloDotNet/AppEngine/blob/main/CHANGELOG.md).
 
+## Non ancora pubblicato
+
+- Nuovo pacchetto [`Licensing`](pacchetti/sicurezza/licensing.md): licenze di aziende e utenti, posti e quote di consumo.
+- [`Permissions`](pacchetti/sicurezza/permissions.md) supporta un database per tenant.
+- [`EFCore`](pacchetti/dati/efcore.md) blocca una riga in aggiornamento su SQL Server e PostgreSQL (`FindForUpdateAsync`).
+- Con SQL Server, `Permissions` e `Licensing` richiedono il nome del database nella stringa di connessione.
+- Correzioni: il dettaglio è nel CHANGELOG.
+
 ## Pubblicato il 29 dicembre 2026
 
 Pacchetti sul feed, ancora senza un numero di rilascio del repository.

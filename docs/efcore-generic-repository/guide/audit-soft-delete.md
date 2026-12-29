@@ -45,4 +45,13 @@ await repository.HardDeleteByIdAsync(id);   // cancellazione fisica
 var everything = await repository.IncludingDeleted().GetAllAsync();
 ```
 
-La cancellazione logica scrive solo le tre colonne dedicate. La applica **solo il repository**: un `Remove` fatto direttamente sul `DbContext` cancella la riga.
+La cancellazione logica scrive solo le tre colonne dedicate. La applica **solo il repository**: un `Remove` fatto direttamente sul `DbContext` cancella la riga. Con l'opzione `SoftDeleteEnabled = false` ogni cancellazione è fisica.
+
+## Altri filtri globali
+
+`ApplySoftDeleteQueryFilter()` registra un filtro con nome, `SoftDelete`, e `IncludingDeleted()` ignora solo quello: gli altri filtri, per esempio l'isolamento per tenant, restano attivi.
+
+- Un filtro senza nome già dichiarato sulla stessa entità viene conservato con il nome `Entity`.
+- I filtri dichiarati dopo la chiamata devono avere un nome, perché EF Core non ammette insieme filtri con e senza nome.
+- Un filtro proprio che nasconde le righe cancellate non viene ignorato da `IncludingDeleted()`.
+- `DisableQueryFilters()` in una specification e `IgnoreQueryFilters()` senza argomenti ignorano **tutti** i filtri.
