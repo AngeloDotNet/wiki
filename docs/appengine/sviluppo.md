@@ -14,6 +14,7 @@ src/
 ├── AppEngine.Auth.Identity/   # TinyAppEngine.Auth.Identity
 ├── AppEngine.Auth.Keycloak/   # TinyAppEngine.Auth.Keycloak
 ├── AppEngine.Permissions/     # TinyAppEngine.Permissions
+├── AppEngine.Licensing/       # TinyAppEngine.Licensing (opzionale)
 ├── AppEngine.Caching/         # TinyAppEngine.Caching (opzionale)
 ├── AppEngine.Caching.Redis/   # TinyAppEngine.Caching.Redis (opzionale)
 ├── AppEngine.EFCore/          # TinyAppEngine.EFCore
