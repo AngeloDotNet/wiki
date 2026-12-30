@@ -7,17 +7,37 @@ sidebar_position: 4
 
 Riepilogo per versione. Il dettaglio di ogni intervento è nel [CHANGELOG su GitHub](https://github.com/AngeloDotNet/AppEngine/blob/main/CHANGELOG.md).
 
-## Non ancora pubblicato
+## 5.0.0 — 30 dicembre 2026
 
-- Nuovo pacchetto [`Licensing`](pacchetti/sicurezza/licensing.md): licenze di aziende e utenti, posti e quote di consumo.
-- [`Permissions`](pacchetti/sicurezza/permissions.md) supporta un database per tenant.
-- [`EFCore`](pacchetti/dati/efcore.md) blocca una riga in aggiornamento su SQL Server e PostgreSQL (`FindForUpdateAsync`).
+Il rilascio comprende anche quanto pubblicato il 29 dicembre, descritto più sotto.
+
+### Aggiunte
+
+- Nuovo pacchetto [`Licensing`](pacchetti/sicurezza/licensing.md) 1.0: licenze di aziende e utenti, posti e quote di consumo.
+- [`Permissions`](pacchetti/sicurezza/permissions.md) 1.1: un database per tenant.
+- [`EFCore`](pacchetti/dati/efcore.md) 4.1: blocco di una riga in aggiornamento su SQL Server e PostgreSQL (`FindForUpdateAsync`).
+
+### Modifiche che richiedono interventi
+
+| Pacchetto | Versione | Cosa cambia |
+|---|---|---|
+| `TinyAppEngine` | 5.0 | Rimosso `CollectionExtensions.ToListAsync`, che andava in conflitto con .NET 10 |
+| `TinyAppEngine` | 5.0 | `DateTimeOffset.ToDateOnly()` restituisce la data scritta nel valore, non quella in UTC |
+| `Serialization` | 3.0 | Una data senza offset è letta come UTC |
+| `Serialization` | 3.0 | HTTP JSON omette solo i valori `null`: `0`, `false` e il primo valore di un enum ora compaiono |
+
+I dettagli sono nella [guida di migrazione](https://github.com/AngeloDotNet/AppEngine/blob/main/docs/migrazione-v2.md).
+
+### Correzioni e sicurezza
+
+- CRUD generico: chiavi non indirizzabili rifiutate, duplicati con `409`, `Location` leggibile per ogni tipo di chiave.
+- Schema OpenAPI, date di sunset, mappatura delle route, flag degli enum e sequenze differite.
+- Percorsi SQLite relativi in `Permissions` e `Licensing`.
 - Con SQL Server, `Permissions` e `Licensing` richiedono il nome del database nella stringa di connessione.
-- Correzioni: il dettaglio è nel CHANGELOG.
 
 ## Pubblicato il 29 dicembre 2026
 
-Pacchetti sul feed, ancora senza un numero di rilascio del repository.
+Pacchetti pubblicati sul feed prima del rilascio 5.0.0, di cui fanno parte.
 
 ### Aggiunte
 

@@ -24,8 +24,6 @@ Non è nel metapacchetto `TinyAppEngine`: si installa a parte.
 
 Serve il **.NET 10 SDK**. Il feed è descritto in [Installazione](../../installazione.md).
 
-> **Non ancora pubblicato:** il pacchetto non è ancora sul feed.
-
 ```shell
 dotnet add package TinyAppEngine.Licensing
 ```
@@ -55,6 +53,10 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
 ```
 
 Sui controller si usa `[RequireFeature("export")]`.
+
+Sugli hub SignalR l'attributo va sulla classe o sul singolo metodo. Sulla classe il controllo avviene alla connessione; sul metodo a ogni chiamata, e il rifiuto arriva al client come `HubException` con la chiave `ERROR_FEATURE_NOT_INCLUDED`.
+
+Sulle pagine e sui componenti Blazor l'attributo non è supportato: non va usato per proteggerli.
 
 ### Piani e licenze
 
