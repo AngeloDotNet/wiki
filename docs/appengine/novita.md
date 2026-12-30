@@ -7,6 +7,29 @@ sidebar_position: 4
 
 Riepilogo per versione. Il dettaglio di ogni intervento è nel [CHANGELOG su GitHub](https://github.com/AngeloDotNet/AppEngine/blob/main/CHANGELOG.md).
 
+## 6.0.0 — 30 dicembre 2026
+
+La libreria di Marco Minerva (`OperationResultTools`) è sostituita da tipi propri.
+
+Versioni sul feed: `TinyAppEngine` 6.0.2, `Results.Abstractions` 1.0.2, `Results` 2.0.2, `Permissions` 2.0.2, `EFCore` 5.0.2, `EFCore.Repositories` 3.0.2 e `Licensing` 2.0.2.
+
+### Aggiunte
+
+- Nuovo pacchetto [`Results.Abstractions`](pacchetti/web-api/results-abstractions.md) 1.0: `Result` e `PaginatedList<T>` senza dipendenze.
+- [`Results`](pacchetti/web-api/results.md): `ToActionResult` per i controller MVC.
+
+### Modifiche che richiedono interventi
+
+| Pacchetto | Versione | Cosa cambia |
+|---|---|---|
+| `TinyAppEngine` | 6.0 | Porta i nuovi tipi di risultato |
+| `Results` | 2.0 | Converte i nuovi tipi; le opzioni diventano `ApiResultOptions` |
+| `EFCore` e `EFCore.Repositories` | 5.0 e 3.0 | Le pagine hanno `pageNumber` (da 1) al posto di `pageIndex` |
+| `Licensing` | 2.0 | `ILicenseAdminService` restituisce i nuovi `Result` |
+| `Permissions` | 2.0 | Nuovi `Result`; le pagine hanno `pageNumber` (da 1) |
+
+I dettagli sono nella [guida di migrazione](https://github.com/AngeloDotNet/AppEngine/blob/main/docs/migrazione-v2.md).
+
 ## 5.0.0 — 30 dicembre 2026
 
 Il rilascio comprende anche quanto pubblicato il 29 dicembre, descritto più sotto.
