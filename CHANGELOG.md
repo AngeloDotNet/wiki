@@ -2,6 +2,18 @@
 
 Registro delle modifiche alla wiki unificata (`docs/claude-config/`, `docs/sagreeventi/`, `docs/license-management/`, `docs/personal-idp/`, `docs/blazor-ui/`, `docs/angular-ui/`, `docs/appengine/`, `docs/registro-servizi/`, `docs/personal-dms/` e `docs/efcore-generic-repository/`). Giorni più recenti in alto; dentro lo stesso giorno, gli interventi più recenti in alto.
 
+## 2026-12-30 — AppEngine: rilascio 5.0.0
+
+**Perché:** i pacchetti sono sul feed, ma la wiki li dava ancora come non pubblicati e alcune pagine descrivevano il comportamento precedente.
+
+**Cosa:** novità del 5.0.0 con le modifiche incompatibili; pagine di `Licensing`, `Serialization`, `Permissions`, `EFCore`, `OpenApi` e `TinyAppEngine` allineate ai README.
+
+**Dove:** `docs/appengine/`.
+
+**Verifica:** `npm run typecheck` e `npm run build`.
+
+---
+
 ## 2026-12-29 — Versione 0.15.0
 
 **Perché:** le pagine pubblicate con #147 e #151 non avevano fatto salire la versione.

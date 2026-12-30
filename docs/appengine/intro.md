@@ -5,7 +5,7 @@ sidebar_position: 1
 
 # AppEngine
 
-AppEngine è un insieme di librerie per costruire Web API con ASP.NET Core: estensioni, registrazione degli endpoint minimal API, accesso ai dati con Entity Framework Core, OpenAPI e autenticazione, cache, serializzazione JSON, localizzazione, gestione delle eccezioni e validazione. Si distribuisce come pacchetti NuGet con prefisso `TinyAppEngine`, per .NET 10.
+AppEngine è un insieme di librerie per costruire Web API con ASP.NET Core: estensioni, registrazione degli endpoint minimal API, accesso ai dati con Entity Framework Core, OpenAPI e autenticazione, cache, serializzazione JSON, localizzazione, gestione delle eccezioni, validazione, permessi e licenze. Si distribuisce come pacchetti NuGet con prefisso `TinyAppEngine`, per .NET 10.
 
 Il codice è su [GitHub](https://github.com/AngeloDotNet/AppEngine), con licenza MIT.
 

@@ -6,7 +6,7 @@ slug: /pacchetti/tinyappengine
 
 # TinyAppEngine
 
-`TinyAppEngine` è il metapacchetto: oltre alle proprie estensioni porta con sé [`Auth`](../sicurezza/auth.md), [`EFCore`](../dati/efcore.md), [`Errors`](errors.md), [`Localization`](localization.md), [`OpenApi`](openapi.md), [`Results`](results.md), [`Security`](../sicurezza/security.md), [`Serialization`](serialization.md), [`Tools`](../sicurezza/tools.md) e [`Validations`](validations.md). Restano fuori, da aggiungere quando servono, `Auth.Identity`, `Auth.Keycloak`, `Permissions`, `EFCore.Repositories`, `EFCore.UnitOfWork`, `Logging.Serilog`, `Caching` e `Caching.Redis`.
+`TinyAppEngine` è il metapacchetto: oltre alle proprie estensioni porta con sé [`Auth`](../sicurezza/auth.md), [`EFCore`](../dati/efcore.md), [`Errors`](errors.md), [`Localization`](localization.md), [`OpenApi`](openapi.md), [`Results`](results.md), [`Security`](../sicurezza/security.md), [`Serialization`](serialization.md), [`Tools`](../sicurezza/tools.md) e [`Validations`](validations.md). Restano fuori, da aggiungere quando servono, `Auth.Identity`, `Auth.Keycloak`, `Licensing`, `Permissions`, `EFCore.Repositories`, `EFCore.UnitOfWork`, `Logging.Serilog`, `Caching` e `Caching.Redis`.
 
 ```shell
 dotnet add package TinyAppEngine
@@ -48,6 +48,8 @@ var hasItems = names.HasItems();                            // true
 ```
 
 Sono disponibili estensioni per stringhe, date e orari, enum, GUID, collezioni e valori confrontabili. `FirstCharToUpper` non dipende dalla cultura corrente.
+
+`ForEach` ed `ForEachAsync` restituiscono gli elementi su cui hanno eseguito l'azione: la collezione di partenza, oppure una lista quando la sequenza è differita. In questo secondo caso tutti gli elementi letti restano in memoria: per una sequenza molto lunga o senza fine usare un normale `foreach`.
 
 ## Nomi
 
