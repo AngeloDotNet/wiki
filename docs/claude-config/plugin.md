@@ -89,7 +89,7 @@ Il plugin aggiunge sedici comandi, che si lanciano digitando `/kit:` seguito dal
 
 Dalla versione 3.13.0 il plugin contiene anche tre guide per i progetti Blazor, che non sono comandi da lanciare: Claude le legge quando il lavoro le richiede. Sono `blazor-wrapper-component` (componenti che avvolgono un controllo di terze parti), `blazor-bunit-test` (test unitari dei componenti) e `blazor-playwright-test` (test nel browser).
 
-Una quarta guida, `appengine`, non è ancora pubblicata. Claude la legge nei progetti .NET 10 con ASP.NET Core (backend, fullstack o progetto server di Blazor; non in Blazor WebAssembly) prima di scrivere codice di infrastruttura:
+Dalla versione 3.15.0 c’è una quarta guida, `appengine`. Claude la legge nei progetti .NET 10 con ASP.NET Core (backend, fullstack o progetto server di Blazor; non in Blazor WebAssembly) prima di scrivere codice di infrastruttura:
 
 - indica quale pacchetto [AppEngine](http://wiki.aepserver.it/appengine/intro) (`TinyAppEngine.*`) usare e fa leggere il README della versione installata;
 - aggiunge pacchetti e feed NuGet solo dopo il tuo sì, e limita il feed ai pacchetti `TinyAppEngine*`;
@@ -343,3 +343,5 @@ Con la versione 3.12.0 `core.md` dichiara il [ciclo di lavoro](funzionamento.md)
 Con la versione 3.13.0 arrivano le regole per Blazor (`blazor.md`) e le tre guide `blazor-*`.
 
 Con la versione 3.14.0 `/kit:pr` diventa `/kit:pull-request`, con gli stessi argomenti e senza alias: chi lo lanciava usa il nome nuovo. Si aggiungono la code review nella consegna e prima della PR verso `develop`, quattro temi di `/kit:revisione` (`performance-backend`, `contratto`, `audit-blazor`, `fullstack`), i controlli sui file `.razor` e il riepilogo dei modelli usati a fine consegna.
+
+Con la versione 3.15.0 arriva la guida `appengine`. Nei progetti che usano `TinyAppEngine.Results.Abstractions` le regole usano i tipi di risultato di AppEngine; negli altri resta `OperationResults` di Marco Minerva. Con i tipi di AppEngine, o con il filtro di `TinyAppEngine.Validations`, la validazione dei campi risponde `422` con `errors`. Nei progetti esistenti non serve modificare file.
