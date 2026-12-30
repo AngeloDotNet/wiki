@@ -5,7 +5,7 @@ sidebar_label: Manutenzione
 
 # Verifiche periodiche
 
-- I nomi delle API citate nelle regole esistono ancora nelle versioni in uso (in particolare `AddOperationResult()` e `CreateResponse(result)` di `OperationResults` di Marco Minerva; namespace e firme vanno verificati a ogni uso).
+- I nomi delle API citate nelle regole esistono ancora nelle versioni in uso (in particolare `AddOperationResult()` e `CreateResponse(result)` di `OperationResults` di Marco Minerva, e i tipi di risultato di AppEngine nei progetti che li usano; namespace e firme vanno verificati a ogni uso).
 
 - Licenze da verificare al primo uso (mai controllate in sessione): Coravel, Serilog e i suoi sink, MailKit, Scrutor, coverlet, ReportGenerator, NetArchTest o ArchUnitNET, axe, `RabbitMQ.Client`. Redis e RabbitMQ come servizi esterni: se la licenza non ti va più bene, l'alternativa BSD a Redis è Valkey.
 
@@ -40,6 +40,6 @@ Le regole si modificano nel template (`.claude/rules/`, `.claude/rules-optional/
 - Ogni revisione di `core.md` e di `frontend.md` aggiorna versione e data nell'intestazione e aggiunge una sottosezione a `CHANGELOG.md`, sotto il titolo del giorno (un titolo `## AAAA-MM-GG` per giorno, con una sottosezione per intervento). Il controllo `rules-watch` del plugin confronta la versione di ogni modulo di regole con intestazione (per ora `core.md` e `frontend.md`) con quella del template, solo per i moduli che il progetto ha.
 - Il template ha un repository su GitHub (`AngeloDotNet/claude-config`) con il flusso git flow: ogni modifica nasce da un branch `feature/` o `bugfix/` partito da `develop`, va in PR verso `develop` con squash, e `develop` va in `main` con una PR che usa un merge commit. Il plugin `kit` si aggiorna sulle macchine solo quando sale la sua versione (vedi [Plugin](plugin.md)).
 - Una regola che vale solo per un progetto va nel suo `CLAUDE.md`, non nei moduli.
-- Quando una libreria cambia (Angular, Angular Material, `OperationResults`, FusionCache), rivedi le regole che la citano: Claude verifica la versione installata, ma le regole vanno tenute aggiornate.
+- Quando una libreria cambia (Angular, Angular Material, `OperationResults`, TinyAppEngine, FusionCache), rivedi le regole che la citano: Claude verifica la versione installata, ma le regole vanno tenute aggiornate.
 - Una modifica agli script o a `hooks/hooks.json` del plugin `kit` raggiunge chi lo ha installato solo quando sale `version` in `plugins/kit/.claude-plugin/plugin.json`: alla versione si aggiunge la voce di rilascio in `CHANGELOG.md`, poi si esegue `claude plugin marketplace update claude-config` e `claude plugin update kit@claude-config` (vedi [plugin.md](plugin.md)). Prima del rilascio: `claude plugin validate`. Se cambia il comportamento dei hook, si aggiorna anche la pagina [Plugin](plugin.md): il sito non la genera dal codice. Lo stesso vale per i comandi `/kit:...` (cartella `plugins/kit/skills/`): se cambia il loro comportamento, si aggiorna la sezione «Comandi» della stessa pagina.
 - Evita di far crescere i file: più sono lunghi, più alcune regole vengono trascurate. Se un modulo supera circa 200 righe, valuta di dividerlo. Il peso per profilo si misura con `node plugins/kit/scripts/misura.mjs` (token stimati) e un test fallisce se supera le soglie in `scripts/lib/misura.mjs`.
