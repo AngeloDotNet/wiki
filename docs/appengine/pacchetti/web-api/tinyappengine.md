@@ -6,7 +6,7 @@ slug: /pacchetti/tinyappengine
 
 # TinyAppEngine
 
-`TinyAppEngine` è il metapacchetto: oltre alle proprie estensioni porta con sé [`Auth`](../sicurezza/auth.md), [`EFCore`](../dati/efcore.md), [`Errors`](errors.md), [`Localization`](localization.md), [`OpenApi`](openapi.md), [`Results`](results.md), [`Security`](../sicurezza/security.md), [`Serialization`](serialization.md), [`Tools`](../sicurezza/tools.md) e [`Validations`](validations.md). Restano fuori, da aggiungere quando servono, `Auth.Identity`, `Auth.Keycloak`, `Licensing`, `Permissions`, `EFCore.Repositories`, `EFCore.UnitOfWork`, `Logging.Serilog`, `Caching` e `Caching.Redis`.
+`TinyAppEngine` è il metapacchetto: oltre alle proprie estensioni porta con sé [`Auth`](../sicurezza/auth.md), [`EFCore`](../dati/efcore.md), [`Errors`](errors.md), [`Localization`](localization.md), [`OpenApi`](openapi.md), [`Results`](results.md), [`Results.Abstractions`](results-abstractions.md), [`Security`](../sicurezza/security.md), [`Serialization`](serialization.md), [`Tools`](../sicurezza/tools.md) e [`Validations`](validations.md). Restano fuori, da aggiungere quando servono, `Auth.Identity`, `Auth.Keycloak`, `Licensing`, `Permissions`, `EFCore.Repositories`, `EFCore.UnitOfWork`, `Logging.Serilog`, `Caching` e `Caching.Redis`.
 
 ```shell
 dotnet add package TinyAppEngine

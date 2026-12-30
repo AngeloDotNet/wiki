@@ -11,7 +11,7 @@ Il codice è su [GitHub](https://github.com/AngeloDotNet/AppEngine), con licenza
 
 ## Pacchetti
 
-`TinyAppEngine` è il metapacchetto: oltre alle proprie estensioni porta con sé i dieci pacchetti segnati «sì». Gli altri si aggiungono quando servono; ogni pacchetto si può installare anche da solo.
+`TinyAppEngine` è il metapacchetto: oltre alle proprie estensioni porta con sé gli undici pacchetti segnati «sì». Gli altri si aggiungono quando servono; ogni pacchetto si può installare anche da solo.
 
 ### Web API
 
@@ -22,6 +22,7 @@ Il codice è su [GitHub](https://github.com/AngeloDotNet/AppEngine), con licenza
 | [`TinyAppEngine.Validations`](pacchetti/web-api/validations.md) | Validazione delle richieste con FluentValidation | sì |
 | [`TinyAppEngine.Errors`](pacchetti/web-api/errors.md) | Gestione delle eccezioni e ProblemDetails | sì |
 | [`TinyAppEngine.Results`](pacchetti/web-api/results.md) | Risultati delle operazioni e ProblemDetails con chiavi di traduzione | sì |
+| [`TinyAppEngine.Results.Abstractions`](pacchetti/web-api/results-abstractions.md) | `Result` e `PaginatedList` senza dipendenze, anche per il dominio | sì |
 | [`TinyAppEngine.Serialization`](pacchetti/web-api/serialization.md) | Convertitori JSON e opzioni HTTP | sì |
 | [`TinyAppEngine.Localization`](pacchetti/web-api/localization.md) | Localizzazione e fuso orario del client | sì |
 
