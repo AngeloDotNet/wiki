@@ -2,6 +2,18 @@
 
 Registro delle modifiche alla wiki unificata (`docs/claude-config/`, `docs/sagreeventi/`, `docs/license-management/`, `docs/personal-idp/`, `docs/blazor-ui/`, `docs/angular-ui/`, `docs/appengine/`, `docs/registro-servizi/`, `docs/personal-dms/` e `docs/efcore-generic-repository/`). Giorni più recenti in alto; dentro lo stesso giorno, gli interventi più recenti in alto.
 
+## 2026-12-30 — claude-config 3.15.0
+
+**Perché:** la versione 3.15.0 del kit è stata rilasciata.
+
+**Cosa:** la guida `appengine` non è più indicata come non pubblicata; novità della versione e tipi di risultato di AppEngine.
+
+**Dove:** `docs/claude-config/`.
+
+**Verifica:** `npm run build`.
+
+---
+
 ## 2026-12-30 — AppEngine: tipi Result propri
 
 **Perché:** AppEngine sostituisce la libreria di Marco Minerva con tipi propri.
