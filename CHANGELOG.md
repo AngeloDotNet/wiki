@@ -2,6 +2,18 @@
 
 Registro delle modifiche alla wiki unificata (`docs/claude-config/`, `docs/sagreeventi/`, `docs/license-management/`, `docs/personal-idp/`, `docs/blazor-ui/`, `docs/angular-ui/`, `docs/appengine/`, `docs/registro-servizi/`, `docs/personal-dms/` e `docs/efcore-generic-repository/`). Giorni più recenti in alto; dentro lo stesso giorno, gli interventi più recenti in alto.
 
+## 2026-12-30 — AppEngine: tipi Result propri
+
+**Perché:** AppEngine sostituisce la libreria di Marco Minerva con tipi propri.
+
+**Cosa:** nuova pagina di `Results.Abstractions`, pagina di `Results` riscritta, novità del 6.0.0 con le versioni pubblicate sul feed e pagine dei pacchetti allineate.
+
+**Dove:** `docs/appengine/`.
+
+**Verifica:** `npm run build`.
+
+---
+
 ## 2026-12-30 — AppEngine: rilascio 5.0.0
 
 **Perché:** i pacchetti sono sul feed, ma la wiki li dava ancora come non pubblicati e alcune pagine descrivevano il comportamento precedente.
