@@ -5,7 +5,7 @@ sidebar_position: 1
 
 # AppEngine
 
-AppEngine è un insieme di librerie per costruire Web API con ASP.NET Core: estensioni, registrazione degli endpoint minimal API, accesso ai dati con Entity Framework Core, OpenAPI e autenticazione, cache, serializzazione JSON, localizzazione, gestione delle eccezioni, validazione, permessi e licenze. Si distribuisce come pacchetti NuGet con prefisso `TinyAppEngine`, per .NET 10.
+AppEngine è un insieme di librerie per costruire Web API con ASP.NET Core: estensioni, registrazione degli endpoint minimal API, accesso ai dati con Entity Framework Core, OpenAPI e autenticazione, cache, controlli di salute, identificativo di richiesta, idempotenza, serializzazione JSON, localizzazione, gestione delle eccezioni, validazione, permessi e licenze. Si distribuisce come pacchetti NuGet con prefisso `TinyAppEngine`, per .NET 10.
 
 Il codice è su [GitHub](https://github.com/AngeloDotNet/AppEngine), con licenza MIT.
 
@@ -46,13 +46,17 @@ Il codice è su [GitHub](https://github.com/AngeloDotNet/AppEngine), con licenza
 | [`TinyAppEngine.EFCore.Repositories`](pacchetti/dati/efcore-repositories.md) | Repository che non salva mai, paginazione ordinata con allow-list | no |
 | [`TinyAppEngine.EFCore.UnitOfWork`](pacchetti/dati/efcore-unitofwork.md) | Unit of work con transazioni esplicite | no |
 
-### Cache e log
+### Cache, log e diagnostica
 
 | Pacchetto | Contenuto | Nel metapacchetto |
 |---|---|---|
 | [`TinyAppEngine.Caching`](pacchetti/cache-log/caching.md) | Cache in memoria con FusionCache | no |
-| [`TinyAppEngine.Caching.Redis`](pacchetti/cache-log/caching-redis.md) | Redis come livello distribuito e backplane della cache | no |
+| [`TinyAppEngine.Caching.Redis`](pacchetti/cache-log/caching-redis.md) | Redis come livello distribuito e backplane della cache, controllo di salute | no |
 | [`TinyAppEngine.Logging.Serilog`](pacchetti/cache-log/logging-serilog.md) | Arricchimento dei log Serilog con i dati HTTP | no |
+| [`TinyAppEngine.HealthChecks`](pacchetti/cache-log/healthchecks.md) | Endpoint di liveness e readiness, controllo del database | no |
+| [`TinyAppEngine.CorrelationId`](pacchetti/cache-log/correlationid.md) | Identificativo di richiesta in risposta e nei log | no |
+| [`TinyAppEngine.Idempotency`](pacchetti/cache-log/idempotency.md) | Una sola esecuzione per le richieste ripetute con `Idempotency-Key` | no |
+| [`TinyAppEngine.Idempotency.Redis`](pacchetti/cache-log/idempotency-redis.md) | Chiavi di idempotenza su Redis, condivise tra più istanze | no |
 
 ## Pagine
 

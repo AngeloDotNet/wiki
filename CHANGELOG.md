@@ -2,6 +2,18 @@
 
 Registro delle modifiche alla wiki unificata (`docs/claude-config/`, `docs/sagreeventi/`, `docs/license-management/`, `docs/personal-idp/`, `docs/blazor-ui/`, `docs/angular-ui/`, `docs/appengine/`, `docs/registro-servizi/`, `docs/personal-dms/` e `docs/efcore-generic-repository/`). Giorni più recenti in alto; dentro lo stesso giorno, gli interventi più recenti in alto.
 
+## 2026-12-31 — AppEngine: pacchetti di diagnostica e idempotenza
+
+**Perché:** AppEngine ha quattro pacchetti nuovi e un controllo di salute per Redis.
+
+**Cosa:** pagine di HealthChecks, CorrelationId, Idempotency e Idempotency.Redis; aggiornate introduzione, installazione, sviluppo, novità e Caching.Redis.
+
+**Dove:** `docs/appengine/`.
+
+**Verifica:** `npm run typecheck` e `npm run build`.
+
+---
+
 ## 2026-12-30 — Angular UI: Storybook online
 
 **Perché:** il repository `frontend-components` è pubblico e lo Storybook viene pubblicato su GitHub Pages.

@@ -21,6 +21,10 @@ src/
 ├── AppEngine.EFCore.Repositories/  # TinyAppEngine.EFCore.Repositories (opzionale)
 ├── AppEngine.EFCore.UnitOfWork/    # TinyAppEngine.EFCore.UnitOfWork (opzionale)
 ├── AppEngine.Errors/          # TinyAppEngine.Errors
+├── AppEngine.CorrelationId/   # TinyAppEngine.CorrelationId (opzionale)
+├── AppEngine.HealthChecks/    # TinyAppEngine.HealthChecks (opzionale)
+├── AppEngine.Idempotency/     # TinyAppEngine.Idempotency (opzionale)
+├── AppEngine.Idempotency.Redis/ # TinyAppEngine.Idempotency.Redis (opzionale)
 ├── AppEngine.Security/        # TinyAppEngine.Security
 ├── AppEngine.Localization/    # TinyAppEngine.Localization
 ├── AppEngine.Logging.Serilog/ # TinyAppEngine.Logging.Serilog (opzionale)
