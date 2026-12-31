@@ -2,6 +2,23 @@
 
 Registro delle modifiche alla wiki unificata (`docs/claude-config/`, `docs/sagreeventi/`, `docs/license-management/`, `docs/personal-idp/`, `docs/blazor-ui/`, `docs/angular-ui/`, `docs/appengine/`, `docs/registro-servizi/`, `docs/personal-dms/` e `docs/efcore-generic-repository/`). Giorni più recenti in alto; dentro lo stesso giorno, gli interventi più recenti in alto.
 
+## 2026-12-31 — AppEngine: pagine allineate al codice
+
+**Perché:** alcune pagine non riportavano lo stato attuale dei pacchetti.
+
+**Cosa:**
+
+- blocco di una riga: i dati *owned* vengono riletti;
+- versione di FusionCache 2.11.0;
+- `HealthCheckTimeoutSeconds` nell’esempio di configurazione di Redis;
+- pacchetti opzionali completi nella pagina del metapacchetto e nella struttura del repository.
+
+**Dove:** `docs/appengine/`.
+
+**Verifica:** `npm run typecheck` e `npm run build`.
+
+---
+
 ## 2026-12-31 — AppEngine: risposta del CRUD per una chiave rifiutata
 
 **Perché:** il `422` di EFCore sulla chiave ha ora la forma degli errori di validazione.
