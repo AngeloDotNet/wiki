@@ -48,7 +48,8 @@ La connessione si può impostare o completare da codice con `WithEngineRedis(bui
     "Host": "redis",
     "Port": 6379,
     "Password": "CHANGE-ME-placeholder",
-    "UseTls": false
+    "UseTls": false,
+    "HealthCheckTimeoutSeconds": 5
   }
 }
 ```
