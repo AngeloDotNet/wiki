@@ -2,6 +2,18 @@
 
 Registro delle modifiche alla wiki unificata (`docs/claude-config/`, `docs/sagreeventi/`, `docs/license-management/`, `docs/personal-idp/`, `docs/blazor-ui/`, `docs/angular-ui/`, `docs/appengine/`, `docs/registro-servizi/`, `docs/personal-dms/` e `docs/efcore-generic-repository/`). Giorni più recenti in alto; dentro lo stesso giorno, gli interventi più recenti in alto.
 
+## 2026-12-31 — AppEngine: risposta del CRUD per una chiave rifiutata
+
+**Perché:** il `422` di EFCore sulla chiave ha ora la forma degli errori di validazione.
+
+**Cosa:** descrizione della risposta e voce in «Correzioni» nelle novità.
+
+**Dove:** `docs/appengine/`.
+
+**Verifica:** `npm run typecheck` e `npm run build`.
+
+---
+
 ## 2026-12-31 — AppEngine: pacchetti di diagnostica e idempotenza
 
 **Perché:** AppEngine ha quattro pacchetti nuovi e un controllo di salute per Redis.

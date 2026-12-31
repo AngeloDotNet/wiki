@@ -17,6 +17,10 @@ Riepilogo per versione. Il dettaglio di ogni intervento è nel [CHANGELOG su Git
 - Nuovo pacchetto [`Idempotency.Redis`](pacchetti/cache-log/idempotency-redis.md) 1.0: chiavi di idempotenza condivise tra più istanze.
 - [`Caching.Redis`](pacchetti/cache-log/caching-redis.md): controllo di salute del server.
 
+### Correzioni
+
+- [`EFCore`](pacchetti/dati/efcore.md): il `422` per una chiave rifiutata dal CRUD ha `errors` sul campo della chiave, come dichiarato in OpenAPI.
+
 ## 6.0.0 — 30 dicembre 2026
 
 La libreria di Marco Minerva (`OperationResultTools`) è sostituita da tipi propri.
