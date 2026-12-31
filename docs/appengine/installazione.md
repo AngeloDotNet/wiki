@@ -43,4 +43,4 @@ Ogni pacchetto si può installare anche da solo, per esempio:
 dotnet add package TinyAppEngine.Auth
 ```
 
-`Auth.Identity`, `Auth.Keycloak`, `Permissions`, `EFCore.Repositories`, `EFCore.UnitOfWork`, `Logging.Serilog`, `Caching` e `Caching.Redis` non sono nel metapacchetto. L'uso e la configurazione sono nella pagina di ciascun [pacchetto](intro.md#pacchetti).
+Non sono nel metapacchetto `Auth.Identity`, `Auth.Keycloak`, `Licensing`, `Permissions`, `EFCore.Repositories`, `EFCore.UnitOfWork`, `Logging.Serilog`, `Caching`, `Caching.Redis`, `HealthChecks`, `CorrelationId`, `Idempotency` e `Idempotency.Redis`. L'uso e la configurazione sono nella pagina di ciascun [pacchetto](intro.md#pacchetti).

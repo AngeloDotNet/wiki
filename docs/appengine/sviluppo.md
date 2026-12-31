@@ -7,13 +7,15 @@ sidebar_position: 5
 
 ## Struttura
 
+In `AppEngine.slnx` i progetti di `src/` sono divisi in due cartelle di soluzione: `metapackage` (il metapacchetto e ciò che porta con sé) e `optional`. Su disco stanno tutti in `src/`.
+
 ```text
 src/
 ├── AppEngine/                 # TinyAppEngine
 ├── AppEngine.Auth/            # TinyAppEngine.Auth
-├── AppEngine.Auth.Identity/   # TinyAppEngine.Auth.Identity
-├── AppEngine.Auth.Keycloak/   # TinyAppEngine.Auth.Keycloak
-├── AppEngine.Permissions/     # TinyAppEngine.Permissions
+├── AppEngine.Auth.Identity/   # TinyAppEngine.Auth.Identity (opzionale)
+├── AppEngine.Auth.Keycloak/   # TinyAppEngine.Auth.Keycloak (opzionale)
+├── AppEngine.Permissions/     # TinyAppEngine.Permissions (opzionale)
 ├── AppEngine.Licensing/       # TinyAppEngine.Licensing (opzionale)
 ├── AppEngine.Caching/         # TinyAppEngine.Caching (opzionale)
 ├── AppEngine.Caching.Redis/   # TinyAppEngine.Caching.Redis (opzionale)
@@ -21,6 +23,10 @@ src/
 ├── AppEngine.EFCore.Repositories/  # TinyAppEngine.EFCore.Repositories (opzionale)
 ├── AppEngine.EFCore.UnitOfWork/    # TinyAppEngine.EFCore.UnitOfWork (opzionale)
 ├── AppEngine.Errors/          # TinyAppEngine.Errors
+├── AppEngine.CorrelationId/   # TinyAppEngine.CorrelationId (opzionale)
+├── AppEngine.HealthChecks/    # TinyAppEngine.HealthChecks (opzionale)
+├── AppEngine.Idempotency/     # TinyAppEngine.Idempotency (opzionale)
+├── AppEngine.Idempotency.Redis/ # TinyAppEngine.Idempotency.Redis (opzionale)
 ├── AppEngine.Security/        # TinyAppEngine.Security
 ├── AppEngine.Localization/    # TinyAppEngine.Localization
 ├── AppEngine.Logging.Serilog/ # TinyAppEngine.Logging.Serilog (opzionale)
