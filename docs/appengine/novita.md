@@ -7,6 +7,16 @@ sidebar_position: 4
 
 Riepilogo per versione. Il dettaglio di ogni intervento è nel [CHANGELOG su GitHub](https://github.com/AngeloDotNet/AppEngine/blob/main/CHANGELOG.md).
 
+## Prossimo rilascio
+
+### Aggiunte
+
+- Nuovo pacchetto [`HealthChecks`](pacchetti/cache-log/healthchecks.md) 1.0: endpoint di liveness e readiness e controllo del database.
+- Nuovo pacchetto [`CorrelationId`](pacchetti/cache-log/correlationid.md) 1.0: identificativo di richiesta in risposta e nei log.
+- Nuovo pacchetto [`Idempotency`](pacchetti/cache-log/idempotency.md) 1.0: una sola esecuzione per le richieste ripetute con `Idempotency-Key`.
+- Nuovo pacchetto [`Idempotency.Redis`](pacchetti/cache-log/idempotency-redis.md) 1.0: chiavi di idempotenza condivise tra più istanze.
+- [`Caching.Redis`](pacchetti/cache-log/caching-redis.md): controllo di salute del server.
+
 ## 6.0.0 — 30 dicembre 2026
 
 La libreria di Marco Minerva (`OperationResultTools`) è sostituita da tipi propri.

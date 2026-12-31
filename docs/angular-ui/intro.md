@@ -26,7 +26,7 @@ La versione corrente è la 0.3.0: le API possono ancora cambiare.
 | Framework | Angular 21: componenti standalone, signal, `OnPush`, senza NgModule |
 | Libreria UI | PrimeNG 21 (MIT), tema Aura |
 | Selettori | prefisso `ui-` |
-| Documentazione visiva | Storybook |
+| Documentazione visiva | [Storybook online](https://angelodotnet.github.io/frontend-components/) |
 | Distribuzione | pacchetto npm su GitHub Packages |
 
 I testi predefiniti dei componenti sono in italiano.

@@ -34,3 +34,4 @@ I branch `feature/` e `bugfix/` partono da `develop` e arrivano con una pull req
 1. Ogni modifica alla libreria porta un changeset (`npm run changeset`).
 2. Il workflow `release.yml`, su `develop`, apre la pull request di versione, che aggiorna il numero e il changelog.
 3. Il workflow `publish.yml` pubblica su GitHub Packages quando si pusha un tag `X.Y.Z`, senza `v`, uguale alla versione in `projects/ui/package.json`.
+4. Il workflow `pages.yml` ripubblica lo [Storybook online](https://angelodotnet.github.io/frontend-components/) a ogni push su `main`.
