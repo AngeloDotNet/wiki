@@ -41,6 +41,13 @@ builder.Services.AddApiResults(options =>
 });
 ```
 
+I [motivi personalizzati](results-abstractions.md#motivi-personalizzati) (valori da 1000 in su, dal prossimo rilascio) si associano allo stesso modo; senza mappatura rispondono 500, con chiave `ERROR_GENERIC` se non se ne passa una:
+
+```csharp
+builder.Services.AddApiResults(options =>
+    options.StatusCodesMapping[CustomFailureReasons.NotAvailable] = StatusCodes.Status501NotImplemented);
+```
+
 ## Installazione
 
 Serve il **.NET 10 SDK**. Il pacchetto è sul feed privato BaGet: la configurazione di `nuget.config` è in [Installazione](../../installazione.md).
