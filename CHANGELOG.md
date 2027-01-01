@@ -2,6 +2,18 @@
 
 Registro delle modifiche alla wiki unificata (`docs/claude-config/`, `docs/sagreeventi/`, `docs/license-management/`, `docs/personal-idp/`, `docs/blazor-ui/`, `docs/angular-ui/`, `docs/appengine/`, `docs/registro-servizi/`, `docs/personal-dms/` e `docs/efcore-generic-repository/`). Giorni più recenti in alto; dentro lo stesso giorno, gli interventi più recenti in alto.
 
+## 2026-12-31 — AppEngine: motivi di errore personalizzati
+
+**Perché:** `Results.Abstractions` accetterà motivi di errore definiti dall'applicazione.
+
+**Cosa:** sezione sui motivi personalizzati, esempio di mappatura e voce in «Prossimo rilascio».
+
+**Dove:** `docs/appengine/`.
+
+**Verifica:** `npm run typecheck` e `npm run build`.
+
+---
+
 ## 2026-12-31 — AppEngine: novità del rilascio 6.1.0
 
 **Perché:** i pacchetti del rilascio sono pubblicati e la pagina li dava ancora come «Prossimo rilascio».

@@ -7,6 +7,12 @@ sidebar_position: 4
 
 Riepilogo per versione. Il dettaglio di ogni intervento è nel [CHANGELOG su GitHub](https://github.com/AngeloDotNet/AppEngine/blob/main/CHANGELOG.md).
 
+## Prossimo rilascio
+
+### Aggiunte
+
+- [`Results.Abstractions`](pacchetti/web-api/results-abstractions.md#motivi-personalizzati): motivi di errore personalizzati, con valori da 1000 in su.
+
 ## 6.1.0 — 31 dicembre 2026
 
 Versioni sul feed: `HealthChecks` 1.0.4, `CorrelationId` 1.0.2, `Idempotency` 1.0.5, `Idempotency.Redis` 1.0.2, `EFCore` 5.0.4 e `Caching.Redis` 1.0.9. I pacchetti nuovi si installano a parte: il metapacchetto `TinyAppEngine` non cambia.

@@ -65,6 +65,21 @@ public sealed class PersonService
 }
 ```
 
+## Motivi personalizzati
+
+Disponibili dal prossimo rilascio del pacchetto. L'applicazione può aggiungere i propri motivi di errore con valori da 1000 in su; quelli inferiori sono riservati alla libreria.
+
+```csharp
+public static class CustomFailureReasons
+{
+    public const FailureReason NotAvailable = (FailureReason)1000;
+}
+
+return Result.Fail(CustomFailureReasons.NotAvailable, "ERROR_NOT_AVAILABLE");
+```
+
+Lo stato HTTP si associa con `StatusCodesMapping` di [`TinyAppEngine.Results`](results.md).
+
 ## Sicurezza
 
 - `ErrorKey` ed `ErrorDetail` sono pensati per chi chiama: passare una chiave di traduzione, mai `exception.Message` né dati inseriti dall'utente.
