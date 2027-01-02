@@ -26,7 +26,7 @@ const lastUpdateAvailable =
 
 const config: Config = {
   title: 'Documentazione',
-  tagline: 'Claude Code Kit, Sagre & Eventi, License Manager, Identity Provider, Blazor UI, Angular UI, AppEngine, Registro Servizi, Personal DMS e EFCore Repository',
+  tagline: 'Claude Code Kit, Sagre & Eventi, License Manager, Identity Provider, Blazor UI, Angular UI, AppEngine, Registro Servizi, Personal DMS, EFCore Repository e MinimalApi Template',
   favicon: 'img/favicon.svg',
 
   // Metadati di default per motori di ricerca e condivisioni. Ogni pagina può sovrascriverli
@@ -36,7 +36,7 @@ const config: Config = {
       tagName: 'meta',
       attributes: {
         name: 'description',
-        content: 'Wiki di Claude Code Kit, Sagre & Eventi, License Manager, Identity Provider, Blazor UI, Angular UI, AppEngine, Registro Servizi, Personal DMS e EFCore Repository: regole, plugin, API, componenti e deployment.',
+        content: 'Wiki di Claude Code Kit, Sagre & Eventi, License Manager, Identity Provider, Blazor UI, Angular UI, AppEngine, Registro Servizi, Personal DMS, EFCore Repository e MinimalApi Template: regole, plugin, API, componenti e deployment.',
       },
     },
   ],

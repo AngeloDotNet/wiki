@@ -1,6 +1,30 @@
 # Changelog
 
-Registro delle modifiche alla wiki unificata (`docs/claude-config/`, `docs/sagreeventi/`, `docs/license-management/`, `docs/personal-idp/`, `docs/blazor-ui/`, `docs/angular-ui/`, `docs/appengine/`, `docs/registro-servizi/`, `docs/personal-dms/` e `docs/efcore-generic-repository/`). Giorni più recenti in alto; dentro lo stesso giorno, gli interventi più recenti in alto.
+Registro delle modifiche alla wiki unificata (`docs/claude-config/`, `docs/sagreeventi/`, `docs/license-management/`, `docs/personal-idp/`, `docs/blazor-ui/`, `docs/angular-ui/`, `docs/appengine/`, `docs/registro-servizi/`, `docs/personal-dms/`, `docs/efcore-generic-repository/` e `docs/minimalapi-template/`). Giorni più recenti in alto; dentro lo stesso giorno, gli interventi più recenti in alto.
+
+## 2027-01-02 — MinimalApi Template: middleware e nuove opzioni
+
+**Perché:** il template ha aggiunto le opzioni `--repository` e `--idempotency` e una pipeline configurabile.
+
+**Cosa:** opzioni, configurazione, middleware, funzioni opzionali e novità.
+
+**Dove:** `docs/minimalapi-template/`.
+
+**Verifica:** `npm run typecheck` e `npm run build` riusciti.
+
+---
+
+## 2027-01-01 — MinimalApi Template: nuova wiki
+
+**Perché:** il template `MinimalApi.Template` 2.0.0 non aveva una wiki.
+
+**Cosa:** sette pagine, sidebar, card in home con copertina, anteprima social e voci nel README.
+
+**Dove:** `docs/minimalapi-template/`, `sidebars/`, `src/data/wikis.ts`, `static/img/`, `social-preview/`.
+
+**Verifica:** `npm run typecheck` e `npm run build`.
+
+---
 
 ## 2026-12-31 — AppEngine: motivi di errore personalizzati
 

@@ -61,6 +61,12 @@
 - **Fonte di verità:** le pagine descrivono il comportamento del repository `EFCore-GenericRepository`. Quando il codice cambia, la pagina cambia nello stesso intervento.
 - **Nessun dettaglio interno:** il sito è pubblico, quindi niente stringhe di connessione, host o credenziali; solo segnaposto.
 
+## Documentazione di MinimalApi Template (`docs/minimalapi-template/`)
+
+- **Sorgente unica:** le pagine vivono qui (richiesta dell'utente del 2027-01-01: una wiki come le altre); i link hanno la forma `http://wiki.aepserver.it/minimalapi-template/<pagina>`. Le regole di lingua, percorsi, front matter, verifica, changelog e git delle sezioni precedenti valgono anche per questa wiki.
+- **Fonte di verità:** le pagine descrivono il comportamento del repository `MinimalApi.Template`. Quando il codice cambia, la pagina cambia nello stesso intervento.
+- **Nessun dettaglio interno:** il sito è pubblico, quindi niente host reali (compreso il feed NuGet), indirizzi o credenziali; solo segnaposto.
+
 ## Eccezioni alle regole globali
 
 - **Integrazione GitHub approvata:** PR sì, push sì, tag no, rilasci no (2026-11-07)

@@ -2,7 +2,7 @@
 
 # Documentazione
 
-**Dieci wiki in un unico sito Docusaurus: applicazioni, servizi, librerie e strumenti.**
+**Undici wiki in un unico sito Docusaurus: applicazioni, servizi, librerie e strumenti.**
 
 ![Built with Docusaurus](https://img.shields.io/badge/Built%20with-Docusaurus%203-3ECC5F)
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
@@ -23,6 +23,7 @@
 | Registro Servizi | `registro-servizi/` | Applicazione [RegistroServizi](https://github.com/AngeloDotNet/RegistroServizi) |
 | Personal DMS | `personal-dms/` | Sistema di gestione documentale |
 | EFCore Generic Repository | `efcore-generic-repository/` | Libreria [EFCore-GenericRepository](https://github.com/AngeloDotNet/EFCore-GenericRepository) |
+| MinimalApi Template | `minimalapi-template/` | Template [MinimalApi.Template](https://github.com/AngeloDotNet/MinimalApi.Template) |
 
 ---
 

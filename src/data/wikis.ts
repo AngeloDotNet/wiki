@@ -148,4 +148,16 @@ export const wikis: WikiDefinition[] = [
     description: 'Repository generico e unit of work per Entity Framework Core: lettura, paginazione, audit, soft delete e concorrenza.',
     cover: 'img/home-efcore-generic-repository.svg',
   },
+  {
+    id: 'minimalapi-template',
+    category: 'Strumenti',
+    sidebarId: 'minimalApiTemplateSidebar',
+    sidebarPath: './sidebars/minimalapi-template.ts',
+    folder: 'docs/minimalapi-template',
+    routeBasePath: 'minimalapi-template',
+    startPath: '/minimalapi-template/intro',
+    title: 'MinimalApi Template',
+    description: 'Template dotnet new per Minimal API .NET 10: installazione, opzioni e progetto generato.',
+    cover: 'img/home-minimalapi-template.svg',
+  },
 ];
