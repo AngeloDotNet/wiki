@@ -14,6 +14,18 @@ Registro delle modifiche alla wiki unificata (`docs/claude-config/`, `docs/sagre
 
 ---
 
+## 2027-01-01 — claude-config: CLAUDE.md per profilo
+
+**Perché:** il modello del `CLAUDE.md` viene ora copiato con i soli testi del profilo scelto.
+
+**Cosa:** effetto sulla copia, «Scheda di avvio» a otto campi e marcatori dei blocchi per chi modifica il modello.
+
+**Dove:** `docs/claude-config/uso.md`, `docs/claude-config/manutenzione.md`.
+
+**Verifica:** `npm run typecheck` e `npm run build` non eseguibili: dipendenze non installate (`tsc` e `docusaurus` non trovati).
+
+---
+
 ## 2027-01-01 — MinimalApi Template: nuova wiki
 
 **Perché:** il template `MinimalApi.Template` 2.0.0 non aveva una wiki.
