@@ -1,6 +1,42 @@
 # Changelog
 
-Registro delle modifiche alla wiki unificata (`docs/claude-config/`, `docs/sagreeventi/`, `docs/license-management/`, `docs/personal-idp/`, `docs/blazor-ui/`, `docs/angular-ui/`, `docs/appengine/`, `docs/registro-servizi/`, `docs/personal-dms/` e `docs/efcore-generic-repository/`). Giorni più recenti in alto; dentro lo stesso giorno, gli interventi più recenti in alto.
+Registro delle modifiche alla wiki unificata (`docs/claude-config/`, `docs/sagreeventi/`, `docs/license-management/`, `docs/personal-idp/`, `docs/blazor-ui/`, `docs/angular-ui/`, `docs/appengine/`, `docs/registro-servizi/`, `docs/personal-dms/`, `docs/efcore-generic-repository/` e `docs/minimalapi-template/`). Giorni più recenti in alto; dentro lo stesso giorno, gli interventi più recenti in alto.
+
+## 2027-01-02 — MinimalApi Template: middleware e nuove opzioni
+
+**Perché:** il template ha aggiunto le opzioni `--repository` e `--idempotency` e una pipeline configurabile.
+
+**Cosa:** opzioni, configurazione, middleware, funzioni opzionali e novità.
+
+**Dove:** `docs/minimalapi-template/`.
+
+**Verifica:** `npm run typecheck` e `npm run build` riusciti.
+
+---
+
+## 2027-01-01 — claude-config: CLAUDE.md per profilo
+
+**Perché:** il modello del `CLAUDE.md` viene ora copiato con i soli testi del profilo scelto.
+
+**Cosa:** effetto sulla copia, «Scheda di avvio» a otto campi e marcatori dei blocchi per chi modifica il modello.
+
+**Dove:** `docs/claude-config/uso.md`, `docs/claude-config/manutenzione.md`.
+
+**Verifica:** `npm run typecheck` e `npm run build` non eseguibili: dipendenze non installate (`tsc` e `docusaurus` non trovati).
+
+---
+
+## 2027-01-01 — MinimalApi Template: nuova wiki
+
+**Perché:** il template `MinimalApi.Template` 2.0.0 non aveva una wiki.
+
+**Cosa:** sette pagine, sidebar, card in home con copertina, anteprima social e voci nel README.
+
+**Dove:** `docs/minimalapi-template/`, `sidebars/`, `src/data/wikis.ts`, `static/img/`, `social-preview/`.
+
+**Verifica:** `npm run typecheck` e `npm run build`.
+
+---
 
 ## 2026-12-31 — AppEngine: motivi di errore personalizzati
 
